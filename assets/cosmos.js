@@ -214,8 +214,13 @@ export function createSpace(host, opt = {}) {
   const updaters = [];
   if (deep) updaters.push(deep);
   const clock = new THREE.Clock();
+  let paused = false, lost = false;
+  renderer.domElement.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); lost = true; });
+  renderer.domElement.addEventListener("webglcontextrestored", () => { lost = false; });
   function loop() {
+    requestAnimationFrame(loop);
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if (paused || lost || document.hidden) return;
     updaters.forEach((f) => f(dt, t));
     if (tween) {
       tween.t += dt / tween.dur; const k = tween.t >= 1 ? 1 : 1 - Math.pow(1 - tween.t, 3);
@@ -228,11 +233,10 @@ export function createSpace(host, opt = {}) {
     }
     controls.update();
     renderer.render(scene, camera); labels.render(scene, camera);
-    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  return { THREE, scene, camera, controls, renderer, pickables, updaters, focusOn, release, get focus() { return focus; } };
+  return { THREE, scene, camera, controls, renderer, pickables, updaters, focusOn, release, get focus() { return focus; }, set paused(v) { paused = !!v; }, get paused() { return paused; } };
 }
 
 /* ---------- cuerpos ---------- */

@@ -451,6 +451,8 @@
   function drawGrid(ctx, mv, w, h, color, step) {
     const st = step || 500;
     ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1;
+    // protección: con escala nula o negativa (lienzo sin tamaño) el ciclo no terminaba y congelaba la página
+    if (!(mv.s > 0) || !isFinite(mv.s) || (w / (st * mv.s)) > 400 || (h / (st * mv.s)) > 400) { ctx.restore(); return; }
     const e0 = Math.ceil(mv.e(0) / st) * st, n0 = Math.ceil(mv.n(h) / st) * st;
     for (let e = e0; mv.x(e) < w; e += st) { const X = Math.round(mv.x(e)) + 0.5; ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, h); ctx.stroke(); }
     for (let n = n0; mv.y(n) > 0; n += st) { const Y = Math.round(mv.y(n)) + 0.5; ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(w, Y); ctx.stroke(); }
@@ -509,14 +511,19 @@
     }
     let lastScene = -1;
     function updateUI(sc) {
+      // solo se escribe en el DOM lo que cambió (antes se reescribía en cada cuadro)
       chBtns.forEach((b, i) => {
-        const fill = i < sc.i ? 100 : i === sc.i ? sc.p * 100 : 0;
-        b.firstElementChild.style.width = fill + "%";
-        if (i === sc.i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        const fill = Math.round((i < sc.i ? 100 : i === sc.i ? sc.p * 100 : 0) * 2) / 2;
+        if (b._fill !== fill) { b._fill = fill; b.firstElementChild.style.width = fill + "%"; }
       });
-      chLbls.forEach((l, i) => l.classList.toggle("is-on", i === sc.i));
+      if (sc.i !== self._uiScene) {
+        self._uiScene = sc.i;
+        chBtns.forEach((b, i) => { if (i === sc.i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+        chLbls.forEach((l, i) => l.classList.toggle("is-on", i === sc.i));
+      }
       const s = Math.floor(self.t);
-      timeEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} / ${Math.floor(total / 60)}:${String(Math.round(total % 60)).padStart(2, "0")}`;
+      const ts = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} / ${Math.floor(total / 60)}:${String(Math.round(total % 60)).padStart(2, "0")}`;
+      if (timeEl.textContent !== ts) timeEl.textContent = ts;
       if (sc.i !== lastScene) {
         lastScene = sc.i;
         const S = scenes[sc.i];
@@ -569,6 +576,12 @@
           if (self.t >= total) { if (opt.loop === false) { self.t = total - 0.001; setPlaying(false); } else self.t = 0; }
         }
         const sc = sceneAt(self.t);
+        // en pausa y sin cambios no se redibuja
+        const key = self.playing ? null : `${self.t}|${self.mouse.x}|${self.mouse.y}|${canvas.clientWidth}|${canvas.clientHeight}|${root.className}`;
+        if (key !== null && key === self._key) { requestAnimationFrame(frame); return; }
+        // lienzo oculto o sin tamaño (p. ej. al cerrar la vista en grande): no se dibuja
+        if (canvas.clientWidth < 40 || canvas.clientHeight < 40) { requestAnimationFrame(frame); return; }
+        self._key = key;
         const { ctx, w, h } = setupHiDPICanvas(canvas);
         opt.draw(ctx, w, h, { scene: sc.i, p: sc.p, t: self.t, clock: now / 1000, mouse: self.mouse, playing: self.playing, data: self.data, reduced: reducedMotion });
         updateUI(sc);

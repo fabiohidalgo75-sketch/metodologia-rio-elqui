@@ -176,11 +176,12 @@ function abrirCine() {
   cine.querySelector(".cine-t").innerHTML = `<b>${esNucleo ? "00" : NUM}</b> ${esc(esNucleo ? S.nucleo.nombre : E[NUM].nombre)} · explicación animada`;
   cineFr.src = `${VID}?c=${k + 1}&modo=cine`;
   post(vidFrame(), { type: "pause" });
+  sp.paused = true; // el 3D no se dibuja detrás del cine
   cine.showModal();
 }
 cine.querySelector("[data-close]").onclick = () => cine.close();
 cine.querySelector("[data-full]").onclick = () => { (cineFr.requestFullscreen || cineFr.webkitRequestFullscreen || (() => {})).call(cineFr); };
-cine.addEventListener("close", () => { cineFr.src = "about:blank"; const fr = vidFrame(); if (fr && cur >= 0) { post(fr, { type: "seek", i: cur }); post(fr, { type: "play" }); vidScene = cur; } });
+cine.addEventListener("close", () => { sp.paused = false; cineFr.src = "about:blank"; const fr = vidFrame(); if (fr && cur >= 0) { post(fr, { type: "seek", i: cur }); post(fr, { type: "play" }); vidScene = cur; } });
 window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin || !ev.data || !ev.data.elquiVideo || ev.data.type !== "scene") return;
   const i = ev.data.i;

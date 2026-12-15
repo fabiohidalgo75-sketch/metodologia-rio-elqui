@@ -1,0 +1,5 @@
+/* Las pocas clases utilitarias que usa el reproductor (reemplaza al CDN de Tailwind, que vigilaba el DOM en cada cuadro) */
+.flex{display:flex}.items-center{align-items:center}.gap-3{gap:.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}
+.text-\[\#7be0b2\]{color:#7be0b2}.text-\[\#7f989e\]{color:#7f989e}.text-\[\#7fd4ef\]{color:#7fd4ef}.text-\[\#c9bfff\]{color:#c9bfff}
+.text-\[\#ebb867\]{color:#ebb867}.text-\[\#f0a0b8\]{color:#f0a0b8}.text-\[\#f2eee4\]{color:#f2eee4}.text-\[\#f6d9a6\]{color:#f6d9a6}.text-\[\#ff9d8a\]{color:#ff9d8a}

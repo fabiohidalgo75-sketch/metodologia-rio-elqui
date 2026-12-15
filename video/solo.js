@@ -32,10 +32,21 @@
     if (modo === "panel") { const cc = root.querySelector('[data-p="cc"]'); if (cc) cc.click(); }
     const c = Math.max(1, parseInt(q.get("c") || "1", 10));
     seek(c - 1);
-    (function loop() {
-      if (hold !== null && main.playing) { const [a, b] = span(hold); if (main.t >= b - 0.02 || main.t < a) main.t = a + 0.001; }
+    // modo panel: al terminar el capítulo se queda en el cuadro final 2,5 s y vuelve a empezar (sin saltos bruscos)
+    let espera = 0;
+    (function loop(now) {
+      if (hold !== null && main.playing) {
+        const [a, b] = span(hold);
+        if (main.t < a || main.t > b + 0.5) main.t = a + 0.001;
+        else if (main.t >= b - 0.03) {
+          if (!espera) espera = now + 2500;
+          main.t = b - 0.03;
+          if (now >= espera) { espera = 0; main.t = a + 0.001; }
+        }
+      } else espera = 0;
       requestAnimationFrame(loop);
-    })();
+    })(performance.now());
+    document.addEventListener("visibilitychange", () => { if (document.hidden) espera = 0; });
     // en modo panel, saltar de capítulo con la barra del video cambia el capítulo que se repite
     root.querySelectorAll(".player-chapters button, .player-labels span").forEach((b, k, all) => {
       const n = main.scenes.length; b.addEventListener("click", () => { if (modo === "panel") hold = k % n; });

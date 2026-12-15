@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etapa 06 · Integración GRD · Río Elqui</title>
+<meta name="description" content="La etapa 06 como planeta: sus capítulos orbitan como lunas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body data-etapa="06">
+<div id="space" aria-label="Etapa 06 · Integración GRD: capítulos en órbita"></div>
+
+<header class="hud-top">
+  <div class="brand">
+    <a class="back" href="index.html#06">← Sistema completo</a>
+    <div class="kicker">Etapa 06 · GRD</div>
+    <h1>Integración GRD</h1>
+    <p>Cada luna es un capítulo, en orden. Haz clic para ver su imagen, sus etiquetas y sus cifras. Los planetas lejanos son las etapas con las que se conecta.</p>
+  </div>
+  <nav class="tools" aria-label="Controles de la vista">
+    <button class="tbtn" id="t-spin" type="button" aria-pressed="true">Órbita en movimiento</button>
+    <button class="tbtn" id="t-home" type="button">Resumen</button>
+  </nav>
+</header>
+
+<aside class="panel closed" id="panel" aria-live="polite">
+  <button class="tbtn p-close" id="p-close" type="button" aria-label="Cerrar panel">✕</button>
+  <div class="pin" id="pin"></div>
+</aside>
+
+<nav class="timeline" id="timeline" aria-label="Etapas"></nav>
+<p class="hint">Arrastra para girar · rueda para acercar · clic en una luna · <kbd>←</kbd> <kbd>→</kbd> cambian de capítulo · <kbd>Esc</kbd> vuelve al resumen.</p>
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<div class="fallback" id="fallback"><div><h2>Este navegador no pudo iniciar WebGL.</h2><p>Abre la <a href="galeria.html">galería 2D</a>.</p></div></div>
+<noscript><div class="noscript-note">Esta vista necesita JavaScript. Abre la <a href="galeria.html">galería 2D</a>.</div></noscript>
+
+<script src="datos.js"></script>
+<script src="sistema-datos.js"></script>
+<script type="module" src="assets/etapa.js"></script>
+</body>
+</html>

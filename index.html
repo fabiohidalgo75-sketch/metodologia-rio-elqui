@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema metodológico · Río Elqui en Vicuña</title>
+<meta name="description" content="Mapa interactivo 3D de la metodología de la tesis: el tramo urbano del río Elqui como núcleo y sus seis etapas en órbita.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="space" aria-label="Sistema 3D: núcleo y seis etapas en órbita"></div>
+
+<header class="hud-top">
+  <div class="brand">
+    <div class="kicker">Atlas de campo · Metodología · Río Elqui</div>
+    <h1>Sistema metodológico</h1>
+    <p>El tramo urbano del río Elqui es el núcleo. Las seis etapas giran a su alrededor, cada una con su color. Cada vector une dos piezas que la tesis relaciona. Las órbitas libres dejan espacio para ampliar la metodología.</p>
+  </div>
+  <nav class="tools" aria-label="Controles de la vista">
+    <button class="tbtn" id="t-tour" type="button" aria-pressed="false">▶ Recorrido</button>
+    <button class="tbtn" id="t-spin" type="button" aria-pressed="true">Órbitas en movimiento</button>
+    <button class="tbtn" id="t-sun" type="button" aria-pressed="true">Vectores al núcleo</button>
+    <button class="tbtn" id="t-links" type="button" aria-pressed="true">Vectores entre etapas</button>
+    <button class="tbtn" id="t-home" type="button">Vista general</button>
+    <button class="tbtn" id="t-deep" type="button">✦ Espacio profundo</button>
+    <a class="tbtn" href="galeria.html">Galería 2D</a>
+  </nav>
+</header>
+
+<aside class="panel closed" id="panel" aria-live="polite">
+  <button class="tbtn p-close" id="p-close" type="button" aria-label="Cerrar panel">✕</button>
+  <div class="pin" id="pin"></div>
+</aside>
+
+<nav class="timeline" id="timeline" aria-label="Etapas en orden cronológico"></nav>
+<p class="hint">Arrastra para girar · rueda para acercar · clic en un planeta, una etiqueta o un vector · <kbd>←</kbd> <kbd>→</kbd> recorren las etapas · <kbd>Esc</kbd> vuelve.</p>
+<div class="fallback" id="fallback"><div><h2>Este navegador no pudo iniciar WebGL.</h2><p>Abre la <a href="galeria.html">galería 2D</a> o las páginas de cada etapa.</p></div></div>
+<noscript><div class="noscript-note">Esta vista necesita JavaScript. Abre la <a href="galeria.html">galería 2D</a>.</div></noscript>
+
+<script src="datos.js"></script>
+<script src="sistema-datos.js"></script>
+<script type="module" src="assets/sistema.js"></script>
+</body>
+</html>

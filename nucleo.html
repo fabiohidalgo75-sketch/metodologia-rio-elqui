@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Núcleo · Tramo urbano del río Elqui · Río Elqui</title>
+<meta name="description" content="El núcleo del sistema y las escenas del recorrido.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body data-etapa="00">
+<div id="space" aria-label="Núcleo · Tramo urbano del río Elqui: capítulos en órbita"></div>
+
+<header class="hud-top">
+  <div class="brand">
+    <a class="back" href="index.html#00">← Sistema completo</a>
+    <div class="kicker">Núcleo · 00</div>
+    <h1>Tramo urbano del río Elqui</h1>
+    <p>El núcleo del sistema. Cada luna es una escena del recorrido: haz clic para ver su imagen, sus etiquetas y sus cifras.</p>
+  </div>
+  <nav class="tools" aria-label="Controles de la vista">
+    <button class="tbtn" id="t-spin" type="button" aria-pressed="true">Órbita en movimiento</button>
+    <button class="tbtn" id="t-home" type="button">Resumen</button>
+  </nav>
+</header>
+
+<aside class="panel closed" id="panel" aria-live="polite">
+  <button class="tbtn p-close" id="p-close" type="button" aria-label="Cerrar panel">✕</button>
+  <div class="pin" id="pin"></div>
+</aside>
+
+<nav class="timeline" id="timeline" aria-label="Etapas"></nav>
+<p class="hint">Arrastra para girar · rueda para acercar · clic en una luna · <kbd>←</kbd> <kbd>→</kbd> cambian de capítulo · <kbd>Esc</kbd> vuelve al resumen.</p>
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+<div class="fallback" id="fallback"><div><h2>Este navegador no pudo iniciar WebGL.</h2><p>Abre la <a href="galeria.html">galería 2D</a>.</p></div></div>
+<noscript><div class="noscript-note">Esta vista necesita JavaScript. Abre la <a href="galeria.html">galería 2D</a>.</div></noscript>
+
+<script src="datos.js"></script>
+<script src="sistema-datos.js"></script>
+<script type="module" src="assets/etapa.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   const send = (m) => { if (window.parent !== window) window.parent.postMessage(Object.assign({ elquiVideo: true }, m), location.origin); };
   A.Player = function (opt) {
     const prev = opt.onScene;
-    opt.onScene = function (i, s) { if (prev) prev(i, s); if (opt === mainOpt) { last = i; send({ type: "scene", i }); } };
+    opt.onScene = function (i, s) { if (prev) prev(i, s); if (opt === mainOpt) { last = i; if (modo === "panel" && hold !== null && i !== hold) return; send({ type: "scene", i }); } }; // en modo panel solo se avisa el capítulo que se repite
     const p = base(opt);
     if (!main) { main = p; mainOpt = opt; root = typeof opt.root === "string" ? document.querySelector(opt.root) : opt.root; }
     return p;
@@ -38,9 +38,9 @@
       if (hold !== null && main.playing) {
         const [a, b] = span(hold);
         if (main.t < a || main.t > b + 0.5) main.t = a + 0.001;
-        else if (main.t >= b - 0.03) {
+        else if (main.t >= b - 0.12) { // margen mayor que un cuadro (0,05 s): nunca cruza al capítulo siguiente
           if (!espera) espera = now + 2500;
-          main.t = b - 0.03;
+          main.t = b - 0.12;
           if (now >= espera) { espera = 0; main.t = a + 0.001; }
         }
       } else espera = 0;
@@ -48,9 +48,9 @@
     })(performance.now());
     document.addEventListener("visibilitychange", () => { if (document.hidden) espera = 0; });
     // en modo panel, saltar de capítulo con la barra del video cambia el capítulo que se repite
-    root.querySelectorAll(".player-chapters button, .player-labels span").forEach((b, k, all) => {
-      const n = main.scenes.length; b.addEventListener("click", () => { if (modo === "panel") hold = k % n; });
-    });
+    // (en captura, para que el capítulo elegido quede fijado antes de que el video avise el cambio)
+    const sel = [...root.querySelectorAll(".player-chapters button, .player-labels span")], n = main.scenes.length;
+    root.addEventListener("click", (ev) => { const k = sel.findIndex((b) => b.contains(ev.target)); if (k >= 0 && modo === "panel") hold = k % n; }, true);
     send({ type: "ready", n: main.scenes.length });
   });
 })();

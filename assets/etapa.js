@@ -129,7 +129,8 @@ function resumen() {
 const VID = `video/${NUM}.html`, VW = 760, VH = 475;
 let vidScene = -1;
 function vidFrame() { return pin.querySelector("#vhost iframe"); }
-function post(fr, m) { if (fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({ elquiVideo: true }, m), location.origin); }
+let vidEspera = null; // capítulo pedido al video pequeño: sus avisos atrasados se ignoran hasta que llegue a él
+function post(fr, m) { if (m.type === "seek" && fr === vidFrame()) vidEspera = { i: m.i, t: performance.now() }; if (fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({ elquiVideo: true }, m), location.origin); }
 function ajustarVid() {
   const h = pin.querySelector("#vhost"), fr = vidFrame(); if (!h || !fr) return;
   const k = h.clientWidth / VW; fr.style.transform = `scale(${k})`; h.style.height = VH * k + "px";
@@ -171,9 +172,11 @@ cine.className = "cine"; cine.id = "cine";
 cine.innerHTML = `<div class="cine-bar"><span class="cine-t"></span><span class="cine-r"><span class="cine-h">El sistema 3D sigue al video · <kbd>Esc</kbd> cierra</span><button class="tbtn" type="button" data-full>Pantalla completa</button><button class="tbtn" type="button" data-close>✕ Cerrar</button></span></div><iframe title="Video animado en grande" allow="fullscreen"></iframe>`;
 document.body.appendChild(cine);
 const cineFr = cine.querySelector("iframe");
+let cineScene = -1;
 function abrirCine() {
   const k = cur < 0 ? 0 : cur;
   cine.querySelector(".cine-t").innerHTML = `<b>${esNucleo ? "00" : NUM}</b> ${esc(esNucleo ? S.nucleo.nombre : E[NUM].nombre)} · explicación animada`;
+  cineScene = k;
   cineFr.src = `${VID}?c=${k + 1}&modo=cine`;
   post(vidFrame(), { type: "pause" });
   sp.paused = true; // el 3D no se dibuja detrás del cine
@@ -181,12 +184,23 @@ function abrirCine() {
 }
 cine.querySelector("[data-close]").onclick = () => cine.close();
 cine.querySelector("[data-full]").onclick = () => { (cineFr.requestFullscreen || cineFr.webkitRequestFullscreen || (() => {})).call(cineFr); };
-cine.addEventListener("close", () => { sp.paused = false; cineFr.src = "about:blank"; const fr = vidFrame(); if (fr && cur >= 0) { post(fr, { type: "seek", i: cur }); post(fr, { type: "play" }); vidScene = cur; } });
+cine.addEventListener("close", () => {
+  cineFr.src = "about:blank";
+  const k = cineScene; cineScene = -1;
+  if (k >= 0 && k !== cur) abrir(k, true); // un solo cambio, ya con la vista en grande cerrada
+  const fr = vidFrame(); if (fr && cur >= 0) { post(fr, { type: "seek", i: cur }); post(fr, { type: "play" }); vidScene = cur; }
+  requestAnimationFrame(() => { sp.paused = false; });
+});
 window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin || !ev.data || !ev.data.elquiVideo || ev.data.type !== "scene") return;
   const i = ev.data.i;
-  if (ev.source === cineFr.contentWindow) { if (i !== cur) abrir(i, true); vidScene = -1; }
-  else if (vidFrame() && ev.source === vidFrame().contentWindow) { const was = vidScene; vidScene = i; if (i !== cur && was !== -1) abrir(i, true); }
+  // con la vista en grande abierta no se toca nada detrás (evita parpadeos a los costados): se recuerda el capítulo y se aplica al cerrar
+  if (ev.source === cineFr.contentWindow) { if (cine.open) cineScene = i; }
+  else if (vidFrame() && ev.source === vidFrame().contentWindow) {
+    if (vidEspera && performance.now() - vidEspera.t < 1500) { if (i === vidEspera.i) { vidEspera = null; vidScene = i; } return; }
+    vidEspera = null;
+    if (cine.open) return;
+    const was = vidScene; vidScene = i; if (i !== cur && was !== -1) abrir(i, true); }
 });
 function capName(it) { return `${it.e}-${String(it.c).padStart(2, "0")}`; }
 function vinculo(L) {

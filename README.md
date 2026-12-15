@@ -40,3 +40,14 @@ y abrir `http://localhost:8794/`.
 - El vector 03 → 05 es una relación de apoyo con advertencia: la tesis dice que su efecto no se cuantificó.
 
 Three.js 0.170 se carga desde jsDelivr; las fuentes, desde Google Fonts.
+
+## Explicaciones animadas (`video/`)
+
+Cada capítulo de una etapa muestra su explicación animada (canvas, en movimiento), no una imagen fija.
+Son copias de los "videos" por capítulos del sitio de metodología, en modo reproductor:
+
+- `video/00.html` (núcleo) … `video/06.html`; `?c=N` abre en el capítulo N.
+- `&modo=panel`: versión compacta que repite el capítulo (la usa el panel de cada etapa).
+- `&modo=cine`: versión completa con subtítulos, que avanza capítulo a capítulo. El botón «⛶ En grande» la abre y la vista 3D sigue al video.
+- La geometría del tramo está desplazada a un origen local solo para dibujar: no contiene coordenadas UTM ni se muestran Este/Norte.
+- Las imágenes de `img/` siguen disponibles en la galería 2D.

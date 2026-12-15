@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 · Integración territorial y priorización GRD · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="06" data-stage-label="Etapa 06 · Priorización GRD · I = S × P × H">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">06 · Integración territorial y priorización GRD</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Método</b> §2.3.8</span>
+          <span class="meta-chip"><b>Resultados</b> §3.5</span>
+          <span class="meta-chip"><b>Objetivo</b> OE7</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">06</span> Integración territorial · GRD</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">Del cauce al territorio: <em>priorizar</em> manzanas y vías según susceptibilidad, pendiente y población</h1>
+          <p class="lead">
+            La última etapa superpone en ArcGIS Pro la <strong>cartografía GRD de la Municipalidad de Vicuña</strong> (servicio Mapa_GRD_Vicuña_WFL1),
+            la <strong>pendiente</strong> derivada de ALOS PALSAR 12,5 m reclasificada en 8 clases FAO y la <strong>población del Censo 2024</strong>.
+            Con ellas se construyen dos índices: uno multiplicativo para unidades habitacionales y otro aditivo para las vías de evacuación.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout warn">
+            <div class="callout-title">Cómo leer esta etapa</div>
+            Es una <strong>caracterización de la exposición</strong> sobre la cartografía municipal existente. Los factores, pesos y umbrales son una
+            propuesta del proyecto, sin validación en terreno: <strong>no es una evaluación de riesgo</strong>, ni una modelación hidráulica, ni una delimitación de áreas inundables. <span class="src">§2.3.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#d96b8c"><div class="kpi-label">Área urbana analizada</div><div class="kpi-value"><span data-count="467">467</span><small>ha</small></div><div class="kpi-note">Delimitada desde la cartografía censal</div></div>
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">Personas en susceptib. a inundación</div><div class="kpi-value"><span data-count="5595">5.595</span></div><div class="kpi-note">≈ 2.260 viviendas · 4.256 urbanas</div></div>
+        <div class="spec-card kpi" style="--k:#e0533a"><div class="kpi-label">Manzanas Alta + Muy alta</div><div class="kpi-value">4 + 1</div><div class="kpi-note">342 + 64 personas</div></div>
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Elementos expuestos</div><div class="kpi-value"><span data-count="200">200</span><small>/ 355</small></div><div class="kpi-note">23 puentes en Muy Alta de inundación</div></div>
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Vías Alta + Muy alta</div><div class="kpi-value">24,9<small>%</small></div><div class="kpi-note">de 66,49 km · 14 tramos Muy alta (3,55 km)</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 7 capítulos</div>
+          <h2 class="section-title">Cómo se construye el índice, manzana por manzana</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · <kbd class="kbd">1</kbd>–<kbd class="kbd">7</kbd> capítulos · cursor sobre una manzana para ver sus factores</span>
+      </div>
+      <div class="sim-frame" id="grd-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Datos reales</span><span class="font-mono-tech text-xs text-[#f2eee4]">301 manzanas urbanas · 276 vías de evacuación</span></div>
+          <span id="grd-hover" class="font-mono-tech text-[11px] text-[#f0a0b8]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-grd-video" aria-label="Video animado de la construcción del índice I = S × P × H sobre las manzanas urbanas de Vicuña"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="grd-video-legend"></div>
+          <span class="text-[#7f989e]">Geometrías: capas del Geoportal Elqui (cartografía GRD municipal + Censo 2024)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTORES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Los tres factores · Tabla 7 de la tesis</div>
+      <h2 class="section-title">I = S × P × H, con valores de 0 a 27</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <article class="flow-node reveal" style="--fc:#e0533a">
+          <span class="flow-step-badge">S · Susceptibilidad</span>
+          <h4>Clase máxima que afecta a la unidad</h4>
+          <ul>
+            <li>Sin / Moderada / Alta / Muy Alta → <strong>0 / 1 / 2 / 3</strong></li>
+            <li>Cuatro amenazas municipales: inundación por desborde de río, anegamiento, remoción en masa y flujos en masa (aluvión).</li>
+            <li>En manzanas, solo si la clase cubre <strong>≥ 10 %</strong> de su superficie (evita contactos de borde).</li>
+            <li>Si dos clases de una amenaza se superponen, prevalece la mayor.</li>
+          </ul>
+        </article>
+        <article class="flow-node reveal" style="--fc:#47a87c">
+          <span class="flow-step-badge">P · Pendiente</span>
+          <h4>Según la amenaza que determina S</h4>
+          <ul>
+            <li>Inundación y anegamiento: clases FAO 1–3 / 4–5 / 6–8 → <strong>3 / 2 / 1</strong> (el terreno plano acumula agua).</li>
+            <li>Remoción y flujos: clases 6–8 / 4–5 / 1–3 → <strong>3 / 2 / 1</strong> (la ladera moviliza material).</li>
+            <li>Si varias amenazas empatan en S, se usa el P mayor.</li>
+          </ul>
+        </article>
+        <article class="flow-node reveal" style="--fc:#9d8ee0">
+          <span class="flow-step-badge">H · Población</span>
+          <h4>Personas censadas en la manzana</h4>
+          <ul>
+            <li>0–10 / 11–50 / &gt; 50 personas → <strong>1 / 2 / 3</strong></li>
+            <li>Edificación rural, sin población asociada en el censo: <strong>H = 1</strong>.</li>
+            <li>Bandas de prioridad: Sin 0 · Baja 1–6 · Media 7–12 · Alta 13–18 · Muy alta 19–27.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALCULADORAS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Pruébelo usted</div>
+      <h2 class="section-title">Calculadoras de los dos índices</h2>
+      <p class="section-sub">Mismos criterios que la tesis (§2.3.8). Úselas en la defensa para mostrar por qué una manzana queda en una banda y no en otra.</p>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mt-5">
+        <div class="panel-card p-5 xl:col-span-7">
+          <div class="flex items-center justify-between mb-4"><h3 class="font-display text-xl font-bold">Unidad habitacional · I = S × P × H</h3><span class="src">Tabla 7</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="ctl"><label for="c-am">Amenaza que determina S</label>
+              <select id="c-am">
+                <option value="agua">Inundación por desborde de río</option>
+                <option value="agua">Anegamiento</option>
+                <option value="ladera">Remoción en masa</option>
+                <option value="ladera" selected>Flujos en masa (aluvión)</option>
+              </select></div>
+            <div class="ctl"><label for="c-s">Clase de susceptibilidad máxima</label>
+              <select id="c-s"><option value="0">Sin susceptibilidad</option><option value="1">Moderada</option><option value="2" selected>Alta</option><option value="3">Muy Alta</option></select></div>
+            <div class="ctl"><label for="c-cov">Cobertura de esa clase en la manzana: <span id="c-cov-v" class="text-acc">40 %</span></label>
+              <input id="c-cov" class="range" type="range" min="0" max="100" value="40"></div>
+            <div class="ctl"><label for="c-fao">Clase de pendiente FAO</label>
+              <select id="c-fao">
+                <option value="1">1 · Plano a casi plano (0–1 %)</option><option value="2">2 · Muy ligeramente inclinado (1–2 %)</option>
+                <option value="3">3 · Ligeramente inclinado (2–5 %)</option><option value="4">4 · Inclinado (5–10 %)</option>
+                <option value="5">5 · Fuertemente inclinado (10–15 %)</option><option value="6" selected>6 · Moderadamente escarpado (15–30 %)</option>
+                <option value="7">7 · Escarpado (30–60 %)</option><option value="8">8 · Muy escarpado (&gt; 60 %)</option>
+              </select></div>
+            <div class="ctl sm:col-span-2"><label for="c-h">Personas censadas: <span id="c-h-v" class="text-acc">64</span> <span class="normal-case tracking-normal">(0 = edificación rural → H = 1)</span></label>
+              <input id="c-h" class="range" type="range" min="0" max="200" value="64"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 items-center mt-5">
+            <div class="text-center sm:text-left">
+              <div class="kpi-label">Índice I</div>
+              <div class="big-result" id="c-i">18</div>
+              <div id="c-band" class="mt-2"></div>
+            </div>
+            <div class="formula" id="c-formula" aria-live="polite"></div>
+          </div>
+          <div class="mt-5">
+            <div class="kpi-label mb-2">Matriz S × P para el H actual (celda marcada = su caso)</div>
+            <div id="c-matrix" class="grid grid-cols-4 gap-1.5 font-mono-tech text-[12px]"></div>
+          </div>
+        </div>
+
+        <div class="panel-card p-5 xl:col-span-5">
+          <div class="flex items-center justify-between mb-4"><h3 class="font-display text-xl font-bold">Vía de evacuación · índice 0–6</h3><span class="src">§2.3.8</span></div>
+          <div class="space-y-4">
+            <div class="ctl"><label for="v-a">Longitud en susceptibilidad Alta o Muy Alta: <span id="v-a-v" class="text-acc">60 %</span></label><input id="v-a" class="range" type="range" min="0" max="100" value="60"></div>
+            <div class="ctl"><label for="v-b">Longitud con pendiente &gt; 15 % (muestreo cada 12,5 m): <span id="v-b-v" class="text-acc">90 %</span></label><input id="v-b" class="range" type="range" min="0" max="100" value="90"></div>
+          </div>
+          <div class="flex items-center gap-5 mt-5">
+            <div><div class="kpi-label">Índice</div><div class="big-result" id="v-i">4,5</div></div>
+            <div class="formula flex-1" id="v-formula"></div>
+          </div>
+          <div class="mt-5" aria-hidden="true">
+            <div class="relative h-3 rounded-full overflow-hidden flex">
+              <span style="flex:1.5;background:#f2d16b"></span><span style="flex:1.5;background:#f0a04b"></span><span style="flex:1.5;background:#e0533a"></span><span style="flex:1.5;background:#9e1f3c"></span>
+            </div>
+            <div class="relative h-5"><span id="v-marker" class="absolute -top-1 w-0.5 h-5 bg-[#f2eee4]" style="left:75%"></span></div>
+            <div class="flex justify-between font-mono-tech text-[10px] text-[#7f989e]"><span>0</span><span>1,5</span><span>3</span><span>4,5</span><span>6</span></div>
+          </div>
+          <div id="v-band" class="mt-3"></div>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-4 leading-relaxed">Ambos componentes pesan lo mismo: una vía puede quedar interrumpida tanto por la amenaza que la afecta como por la dificultad de tránsito en pendientes pronunciadas durante una evacuación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORADOR -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Explorador cartográfico</div>
+          <h2 class="section-title">Resultado sobre las manzanas y las vías reales</h2>
+          <p class="section-sub">Cambie la variable representada, filtre por amenaza y haga clic en una manzana o vía para fijar su ficha.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <div class="xl:col-span-9 sim-frame">
+          <div class="sim-topbar">
+            <div class="seg" role="group" aria-label="Capa"><button type="button" data-layer="manz" aria-pressed="true">Manzanas urbanas</button><button type="button" data-layer="vias" aria-pressed="false">Vías de evacuación</button></div>
+            <div class="seg" role="group" aria-label="Variable" id="ex-var">
+              <button type="button" data-var="pr" aria-pressed="true">Prioridad</button><button type="button" data-var="S" aria-pressed="false">S</button><button type="button" data-var="P" aria-pressed="false">P</button><button type="button" data-var="H" aria-pressed="false">H</button><button type="button" data-var="I" aria-pressed="false">I</button>
+            </div>
+            <div class="ctl flex items-center gap-2"><label for="ex-am" class="!mb-0">Amenaza</label>
+              <select id="ex-am" class="!w-auto !py-1.5"><option value="">Todas</option><option value="Inundacion">Inundación</option><option value="Flujos">Flujos</option><option value="RemocionMasa">Remoción en masa</option></select></div>
+            <button type="button" class="sim-btn" id="ex-extent" aria-pressed="false">Ver localidades alejadas</button>
+          </div>
+          <div class="sim-canvas-wrap" style="aspect-ratio:16/10"><canvas id="cv-explore" aria-label="Mapa explorable de manzanas urbanas y vías de evacuación con su prioridad"></canvas></div>
+          <div class="sim-bottombar"><div class="legend" id="ex-legend"></div><span id="ex-count" class="text-[#ebb867]"></span></div>
+        </div>
+        <aside class="xl:col-span-3 panel-card p-5" aria-live="polite">
+          <div class="section-kicker">Ficha</div>
+          <div id="ex-card" class="mt-2 text-[13px] text-[#a9bcc0]">Pase el cursor o haga clic sobre una unidad del mapa.</div>
+          <div class="mt-5 pt-4 border-t border-[#21363c]">
+            <div class="section-kicker mb-2">Distribución en la vista</div>
+            <div id="ex-dist"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Resultados · Tablas 40 a 43 de la tesis</div>
+      <h2 class="section-title">Susceptibilidad, pendiente, población y vías</h2>
+      <div class="mt-5" data-tabs>
+        <div class="tabs-list"><button data-tab="t40">Susceptibilidad</button><button data-tab="t41">Pendiente FAO</button><button data-tab="t42">Unidades habitacionales</button><button data-tab="t43">Vías</button></div>
+
+        <div data-panel="t40" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 panel-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <h3 class="font-display text-lg font-bold">Proporción del ámbito por clase de susceptibilidad</h3>
+              <div class="seg" role="group" aria-label="Ámbito" id="t40-scope"><button type="button" data-s="u" aria-pressed="true">Área urbana (467 ha)</button><button type="button" data-s="t" aria-pressed="false">Tramo (34 ha)</button></div>
+            </div>
+            <div id="ch-t40"></div>
+            <div class="legend mt-3 font-mono-tech text-[11px]"><span><i style="--c:#f2d16b"></i>Moderada</span><span><i style="--c:#f0a04b"></i>Alta</span><span><i style="--c:#c2362f"></i>Muy Alta</span></div>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <div class="callout alert"><div class="callout-title">Tramo de estudio</div>El <strong>100 %</strong> de la huella del MDT (33,99 ha) está en susceptibilidad Muy Alta de inundación; además, 12,8 % en Alta a flujos y 7,3 % en Alta a anegamiento. En el 81,1 % actúa una sola amenaza, en el 17,7 % dos y en el 1,2 % tres.</div>
+            <div class="callout info"><div class="callout-title">Área urbana</div>La inundación por desborde afecta al <strong>37,4 %</strong> en alguna clase; los flujos en masa alcanzan clase Alta en el 16,7 %.</div>
+            <div class="callout"><div class="callout-title">Consecuencia</div>Como la cartografía municipal asigna Muy Alta a todo el tramo, no diferencia sectores dentro del corredor: esa diferenciación interna depende de los productos topográficos e hidrogeomorfológicos (etapa 04). <span class="src">§3.5.6</span></div>
+          </div>
+        </div>
+
+        <div data-panel="t41" class="mt-5 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h3 class="font-display text-lg font-bold">Superficie por clase de pendiente FAO (%)</h3>
+            <div class="legend font-mono-tech text-[11px]" id="t41-legend"></div>
+          </div>
+          <div id="ch-t41"></div>
+          <p class="text-[13px] text-[#a9bcc0] mt-3 leading-relaxed">Contraste marcado: en la comuna el <strong class="text-[#f2eee4]">75,0 %</strong> es escarpado o muy escarpado (&gt; 30 %); en el área urbana predominan las clases 3 y 4, y el 84,4 % de las manzanas urbanas está entre 2 y 10 %; en el tramo, el <strong class="text-[#f2eee4]">78,2 %</strong> tiene pendiente bajo 5 %, coherente con la pendiente longitudinal de 1,30 % medida con los puntos de apoyo.</p>
+        </div>
+
+        <div data-panel="t42" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 panel-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <h3 class="font-display text-lg font-bold">Priorización de unidades habitacionales</h3>
+              <div class="seg" role="group" aria-label="Variable" id="t42-var"><button type="button" data-v="mz" aria-pressed="true">Manzanas urbanas</button><button type="button" data-v="pe" aria-pressed="false">Personas</button><button type="button" data-v="al" aria-pressed="false">Aldeas</button><button type="button" data-v="ru" aria-pressed="false">Edif. rurales</button></div>
+            </div>
+            <div id="ch-t42"></div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="tech-table-wrap">
+              <table class="tech-table">
+                <caption>Tabla 42 · Personas según Censo 2024. La edificación rural no tiene población asociada.</caption>
+                <thead><tr><th>Prioridad</th><th class="num">Manz. urb.</th><th class="num">Personas</th><th class="num">Manz. aldea</th><th class="num">Pers.</th><th class="num">Edif. rur.</th></tr></thead>
+                <tbody>
+                  <tr><td>Sin prioridad</td><td class="num">135</td><td class="num">7.002</td><td class="num">61</td><td class="num">34</td><td class="num">2.192</td></tr>
+                  <tr><td>Baja</td><td class="num">123</td><td class="num">4.250</td><td class="num">82</td><td class="num">99</td><td class="num">1.542</td></tr>
+                  <tr><td>Media</td><td class="num">38</td><td class="num">2.148</td><td class="num">26</td><td class="num">146</td><td class="num">236</td></tr>
+                  <tr><td>Alta</td><td class="num">4</td><td class="num">342</td><td class="num">1</td><td class="num">18</td><td class="num">0</td></tr>
+                  <tr><td>Muy alta</td><td class="num">1</td><td class="num">64</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                </tbody>
+                <tfoot><tr><td>Total</td><td class="num">301</td><td class="num">13.806</td><td class="num">170</td><td class="num">297</td><td class="num">3.970</td></tr></tfoot>
+              </table>
+            </div>
+            <p class="text-[12px] text-[#7f989e] mt-3 leading-relaxed">Ninguna edificación rural supera la prioridad Media porque su H es constante (= 1), no necesariamente por menor exposición. En aldeas, el resultado está condicionado por la escasa población con código de manzana en el censo.</p>
+          </div>
+        </div>
+
+        <div data-panel="t43" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 panel-card p-5">
+            <h3 class="font-display text-lg font-bold mb-3">Longitud de vías de evacuación por prioridad (km)</h3>
+            <div id="ch-t43"></div>
+            <p class="text-[13px] text-[#a9bcc0] mt-3">De los 66,49 km, el 24,9 % es Alta o Muy alta y el 17,4 % de la longitud total tiene pendientes sobre 15 %.</p>
+          </div>
+          <div class="lg:col-span-5 panel-card p-5">
+            <div class="section-kicker">14 tramos de prioridad Muy alta · 3,55 km</div>
+            <ul id="t43-list" class="mt-3 grid gap-1.5 text-[13px]"></ul>
+            <p class="text-[12px] text-[#7f989e] mt-3">En su mayoría asociados a remoción o flujos en masa con pendientes moderadamente escarpadas a escarpadas; solo la Calle Las Brisas Oriente se asocia a inundación por desborde de río. Clic en un tramo para verlo en el mapa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Interpretación y limitaciones · §3.5.6</div>
+      <h2 class="section-title">Lo que el índice no dice</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-5">
+        <div class="callout warn reveal"><div class="callout-title">Cartografía municipal</div>No informa escala, método ni fecha de elaboración de sus clases de susceptibilidad.</div>
+        <div class="callout warn reveal"><div class="callout-title">Pendiente a 12,5 m</div>El modelo ALOS PALSAR suaviza la pendiente en manzanas pequeñas; cuando no alcanzaban una celda completa se usó el valor de su centro.</div>
+        <div class="callout warn reveal"><div class="callout-title">Población</div>Se repartió en proporción a la superficie afectada: una aproximación en las manzanas grandes. En aldeas hay ≈ 300 personas con código de manzana para ≈ 2.100 viviendas, por lo que H queda subestimado.</div>
+        <div class="callout warn reveal"><div class="callout-title">Edificación rural</div>Sin población asociada: H = 1 fijo.</div>
+        <div class="callout warn reveal"><div class="callout-title">Ámbito del tramo</div>Corresponde a la huella del MDT (34 ha), no al área de 143 ha delimitada en Google Earth Pro.</div>
+        <div class="callout alert reveal"><div class="callout-title">Pesos no validados</div>Los pesos y umbrales de ambos índices son una propuesta del proyecto, basada en criterio técnico y no en una norma.</div>
+      </div>
+      <div class="callout info mt-5">
+        <div class="callout-title">Notas de consistencia detectadas en la tesis</div>
+        El texto de §3.5.4 dice «163 de las 301 manzanas presentan alguna prioridad», pero la Tabla 42 suma 166 (123 + 38 + 4 + 1); los datos geoespaciales también dan 166.
+        En la Tabla 42 aparecen «4.25» y «3.97», que corresponden a 4.250 personas y 3.970 edificaciones. Aquí se muestran los valores corregidos.
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="geo_grd.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, D = window.ElquiGRD, fmt = A.fmt;
+    const PR = ["Sin", "Baja", "Media", "Alta", "Muy alta"];
+    const PRC = { "Sin": "rgba(127,152,158,0.28)", "Baja": "#f2d16b", "Media": "#f0a04b", "Alta": "#e0533a", "Muy alta": "#9e1f3c" };
+    const RAMP = {
+      S: ["rgba(127,152,158,0.28)", "#f2d16b", "#f0a04b", "#c2362f"],
+      P: ["rgba(127,152,158,0.28)", "#bfe6d2", "#5fbf92", "#1f7a55"],
+      H: ["rgba(127,152,158,0.28)", "#d9d2f7", "#a796e6", "#5e48bf"]
+    };
+    const LBL = { S: ["Sin", "Moderada", "Alta", "Muy Alta"], P: ["—", "1", "2", "3"], H: ["—", "0–10 pers.", "11–50", "> 50"] };
+    const band = (I) => (I <= 0 ? "Sin" : I <= 6 ? "Baja" : I <= 12 ? "Media" : I <= 18 ? "Alta" : "Muy alta");
+    const iColor = (I) => PRC[band(I)];
+
+    // centroides y núcleo urbano
+    D.manzanas.forEach((m) => { const r = m.r[0]; m.cx = r.reduce((a, p) => a + p[0], 0) / r.length; m.cy = r.reduce((a, p) => a + p[1], 0) / r.length; });
+    const med = (k) => D.manzanas.map((m) => m[k]).sort((a, b) => a - b)[150];
+    const MX = med("cx"), MY = med("cy");
+    D.manzanas.forEach((m) => { m.core = Math.hypot(m.cx - MX, m.cy - MY) < 2600; });
+    const B_CORE = A.boundsOf(D.manzanas.filter((m) => m.core).flatMap((m) => m.r));
+    const B_ALL = A.boundsOf(D.manzanas.flatMap((m) => m.r));
+    const B_VIAS = A.boundsOf(D.vias.flatMap((v) => v.l));
+    const B_VURB = A.boundsOf(D.vias.filter((v) => Math.hypot(v.l[0][0][0] - MX, v.l[0][0][1] - MY) < 3000).flatMap((v) => v.l));
+    const sVal = (m) => (m.s === "Sin" ? 0 : m.S);
+
+    function pip(x, y, ring) {
+      let c = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    }
+    function hitManzana(mv, list, px, py) {
+      const e = mv.e(px), n = mv.n(py);
+      for (const m of list) { for (const r of m.r) if (pip(e, n, r)) return m; }
+      return null;
+    }
+    function hitVia(mv, px, py, tol) {
+      let best = null, bd = tol || 7;
+      D.vias.forEach((v) => v.l.forEach((ln) => {
+        for (let i = 1; i < ln.length; i++) {
+          const x1 = mv.x(ln[i - 1][0]), y1 = mv.y(ln[i - 1][1]), x2 = mv.x(ln[i][0]), y2 = mv.y(ln[i][1]);
+          const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1;
+          let t = ((px - x1) * dx + (py - y1) * dy) / L2; t = Math.max(0, Math.min(1, t));
+          const d = Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+          if (d < bd) { bd = d; best = v; }
+        }
+      }));
+      return best;
+    }
+    function drawManz(ctx, mv, list, colorOf, hl) {
+      list.forEach((m) => {
+        ctx.beginPath(); mv.path(ctx, m.r, true);
+        ctx.fillStyle = colorOf(m); ctx.fill();
+        ctx.strokeStyle = "rgba(8,16,18,0.85)"; ctx.lineWidth = 0.7; ctx.stroke();
+      });
+      if (hl && hl.r) { ctx.beginPath(); mv.path(ctx, hl.r, true); ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 2.2; ctx.stroke(); }
+    }
+    function drawRiverHint(ctx, mv) {
+      const G = window.ElquiGeo; if (!G) return;
+      ctx.save(); ctx.beginPath(); mv.path(ctx, G.agua, true); ctx.fillStyle = "rgba(47,149,194,0.75)"; ctx.fill("evenodd"); ctx.restore();
+    }
+    const amName = (s) => s.replace(/RemocionMasa/g, "Remoción en masa").replace(/Inundacion/g, "Inundación");
+    function manzCard(m) {
+      return `<div class="font-display text-[17px] text-[#f2eee4] font-bold">Manzana urbana</div>
+        <div class="mt-2"><span class="status" style="color:${m.pr === "Sin" ? "#a9bcc0" : PRC[m.pr]};background:rgba(255,255,255,0.05)">Prioridad ${m.pr === "Sin" ? "sin prioridad" : m.pr}</span></div>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12px]">
+          <dt class="text-[#7f989e]">Amenaza(s)</dt><dd class="text-[#e2dccd]">${m.am ? amName(m.am) : "—"}</dd>
+          <dt class="text-[#7f989e]">Susceptib.</dt><dd class="text-[#e2dccd]">${m.s} → S = ${sVal(m)}</dd>
+          <dt class="text-[#7f989e]">Pendiente</dt><dd class="text-[#e2dccd]">${fmt(m.pend, 1)} % · ${m.fao} → P = ${m.P}</dd>
+          <dt class="text-[#7f989e]">Personas</dt><dd class="text-[#e2dccd]">${fmt(m.pe, 0)} → H = ${m.H}</dd>
+          <dt class="text-[#7f989e]">Viviendas</dt><dd class="text-[#e2dccd]">${fmt(m.vi, 0)}</dd>
+        </dl>
+        <div class="formula mt-3">I = <span class="v">${sVal(m)}</span> × <span class="v">${m.P}</span> × <span class="v">${m.H}</span> = <b class="text-[#f2eee4]">${m.I}</b></div>`;
+    }
+    function viaCard(v) {
+      return `<div class="font-display text-[17px] text-[#f2eee4] font-bold">${v.n || "Tramo sin nombre"}</div>
+        <div class="mt-2"><span class="status" style="color:${PRC[v.pr]};background:rgba(255,255,255,0.05)">Prioridad ${v.pr}</span></div>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12px]">
+          <dt class="text-[#7f989e]">Amenaza</dt><dd class="text-[#e2dccd]">${v.am}</dd>
+          <dt class="text-[#7f989e]">Longitud</dt><dd class="text-[#e2dccd]">${fmt(v.L, 1)} m</dd>
+          <dt class="text-[#7f989e]">Fr. susc. A/MA</dt><dd class="text-[#e2dccd]">${fmt(v.fs * 100, 0)} %</dd>
+          <dt class="text-[#7f989e]">Fr. pend. &gt;15 %</dt><dd class="text-[#e2dccd]">${fmt(v.fp * 100, 0)} %</dd>
+        </dl>
+        <div class="formula mt-3">3 × <span class="v">${fmt(v.fs, 2)}</span> + 3 × <span class="v">${fmt(v.fp, 2)}</span> = <b class="text-[#f2eee4]">${fmt(v.I, 2)}</b></div>`;
+    }
+
+    /* ================= VIDEO ================= */
+    const hov = document.getElementById("grd-hover");
+    const legendV = document.getElementById("grd-video-legend");
+    const legendSets = {
+      base: [["#2f95c2", "Río Elqui (agua)"], ["rgba(127,152,158,0.5)", "Manzanas censales 2024"]],
+      S: LBL.S.map((l, i) => [RAMP.S[i], "S = " + i + " · " + l]),
+      P: [1, 2, 3].map((i) => [RAMP.P[i], "P = " + i]),
+      H: [1, 2, 3].map((i) => [RAMP.H[i], "H = " + i + " · " + LBL.H[i]]),
+      pr: PR.map((p) => [PRC[p], p === "Sin" ? "Sin prioridad" : p])
+    };
+    function setLegend(el, set) { el.innerHTML = set.map(([c, l]) => `<span><i style="--c:${c}"></i>${l}</span>`).join(""); }
+    const scenes = [
+      { title: "Tres insumos superpuestos", short: "Insumos", d: 6, k: "base", text: "Cartografía GRD municipal (4 amenazas), pendiente ALOS PALSAR 12,5 m en 8 clases FAO y población del Censo 2024, todo en EPSG:32719." },
+      { title: "Factor S · susceptibilidad", short: "S", d: 6, k: "S", text: "Clase máxima que afecta a cada manzana (0 a 3), solo si cubre al menos el 10 % de su superficie. 135 de 301 manzanas quedan sin susceptibilidad." },
+      { title: "Factor P · pendiente", short: "P", d: 6, k: "P", text: "Depende de la amenaza: en inundación el terreno plano puntúa 3; en remoción y flujos, la ladera escarpada puntúa 3." },
+      { title: "Factor H · población", short: "H", d: 6, k: "H", text: "Personas censadas por manzana: 0–10 → 1, 11–50 → 2, más de 50 → 3." },
+      { title: "Producto I = S × P × H", short: "I", d: 6, k: "pr", text: "El índice va de 0 a 27. La única manzana Muy alta (I = 27) combina susceptibilidad Muy Alta de inundación, terreno plano y 64 personas." },
+      { title: "Bandas de prioridad", short: "Prioridad", d: 7, k: "pr", text: "Sin 135 · Baja 123 · Media 38 · Alta 4 · Muy alta 1. Las manzanas Alta y Muy alta concentran 406 personas." },
+      { title: "Vías de evacuación", short: "Vías", d: 7, k: "pr", text: "276 tramos (66,49 km) con un índice aditivo 0–6. 14 tramos Muy alta, casi todos por flujos o remoción en pendientes escarpadas." }
+    ];
+    const coreList = D.manzanas.filter((m) => m.core);
+    const top = D.manzanas.reduce((a, m) => (m.I > a.I ? m : a), D.manzanas[0]);
+    const PRcount = PR.map((pr) => D.manzanas.filter((m) => m.pr === pr).length);
+    A.Player({
+      root: "#grd-player", scenes,
+      onScene: (i, s) => { setLegend(legendV, legendSets[s.k]); },
+      onLeave: () => { hov.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !document.getElementById("grd-player").classList.contains("captions-off");
+        const E = A.ease, p = st.p;
+        if (st.scene === 6) {
+          // de la comuna completa al núcleo urbano
+          const z = E.inOut(E.seg(p, 0.45, 0.8));
+          const lerp = (a, b) => a + (b - a) * z;
+          const Bz = { eMin: lerp(B_VIAS.eMin, B_VURB.eMin), eMax: lerp(B_VIAS.eMax, B_VURB.eMax), nMin: lerp(B_VIAS.nMin, B_VURB.nMin), nMax: lerp(B_VIAS.nMax, B_VURB.nMax) };
+          const mv = A.mapView(w, h, Bz, { l: 30, r: capOn ? 340 : 30, t: 46, b: 36 });
+          A.drawGrid(ctx, mv, w, h, "rgba(70,174,207,0.05)", z > 0.5 ? 500 : 5000);
+          drawRiverHint(ctx, mv);
+          D.manzanas.forEach((m) => { ctx.beginPath(); mv.path(ctx, m.r, true); ctx.fillStyle = "rgba(127,152,158,0.32)"; ctx.fill(); });
+          const k = E.out(E.seg(p, 0, 0.4));
+          const wd = 1 + 1.2 * z;
+          ["Baja", "Media", "Alta", "Muy alta"].forEach((pr, oi) => {
+            if (oi / 4 > k) return;
+            ctx.strokeStyle = PRC[pr]; ctx.lineWidth = (pr === "Muy alta" ? 3.4 : pr === "Alta" ? 2.4 : 1.5) * wd;
+            D.vias.filter((v) => v.pr === pr).forEach((v) => { ctx.beginPath(); mv.path(ctx, v.l, false); ctx.stroke(); });
+          });
+          if (k >= 1) {
+            const pulse = (st.clock % 1.4) / 1.4;
+            D.vias.filter((v) => v.pr === "Muy alta").forEach((v) => {
+              const ln = v.l[0], q = ln[Math.floor(ln.length / 2)];
+              ctx.strokeStyle = "#ff6b8b"; ctx.globalAlpha = 0.9 - 0.7 * pulse; ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(mv.x(q[0]), mv.y(q[1]), 7 + 9 * pulse, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+            });
+          }
+          A.tag(ctx, z < 0.5 ? "Vías de evacuación · toda la comuna (14 tramos Muy alta señalados)" : "Acercamiento al área urbana de Vicuña", 30, 26, { color: "#f0a0b8", border: "#d96b8c" });
+          mv.scaleBar(ctx, 30, h - 16, "#f2eee4");
+          if (st.mouse.in) { const v = hitVia(mv, st.mouse.x, st.mouse.y, 8); hov.textContent = v ? `${v.n || "Tramo sin nombre"} · I ${fmt(v.I, 2)} · ${v.pr}` : "—"; }
+          return;
+        }
+        const mv = A.mapView(w, h, B_CORE, { l: 30, r: capOn ? 320 : 30, t: 46, b: 30 });
+        drawRiverHint(ctx, mv);
+        const k = st.scene === 0 ? E.out(E.seg(p, 0, 0.6)) : 1;
+        let colorOf;
+        if (st.scene === 0) colorOf = () => `rgba(127,152,158,${0.12 + 0.35 * k})`;
+        else if (st.scene === 1) colorOf = (m) => RAMP.S[sVal(m)];
+        else if (st.scene === 2) colorOf = (m) => (sVal(m) ? RAMP.P[m.P] : RAMP.P[0]);
+        else if (st.scene === 3) colorOf = (m) => RAMP.H[m.H];
+        else if (st.scene === 4) colorOf = (m) => { const f = E.seg(p, 0, 0.8); return m.I <= 27 * f ? iColor(m.I) : "rgba(127,152,158,0.18)"; };
+        else colorOf = (m) => PRC[m.pr];
+        const sweep = st.scene === 0 ? 1 : E.out(E.seg(p, 0, 0.45));
+        const xCut = B_CORE.eMin + (B_CORE.eMax - B_CORE.eMin) * sweep;
+        drawManz(ctx, mv, coreList, (m) => (m.cx <= xCut ? colorOf(m) : "rgba(127,152,158,0.18)"));
+        if (st.scene === 0) {
+          const labels = ["Susceptibilidad GRD municipal", "Pendiente ALOS PALSAR → 8 clases FAO", "Censo 2024 · manzanas"];
+          labels.forEach((t, i) => { if (p > 0.15 + i * 0.2) A.tag(ctx, `${i + 1}. ${t}`, 40, 70 + i * 26, { color: ["#ff9d8a", "#7be0b2", "#c9bff5"][i], border: ["#e0533a", "#47a87c", "#9d8ee0"][i] }); });
+        }
+        if (st.scene === 4 || st.scene === 5) {
+          const x = mv.x(top.cx), y = mv.y(top.cy);
+          const pulse = (st.clock % 1.2) / 1.2;
+          ctx.strokeStyle = "#f2eee4"; ctx.globalAlpha = 1 - pulse; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 8 + pulse * 22, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+          A.tag(ctx, `I = ${sVal(top)} × ${top.P} × ${top.H} = ${top.I}`, x + 14, y - 12, { color: "#f2eee4", border: "#9e1f3c" });
+        }
+        if (st.scene === 5) {
+          const bx = 40, by = 160, bw = 28, mx = Math.max(...PRcount);
+          ctx.fillStyle = "rgba(8,16,18,0.85)"; ctx.fillRect(bx - 12, by - 118, 5 * (bw + 8) + 16, 140);
+          PRcount.forEach((c, i) => {
+            const hh = 90 * (c / mx) * E.out(E.seg(p, 0.1, 0.7));
+            ctx.fillStyle = i === 0 ? "#7f989e" : PRC[PR[i]]; ctx.fillRect(bx + i * (bw + 8), by - hh, bw, hh);
+            ctx.fillStyle = "#f2eee4"; ctx.font = "600 10px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+            ctx.fillText(String(c), bx + i * (bw + 8) + bw / 2, by - hh - 5);
+            ctx.fillStyle = "#a9bcc0"; ctx.font = "500 9px 'JetBrains Mono', monospace"; ctx.fillText(["Sin", "Baja", "Media", "Alta", "M.alta"][i], bx + i * (bw + 8) + bw / 2, by + 13);
+          });
+          ctx.textAlign = "left";
+        }
+        mv.scaleBar(ctx, 30, h - 14, "#f2eee4");
+        if (st.mouse.in) {
+          const m = hitManzana(mv, coreList, st.mouse.x, st.mouse.y);
+          hov.textContent = m ? `S ${sVal(m)} × P ${m.P} × H ${m.H} = I ${m.I} · ${m.pr} · ${fmt(m.pe, 0)} pers.` : "—";
+          if (m) { ctx.beginPath(); mv.path(ctx, m.r, true); ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 2; ctx.stroke(); A.updateCoordBar(mv.e(st.mouse.x), mv.n(st.mouse.y), null, "Etapa 06 · manzana bajo el cursor"); }
+        }
+      }
+    });
+
+    /* ================= CALCULADORAS ================= */
+    const $ = (id) => document.getElementById(id);
+    function calcI() {
+      const am = $("c-am").value, sc = +$("c-s").value, cov = +$("c-cov").value, fao = +$("c-fao").value, pe = +$("c-h").value;
+      $("c-cov-v").textContent = cov + " %"; $("c-h-v").textContent = pe;
+      const S = cov >= 10 ? sc : 0;
+      const P = am === "agua" ? (fao <= 3 ? 3 : fao <= 5 ? 2 : 1) : (fao >= 6 ? 3 : fao >= 4 ? 2 : 1);
+      const H = pe > 50 ? 3 : pe > 10 ? 2 : 1;
+      const I = S * P * H, b = band(I);
+      $("c-i").textContent = I;
+      $("c-band").innerHTML = `<span class="status" style="color:${b === "Sin" ? "#a9bcc0" : PRC[b]};background:rgba(255,255,255,0.06)">Prioridad ${b === "Sin" ? "sin prioridad" : b}</span>`;
+      $("c-formula").innerHTML = `S = <span class="v">${S}</span> ${cov < 10 && sc > 0 ? '<span class="text-[#ff9d8a]">(la clase cubre &lt; 10 %: no se considera)</span>' : ""}<br>
+        P = <span class="v">${P}</span> <span class="text-[#7f989e]">(${am === "agua" ? "inundación/anegamiento" : "remoción/flujos"}, clase FAO ${fao})</span><br>
+        H = <span class="v">${H}</span> <span class="text-[#7f989e]">(${pe === 0 ? "edificación rural o sin población" : pe + " personas"})</span><br>
+        I = ${S} × ${P} × ${H} = <b class="text-[#f2eee4]">${I}</b>`;
+      let html = `<div></div>` + [1, 2, 3].map((p) => `<div class="text-center text-[#7f989e]">P = ${p}</div>`).join("");
+      [0, 1, 2, 3].forEach((s) => {
+        html += `<div class="text-[#7f989e] flex items-center">S = ${s}</div>`;
+        [1, 2, 3].forEach((p) => {
+          const v = s * p * H, on = s === S && p === P;
+          html += `<div class="rounded-md py-2 text-center font-semibold" style="background:${v === 0 ? "#21363c" : iColor(v)};color:${v >= 13 ? "#fff" : v === 0 ? "#a9bcc0" : "#081012"};${on ? "outline:2px solid #f2eee4;outline-offset:1px" : "opacity:.78"}">${v}</div>`;
+        });
+      });
+      $("c-matrix").innerHTML = html;
+    }
+    ["c-am", "c-s", "c-cov", "c-fao", "c-h"].forEach((id) => $(id).addEventListener("input", calcI));
+    calcI();
+
+    function calcV() {
+      const a = +$("v-a").value / 100, b = +$("v-b").value / 100;
+      $("v-a-v").textContent = Math.round(a * 100) + " %"; $("v-b-v").textContent = Math.round(b * 100) + " %";
+      const I = 3 * a + 3 * b;
+      const bd = I < 1.5 ? "Baja" : I < 3 ? "Media" : I <= 4.5 ? "Alta" : "Muy alta";
+      $("v-i").textContent = fmt(I, 2);
+      $("v-formula").innerHTML = `3 × <span class="v">${fmt(a, 2)}</span> + 3 × <span class="v">${fmt(b, 2)}</span> = <b class="text-[#f2eee4]">${fmt(I, 2)}</b>`;
+      $("v-marker").style.left = (I / 6 * 100) + "%";
+      $("v-band").innerHTML = `<span class="status" style="color:${PRC[bd]};background:rgba(255,255,255,0.06)">Prioridad ${bd}</span> <span class="font-mono-tech text-[11px] text-[#7f989e] ml-2">Baja &lt; 1,5 · Media 1,5–3 · Alta 3–4,5 · Muy alta &gt; 4,5</span>`;
+    }
+    ["v-a", "v-b"].forEach((id) => $(id).addEventListener("input", calcV));
+    calcV();
+
+    /* ================= EXPLORADOR ================= */
+    const ex = { layer: "manz", v: "pr", am: "", all: false, pin: null };
+    const cvEx = $("cv-explore");
+    document.querySelectorAll("[data-layer]").forEach((b) => b.addEventListener("click", () => {
+      ex.layer = b.dataset.layer; ex.pin = null; lastHover = undefined;
+      document.querySelectorAll("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("ex-var").style.display = ex.layer === "manz" ? "" : "none";
+      ex.all = ex.layer === "vias"; $("ex-extent").setAttribute("aria-pressed", String(ex.all)); setExtentLabel();
+      updateSide();
+    }));
+    document.querySelectorAll("[data-var]").forEach((b) => b.addEventListener("click", () => {
+      ex.v = b.dataset.var; document.querySelectorAll("[data-var]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); updateSide();
+    }));
+    $("ex-am").addEventListener("change", (e) => { ex.am = e.target.value; ex.pin = null; updateSide(); });
+    $("ex-extent").addEventListener("click", (e) => { ex.all = !ex.all; e.currentTarget.setAttribute("aria-pressed", String(ex.all)); setExtentLabel(); updateSide(); });
+
+    function setExtentLabel() { $("ex-extent").textContent = ex.all ? "Ver área urbana" : (ex.layer === "manz" ? "Ver localidades alejadas" : "Ver toda la comuna"); }
+    const amMatch = (m) => {
+      if (!ex.am) return true;
+      if (m.r) return m.am.split(", ").includes(ex.am);
+      return ex.am === "Inundacion" ? /Inundación/.test(m.am) : ex.am === "Flujos" ? /Flujo/.test(m.am) : /Remoción/.test(m.am);
+    };
+    function exColor(m) {
+      if (!amMatch(m)) return "rgba(127,152,158,0.08)";
+      if (ex.v === "pr") return PRC[m.pr];
+      if (ex.v === "S") return RAMP.S[sVal(m)];
+      if (ex.v === "P") return RAMP.P[m.P];
+      if (ex.v === "H") return RAMP.H[m.H];
+      return iColor(m.I);
+    }
+    function exLegend() {
+      if (ex.layer === "vias") return legendSets.pr.slice(1);
+      if (ex.v === "I") return [[PRC.Sin, "I = 0"], [PRC.Baja, "1–6"], [PRC.Media, "7–12"], [PRC.Alta, "13–18"], [PRC["Muy alta"], "19–27"]];
+      return legendSets[ex.v];
+    }
+    const idle = "Pase el cursor o haga clic sobre una unidad del mapa.";
+    function miniBars(rows) {
+      const mx = Math.max(1e-9, ...rows.map((r) => r[1]));
+      $("ex-dist").innerHTML = rows.map(([l, v, d, c]) => `<div class="mb-2"><div class="flex justify-between text-[12px]"><span class="text-[#e2dccd]">${l}</span><span class="font-mono-tech text-[#a9bcc0]">${d}</span></div><div class="h-2 rounded-full bg-[#16272b] mt-1 overflow-hidden"><div class="h-full rounded-full" style="width:${(v / mx) * 100}%;background:${c};transition:width .4s"></div></div></div>`).join("");
+    }
+    function updateSide() {
+      setLegend($("ex-legend"), exLegend());
+      if (ex.layer === "manz") {
+        const list = D.manzanas.filter((m) => (ex.all || m.core) && amMatch(m));
+        $("ex-count").textContent = `${list.length} manzanas · ${fmt(list.reduce((a, m) => a + m.pe, 0), 0)} personas`;
+        miniBars(PR.map((p) => { const n = list.filter((m) => m.pr === p).length; return [p === "Sin" ? "Sin prioridad" : p, n, String(n), p === "Sin" ? "#7f989e" : PRC[p]]; }));
+      } else {
+        const list = D.vias.filter(amMatch);
+        const km = (p) => list.filter((v) => v.pr === p).reduce((a, v) => a + v.L, 0) / 1000;
+        $("ex-count").textContent = `${list.length} tramos · ${fmt(list.reduce((a, v) => a + v.L, 0) / 1000, 2)} km`;
+        miniBars(PR.slice(1).map((p) => [p, km(p), fmt(km(p), 2) + " km", PRC[p]]));
+      }
+      if (!ex.pin) $("ex-card").innerHTML = idle;
+    }
+    let exMv = null, lastHover;
+    cvEx.addEventListener("click", (ev) => {
+      if (!exMv) return; const r = cvEx.getBoundingClientRect(); const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      const hit = ex.layer === "manz" ? hitManzana(exMv, D.manzanas.filter((m) => ex.all || m.core), x, y) : hitVia(exMv, x, y, 8);
+      ex.pin = hit;
+      $("ex-card").innerHTML = hit ? (ex.layer === "manz" ? manzCard(hit) : viaCard(hit)) + '<p class="mt-2 font-mono-tech text-[10.5px] text-[#7f989e]">Fijada · clic en un espacio vacío para soltar</p>' : idle;
+    });
+    A.liveCanvas(cvEx, (ctx, w, h, t, mouse) => {
+      ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+      let hv = null;
+      if (ex.layer === "manz") {
+        const list = D.manzanas.filter((m) => ex.all || m.core);
+        exMv = A.mapView(w, h, ex.all ? B_ALL : B_CORE, 24);
+        A.drawGrid(ctx, exMv, w, h, "rgba(70,174,207,0.05)", ex.all ? 2000 : 500);
+        drawRiverHint(ctx, exMv);
+        hv = mouse.in ? hitManzana(exMv, list, mouse.x, mouse.y) : null;
+        drawManz(ctx, exMv, list, exColor, hv || ex.pin);
+        if (hv !== lastHover) { lastHover = hv; if (!ex.pin) $("ex-card").innerHTML = hv ? manzCard(hv) : idle; }
+        exMv.north(ctx, w - 24, 34, "#f2eee4");
+      } else {
+        exMv = A.mapView(w, h, ex.all ? B_VIAS : B_VURB, 24);
+        A.drawGrid(ctx, exMv, w, h, "rgba(70,174,207,0.05)", ex.all ? 5000 : 500);
+        drawRiverHint(ctx, exMv);
+        D.manzanas.forEach((m) => { ctx.beginPath(); exMv.path(ctx, m.r, true); ctx.fillStyle = "rgba(127,152,158,0.3)"; ctx.fill(); });
+        hv = mouse.in ? hitVia(exMv, mouse.x, mouse.y, 8) : null;
+        ["Baja", "Media", "Alta", "Muy alta"].forEach((pr) => D.vias.filter((v) => v.pr === pr).forEach((v) => {
+          ctx.beginPath(); exMv.path(ctx, v.l, false);
+          ctx.strokeStyle = amMatch(v) ? PRC[pr] : "rgba(127,152,158,0.15)"; ctx.lineWidth = (pr === "Muy alta" ? 3.4 : pr === "Alta" ? 2.4 : 1.4) * (ex.all ? 1 : 1.6); ctx.stroke();
+        }));
+        if (ex.all) D.vias.filter((v) => v.pr === "Muy alta" && amMatch(v)).forEach((v) => { const q = v.l[0][Math.floor(v.l[0].length / 2)]; ctx.strokeStyle = "#ff6b8b"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(exMv.x(q[0]), exMv.y(q[1]), 8, 0, 7); ctx.stroke(); });
+        const sel = hv || ex.pin;
+        if (sel && sel.l) { ctx.beginPath(); exMv.path(ctx, sel.l, false); ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 6; ctx.globalAlpha = 0.55; ctx.stroke(); ctx.globalAlpha = 1; }
+        if (hv !== lastHover) { lastHover = hv; if (!ex.pin) $("ex-card").innerHTML = hv ? viaCard(hv) : idle; }
+      }
+      if (hv) A.updateCoordBar(exMv.e(mouse.x), exMv.n(mouse.y), null, "Etapa 06 · explorador");
+      exMv.scaleBar(ctx, 24, h - 16, "#f2eee4");
+    });
+    updateSide();
+
+    /* ================= GRÁFICOS ================= */
+    const T40 = {
+      u: { "Inundación por desborde": [29.12, 2.20, 6.03], Anegamiento: [0, 0, 0], "Remoción en masa": [1.59, 2.03, 0.22], "Flujos en masa": [0.76, 16.68, 0.44] },
+      t: { "Inundación por desborde": [0, 0, 100], Anegamiento: [0, 7.34, 0], "Remoción en masa": [0, 0, 0], "Flujos en masa": [0, 12.80, 0] }
+    };
+    function drawT40(s) {
+      const g = Object.keys(T40[s]);
+      A.charts.columns($("ch-t40"), {
+        title: "Tabla 40 · proporción por clase de susceptibilidad", groups: g, unit: " %", dec: 2, labels: true, max: s === "t" ? 100 : 30, tickDec: 0,
+        series: ["Moderada", "Alta", "Muy Alta"].map((n, i) => ({ name: n, color: ["#f2d16b", "#f0a04b", "#c2362f"][i], values: g.map((k) => T40[s][k][i]), display: g.map((k) => fmt(T40[s][k][i], 2) + " %") }))
+      });
+    }
+    document.querySelectorAll("#t40-scope button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#t40-scope button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawT40(b.dataset.s); }));
+    drawT40("u");
+
+    const T41 = { Comuna: [0.13, 0.20, 0.80, 2.71, 3.51, 17.67, 47.65, 27.34], "Área urbana": [7.18, 7.54, 32.67, 34.11, 11.31, 5.95, 1.19, 0.05], "Tramo de estudio": [12.64, 12.83, 52.77, 20.52, 1.19, 0.05, 0, 0] };
+    const T41C = { Comuna: "#9d8ee0", "Área urbana": "#ebb867", "Tramo de estudio": "#46aecf" };
+    const T41hidden = {};
+    function drawT41() {
+      A.charts.columns($("ch-t41"), {
+        title: "Tabla 41 · superficie por clase FAO", groups: ["1 · 0–1 %", "2 · 1–2", "3 · 2–5", "4 · 5–10", "5 · 10–15", "6 · 15–30", "7 · 30–60", "8 · > 60"], unit: " %", dec: 2, max: 60, height: 300,
+        series: Object.keys(T41).map((k) => ({ name: k, color: T41C[k], values: T41[k], hidden: T41hidden[k], display: T41[k].map((v) => fmt(v, 2) + " %") }))
+      });
+    }
+    $("t41-legend").innerHTML = Object.keys(T41).map((k) => `<button type="button" aria-pressed="true" data-k="${k}"><i style="--c:${T41C[k]}"></i>${k}</button>`).join("");
+    $("t41-legend").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k; T41hidden[k] = !T41hidden[k]; b.setAttribute("aria-pressed", String(!T41hidden[k])); drawT41(); }));
+    drawT41();
+
+    const T42 = { mz: [135, 123, 38, 4, 1], pe: [7002, 4250, 2148, 342, 64], al: [61, 82, 26, 1, 0], ru: [2192, 1542, 236, 0, 0] };
+    const T42U = { mz: "manzanas urbanas", pe: "personas (manzanas urbanas)", al: "manzanas de aldea", ru: "edificaciones rurales" };
+    function drawT42(v) {
+      const tot = T42[v].reduce((a, b) => a + b, 0);
+      A.charts.hbars($("ch-t42"), { title: "Tabla 42", labelW: 110, valW: 120, rowH: 38, items: PR.map((p, i) => ({ label: p === "Sin" ? "Sin prioridad" : p, value: T42[v][i], color: p === "Sin" ? "#7f989e" : PRC[p], display: `${fmt(T42[v][i], 0)} · ${fmt(T42[v][i] / tot * 100, 1)} %`, tip: `<b>${p}</b> · ${fmt(T42[v][i], 0)} ${T42U[v]}` })) });
+    }
+    document.querySelectorAll("#t42-var button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#t42-var button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawT42(b.dataset.v); }));
+    drawT42("mz");
+
+    A.charts.hbars($("ch-t43"), { title: "Tabla 43", labelW: 90, valW: 150, rowH: 40, items: [["Baja", 142, 34.87, 52.45], ["Media", 56, 15.06, 22.65], ["Alta", 64, 13.01, 19.57], ["Muy alta", 14, 3.55, 5.34]].map(([p, n, km, pc]) => ({ label: p, value: km, color: PRC[p], display: `${fmt(km, 2)} km · ${fmt(pc, 2)} %`, tip: `<b>${p}</b> · ${n} tramos · ${fmt(km, 2)} km` })) });
+    const mas = D.vias.filter((v) => v.pr === "Muy alta").sort((a, b) => b.I - a.I);
+    $("t43-list").innerHTML = mas.map((v) => `<li><button type="button" class="w-full text-left flex justify-between gap-3 px-2.5 py-1.5 rounded-md hover:bg-[#16272b] border border-transparent hover:border-[#314d54]" data-via="${D.vias.indexOf(v)}"><span class="text-[#e2dccd]">${v.n || "Tramo sin nombre"} <span class="text-[#7f989e] font-mono-tech text-[11px]">· ${fmt(v.L, 0)} m</span></span><span class="font-mono-tech text-[#ff9d8a]">I ${fmt(v.I, 2)}</span></button></li>`).join("");
+    $("t43-list").querySelectorAll("[data-via]").forEach((b) => b.addEventListener("click", () => {
+      const v = D.vias[+b.dataset.via];
+      document.querySelector('[data-layer="vias"]').click();
+      const q = v.l[0][0]; ex.all = Math.hypot(q[0] - MX, q[1] - MY) >= 3000 || !(q[0] >= B_VURB.eMin && q[0] <= B_VURB.eMax && q[1] >= B_VURB.nMin && q[1] <= B_VURB.nMax);
+      $("ex-extent").setAttribute("aria-pressed", String(ex.all)); setExtentLabel();
+      ex.pin = v; $("ex-card").innerHTML = viaCard(v) + '<p class="mt-2 font-mono-tech text-[10.5px] text-[#7f989e]">Fijada desde la lista</p>';
+      cvEx.scrollIntoView({ behavior: A.reducedMotion ? "auto" : "smooth", block: "center" });
+    }));
+  })();
+  </script>
+</body>
+</html>

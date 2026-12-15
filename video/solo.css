@@ -1,0 +1,14 @@
+/* Solo el reproductor, ocupando toda la ventana */
+html.solo, html.solo body { height: 100%; margin: 0; overflow: hidden; background: #070e10; }
+html.solo body { background-image: none; }
+html.solo body > *:not(.solo-frame) { display: none !important; }
+html.solo .solo-frame { position: fixed; inset: 0; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; }
+html.solo .solo-frame .sim-canvas-wrap { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; max-height: none; height: auto; }
+html.solo .solo-frame .player-controls { flex: none; }
+/* modo panel: compacto, sin barras de datos ni subtítulos (el panel 3D ya muestra el texto) */
+body.modo-panel .solo-frame .sim-topbar, body.modo-panel .solo-frame .sim-bottombar { display: none; }
+body.modo-panel .solo-frame .player-labels { display: none; }
+body.modo-panel .solo-frame .player-caption { display: none; }
+/* subtítulo siempre sobre el lienzo, también en pantallas angostas */
+html.solo .solo-frame .player-caption { position: absolute; left: auto; right: 16px; bottom: 14px; width: min(520px, calc(100% - 32px)); border-radius: 10px; border-width: 1px 1px 1px 3px; }
+@media (max-width: 640px) { html.solo .solo-frame .player-caption { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 8px 10px; } html.solo .solo-frame .player-caption .cap-text { font-size: 11.5px; } }

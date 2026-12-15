@@ -125,22 +125,68 @@ function resumen() {
     <div class="cta"><a href="#c1" data-cap="0">Empezar por el capítulo 1</a><a class="sec" href="index.html${esNucleo ? "#00" : "#" + NUM}">Ver en el sistema</a></div>`);
   sp.release(); sp.focusOn(core.group, esNucleo ? 40 : 38, new THREE.Vector3(0.1, 0.45, 1));
 }
-function abrir(k) {
-  k = (k + n) % n; cur = k; marcar();
+/* video animado del capítulo (copia de los "videos" del sitio de metodología, en video/NN.html) */
+const VID = `video/${NUM}.html`, VW = 760, VH = 475;
+let vidScene = -1;
+function vidFrame() { return pin.querySelector("#vhost iframe"); }
+function post(fr, m) { if (fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({ elquiVideo: true }, m), location.origin); }
+function ajustarVid() {
+  const h = pin.querySelector("#vhost"), fr = vidFrame(); if (!h || !fr) return;
+  const k = h.clientWidth / VW; fr.style.transform = `scale(${k})`; h.style.height = VH * k + "px";
+}
+new ResizeObserver(ajustarVid).observe(panel);
+function cuerpoCap(k) {
   const m = moons[k], it = m.it, txt = M.textos[`${it.e}-${String(it.c).padStart(2, "0")}`] || "";
-  history.replaceState(null, "", "#c" + it.c);
-  mostrar(`<div class="p-row"><span class="etq">${esNucleo ? "NÚCLEO" : "ETAPA " + NUM} · CAP ${it.c} / ${n}</span><span class="kind ${it.tipo}">${it.tipo === "limite" ? "▲ " : it.tipo === "esquema" ? "◇ " : ""}${esc(TIPO[it.tipo])}</span></div>
-    <h2>${esc(it.t)}</h2>
-    <img class="shot" src="img/${it.file}.jpg" alt="${esc(it.t)}" id="shot">
-    ${it.ley ? `<div class="ley">${it.ley.map(([c, l]) => `<span><b style="background:${c}"></b>${esc(l)}</span>`).join("")}</div>` : ""}
-    <h3>Etiquetas</h3><div class="chips">${it.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+  const ph = `<div class="p-row"><span class="etq">${esNucleo ? "NÚCLEO" : "ETAPA " + NUM} · CAP ${it.c} / ${n}</span><span class="kind ${it.tipo}">${it.tipo === "limite" ? "▲ " : it.tipo === "esquema" ? "◇ " : ""}${esc(TIPO[it.tipo])}</span></div>
+    <h2>${esc(it.t)}</h2>`;
+  const pb = `${it.ley ? `<div class="ley">${it.ley.map(([c, l]) => `<span><b style="background:${c}"></b>${esc(l)}</span>`).join("")}</div>` : ""}
     ${txt ? `<h3>Lo que muestra</h3><p class="txt">${marcarCifras(txt)}</p>` : ""}
     ${it.tipo === "esquema" ? `<div class="aviso-box">Esquema ilustrativo: la forma es didáctica, no una medición.</div>` : ""}
     ${it.tipo === "limite" ? `<div class="aviso-box">Límite declarado en la tesis: léelo como advertencia sobre el alcance del resultado.</div>` : ""}
+    <h3>Etiquetas</h3><div class="chips">${it.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
     <div class="nav2"><button class="tbtn" type="button" data-cap="${k - 1}">← Cap ${moons[(k - 1 + n) % n].it.c}</button><button class="tbtn" type="button" data-resumen>Resumen</button><button class="tbtn" type="button" data-cap="${k + 1}">Cap ${moons[(k + 1) % n].it.c} →</button></div>
-    <div class="cta"><a class="sec" href="#" data-copy="#c${it.c}">Copiar link de este capítulo</a></div>`);
+    <div class="cta"><a href="#" data-cine>▶ Ver la explicación en grande</a><a class="sec" href="#" data-copy="#c${it.c}">Copiar link de este capítulo</a></div>`;
+  return { ph, pb };
+}
+function abrir(k, desdeVideo) {
+  k = (k + n) % n; cur = k; marcar();
+  const m = moons[k], it = m.it, { ph, pb } = cuerpoCap(k);
+  history.replaceState(null, "", "#c" + it.c);
+  if (vidFrame() && !panel.classList.contains("closed")) {
+    pin.querySelector("#ph").innerHTML = ph; pin.querySelector("#pb").innerHTML = pb; bind();
+    if (!desdeVideo && vidScene !== k) post(vidFrame(), { type: "seek", i: k });
+  } else {
+    mostrar(`<div id="ph">${ph}</div>
+      <div class="vid" id="vhost"><iframe src="${VID}?c=${k + 1}&modo=panel" title="Video animado del capítulo" allow="fullscreen"></iframe>
+        <button class="vbig" type="button" data-cine aria-label="Ver el video en grande">⛶ En grande</button></div>
+      <div id="pb">${pb}</div>`);
+    ajustarVid();
+  }
+  vidScene = k;
   sp.focusOn(m.b.group, 9, new THREE.Vector3(0.3, 0.42, 1));
 }
+/* sala de cine: el video completo en grande, avanzando capítulo a capítulo; la vista 3D lo sigue */
+const cine = document.createElement("dialog");
+cine.className = "cine"; cine.id = "cine";
+cine.innerHTML = `<div class="cine-bar"><span class="cine-t"></span><span class="cine-r"><span class="cine-h">El sistema 3D sigue al video · <kbd>Esc</kbd> cierra</span><button class="tbtn" type="button" data-full>Pantalla completa</button><button class="tbtn" type="button" data-close>✕ Cerrar</button></span></div><iframe title="Video animado en grande" allow="fullscreen"></iframe>`;
+document.body.appendChild(cine);
+const cineFr = cine.querySelector("iframe");
+function abrirCine() {
+  const k = cur < 0 ? 0 : cur;
+  cine.querySelector(".cine-t").innerHTML = `<b>${esNucleo ? "00" : NUM}</b> ${esc(esNucleo ? S.nucleo.nombre : E[NUM].nombre)} · explicación animada`;
+  cineFr.src = `${VID}?c=${k + 1}&modo=cine`;
+  post(vidFrame(), { type: "pause" });
+  cine.showModal();
+}
+cine.querySelector("[data-close]").onclick = () => cine.close();
+cine.querySelector("[data-full]").onclick = () => { (cineFr.requestFullscreen || cineFr.webkitRequestFullscreen || (() => {})).call(cineFr); };
+cine.addEventListener("close", () => { cineFr.src = "about:blank"; const fr = vidFrame(); if (fr && cur >= 0) { post(fr, { type: "seek", i: cur }); post(fr, { type: "play" }); vidScene = cur; } });
+window.addEventListener("message", (ev) => {
+  if (ev.origin !== location.origin || !ev.data || !ev.data.elquiVideo || ev.data.type !== "scene") return;
+  const i = ev.data.i;
+  if (ev.source === cineFr.contentWindow) { if (i !== cur) abrir(i, true); vidScene = -1; }
+  else if (vidFrame() && ev.source === vidFrame().contentWindow) { const was = vidScene; vidScene = i; if (i !== cur && was !== -1) abrir(i, true); }
+});
 function capName(it) { return `${it.e}-${String(it.c).padStart(2, "0")}`; }
 function vinculo(L) {
   cur = -1; marcar();
@@ -161,11 +207,10 @@ function bind() {
     try { await navigator.clipboard.writeText(u); b.textContent = "Link copiado"; } catch { b.textContent = u; }
     setTimeout(() => { b.textContent = "Copiar link de este capítulo"; }, 2200);
   }));
-  const shot = pin.querySelector("#shot");
-  if (shot) shot.addEventListener("click", () => { const d = document.getElementById("zoom"); d.querySelector("img").src = shot.src; d.showModal(); });
+  pin.querySelectorAll("[data-cine]").forEach((b) => { if (b.dataset.bound) return; b.dataset.bound = "1"; b.addEventListener("click", (ev) => { ev.preventDefault(); abrirCine(); }); });
 }
 document.getElementById("zoom").addEventListener("click", (ev) => ev.currentTarget.close());
-document.getElementById("p-close").addEventListener("click", () => { panel.classList.add("closed"); cur = -1; marcar(); sp.release(); sp.focusOn(core.group, esNucleo ? 32 : 26); });
+document.getElementById("p-close").addEventListener("click", () => { post(vidFrame(), { type: "pause" }); panel.classList.add("closed"); cur = -1; marcar(); sp.release(); sp.focusOn(core.group, esNucleo ? 32 : 26); });
 
 /* barra inferior: etapas */
 const ORDER = ["00", "01", "02", "03", "04", "05", "06"];
@@ -182,6 +227,7 @@ bSpin.setAttribute("aria-pressed", String(spin));
 bSpin.onclick = () => { spin = !spin; bSpin.setAttribute("aria-pressed", String(spin)); };
 document.getElementById("t-home").onclick = resumen;
 window.addEventListener("keydown", (ev) => {
+  if (cine.open || document.getElementById("zoom").open) return;
   if (ev.key === "ArrowRight") abrir(cur + 1);
   else if (ev.key === "ArrowLeft") abrir(cur < 0 ? n - 1 : cur - 1);
   else if (ev.key === "Escape" && !document.getElementById("zoom").open) resumen();

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas de campo · Río Elqui, Vicuña · Metodología de la tesis</title>
+  <meta name="claude:search" content="Atlas interactivo de la metodología de una tesis de geomática sobre un tramo de río: control geodésico GNSS, vuelo UAV, fotogrametría, análisis en ArcGIS, teledetección satelital e integración para gestión del riesgo. Cada etapa trae un video animado por capítulos, gráficos y tablas explorables. Estilo cartográfico oscuro con color por etapa.">
+  <meta name="description" content="Recorrido interactivo por la metodología de la tesis «Caracterización geomática y análisis territorial del río Elqui en la comuna de Vicuña».">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="00" data-stage-label="Portada · tramo entre puentes de Vicuña">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="folio"><span class="folio-num">00</span> Atlas de campo · Río Elqui</span>
+          <span class="hidden md:inline font-mono-tech text-[11px] text-[#7f989e]">Proyecto de título · INACAP Sede La Serena · Mandante: I. Municipalidad de Vicuña – SECPLAN</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline font-mono-tech text-[10.5px] uppercase tracking-wider text-[#7f989e]">Mapa</span>
+          <div class="map-style-switch" role="group" aria-label="Estilo del mapa">
+            <button type="button" class="map-style-btn" data-map-style="satelite" aria-pressed="true">Oscuro</button>
+            <button type="button" class="map-style-btn" data-map-style="topo" aria-pressed="false">Topográfico</button>
+            <button type="button" class="map-style-btn" data-map-style="papel" aria-pressed="false">Papel</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div class="xl:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 font-mono-tech text-xs text-[#46aecf] tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#46aecf]"></span> Valle de Elqui · Vicuña · Región de Coquimbo
+          </div>
+          <h1 class="stage-title">Caracterización geomática y análisis territorial del <em>río Elqui</em> en la comuna de Vicuña</h1>
+          <p class="lead">
+            Recorrido por la metodología aplicada al <strong>tramo urbano del río entre los puentes de Vicuña</strong>:
+            control geodésico GNSS, levantamiento aerofotogramétrico UAV-PPK, procesamiento fotogramétrico, análisis SIG del terreno y del cauce,
+            teledetección óptica y radar, e integración territorial para la gestión del riesgo de desastres.
+          </p>
+
+          <div class="panel-card p-4">
+            <div class="flex items-center justify-between border-b border-[#21363c] pb-2.5 mb-3">
+              <span class="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#ebb867]">Ficha del proyecto de título</span>
+              <span class="font-mono-tech text-[11px] text-[#7f989e]">Diciembre 2026</span>
+            </div>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+              <dt class="text-[#7f989e]">Autor</dt><dd class="text-[#f2eee4] font-medium">Andrés Adalid Acho Hidalgo</dd>
+              <dt class="text-[#7f989e]">Título</dt><dd class="text-[#e2dccd]">Ingeniero en Geomensura y Geomática</dd>
+              <dt class="text-[#7f989e]">Profesor guía</dt><dd class="text-[#e2dccd]">Eduardo Araya Vidal</dd>
+              <dt class="text-[#7f989e]">Mandante</dt><dd class="text-[#e2dccd]">I. Municipalidad de Vicuña – SECPLAN</dd>
+              <dt class="text-[#7f989e]">Marco</dt><dd class="text-[#e2dccd] font-mono-tech text-[12px]">SIRGAS-Chile · UTM 19S (EPSG:32719) · EGM2008</dd>
+            </dl>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="spec-card kpi" style="--k:#46aecf">
+              <div class="kpi-label">Eje del tramo</div>
+              <div class="kpi-value"><span data-count="3520" data-dec="0">3.520</span><small>m</small></div>
+              <div class="kpi-note">Entre los puentes · eje longitudinal en Civil 3D (3.520,018 m)</div>
+            </div>
+            <div class="spec-card kpi" style="--k:#e0533a">
+              <div class="kpi-label">Red de apoyo GNSS</div>
+              <div class="kpi-value">LE-12 + 7 PC</div>
+              <div class="kpi-note">RMS de vectores 1–3 mm (precisión interna)</div>
+            </div>
+            <div class="spec-card kpi" style="--k:#ebb867">
+              <div class="kpi-label">Vuelo UAV</div>
+              <div class="kpi-value"><span data-count="1037" data-dec="0">1.037</span><small>fotos</small></div>
+              <div class="kpi-note">GSD 2,92 cm/px · 3 vuelos a 110–111 m</div>
+            </div>
+            <div class="spec-card kpi" style="--k:#47a87c">
+              <div class="kpi-label">Modelo digital del terreno</div>
+              <div class="kpi-value">11,27<small>cm/px</small></div>
+              <div class="kpi-note">34,2 ha · cotas 590,03–629,53 m</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="xl:col-span-7">
+          <div class="sim-frame" id="hub-player">
+            <div class="sim-topbar">
+              <div class="flex items-center gap-3">
+                <span class="live-badge">Video · 7 capítulos</span>
+                <span class="font-mono-tech text-xs text-[#f2eee4]">El tramo y la metodología sobre la geometría real</span>
+              </div>
+              <span id="hub-hover" class="font-mono-tech text-[11px] text-[#ebb867]">Mueva el cursor sobre el mapa</span>
+            </div>
+            <div class="sim-canvas-wrap">
+              <canvas id="canvas-hub" aria-label="Mapa animado del tramo del río Elqui entre los puentes de Vicuña, con las etapas de la metodología"></canvas>
+            </div>
+            <div class="sim-bottombar">
+              <div class="legend">
+                <span><i style="--c:#1f7fae"></i>Lámina de agua (12,59 ha)</span>
+                <span><i style="--c:#9c8a63"></i>Barras internas</span>
+                <span><i style="--c:#6f7d5d"></i>Barras externas</span>
+                <span><i class="line" style="--c:#89e0fa"></i>Eje / dirección del río</span>
+                <span><i style="--c:rgba(127,152,158,.6)"></i>Huella MDT (34 ha)</span>
+              </div>
+              <span class="text-[#7f989e]">Geometría: capas de delimitación sobre el ortomosaico</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CADENA METODOLÓGICA -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5 reveal">
+        <div>
+          <div class="section-kicker">Principio rector</div>
+          <h2 class="section-title">Una cadena de confiabilidad: cada etapa hereda el error de la anterior</h2>
+          <p class="section-sub">Seleccione un eslabón para ver qué recibe, qué entrega y con qué indicador de calidad se controló. Los valores marcados como <span class="status info">internos</span> miden la consistencia del propio ajuste, no la exactitud frente a puntos independientes.</p>
+        </div>
+      </div>
+
+      <div class="panel-card p-5 reveal" id="chain">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" role="tablist" aria-label="Eslabones de la cadena metodológica" id="chain-tabs"></div>
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5" id="chain-detail" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6 reveal">
+        <div>
+          <div class="section-kicker">Recorrido por etapas · 01 a 06</div>
+          <h2 class="section-title">Seis módulos, del vértice geodésico a la priorización territorial</h2>
+        </div>
+        <span class="font-mono-tech text-xs text-[#7f989e]">Pase el cursor sobre una miniatura para animarla · <kbd class="kbd">→</kbd> para avanzar</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="hub-cards"></div>
+    </section>
+
+    <!-- ALCANCE -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-2 pb-10" data-slide>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="callout ok reveal">
+          <div class="callout-title">Qué entrega el proyecto</div>
+          Una <strong>línea base geomática</strong> del tramo (red de apoyo, ortomosaico, nube densa, MDT, perfiles y delimitación hidrogeomorfológica),
+          un <strong>análisis multitemporal</strong> de coberturas con PlanetScope y de retrodispersión Sentinel-1 en torno al evento de julio de 2026,
+          un <strong>diagnóstico territorial</strong> que jerarquiza sectores del cauce y una <strong>priorización GRD</strong> de unidades habitacionales y vías de evacuación,
+          además de la evaluación técnico-económica del servicio. <span class="src">Tesis · Conclusiones</span>
+        </div>
+        <div class="callout warn reveal">
+          <div class="callout-title">Fuera del alcance (§1.7)</div>
+          No incluye modelación hidráulica, cálculo de caudales, simulación de inundaciones, delimitación definitiva de áreas inundables,
+          zonificación oficial de riesgo ni diseño de obras civiles. Los cambios satelitales se describen como <strong>cambios observables</strong>,
+          sin atribución causal. La priorización GRD es una propuesta de ordenamiento, <strong>no una evaluación de riesgo</strong>.
+        </div>
+      </div>
+      <p class="mt-6 font-mono-tech text-[11px] text-[#7f989e] leading-relaxed">
+        Fuentes: tesis final (diciembre 2026). Geometrías del cauce y de las unidades GRD: capas del Geoportal Elqui, proyectadas a EPSG:32719 y simplificadas solo para visualización.
+        Las animaciones son representaciones didácticas: cuando un elemento es esquemático, se indica en el propio video.
+      </p>
+    </section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="geo_grd.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, G = window.ElquiGeo, fmt = A.fmt;
+    let style = "satelite";
+    const PAL = () => A.PALETTES[style];
+
+    document.querySelectorAll("[data-map-style]").forEach((btn) => btn.addEventListener("click", () => {
+      style = btn.dataset.mapStyle;
+      document.querySelectorAll("[data-map-style]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    }));
+
+    /* ---------- Datos auxiliares precalculados ---------- */
+    const B = A.boundsOf(G.huella);
+    // celdas para la escena satelital (esquema ilustrativo: clase según distancia al eje)
+    const AX = A.axis();
+    function distToAxis(e, n) {
+      let d = Infinity;
+      for (let i = 1; i < AX.pts.length; i++) {
+        const [x1, y1] = AX.pts[i - 1], [x2, y2] = AX.pts[i];
+        const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1;
+        let t = ((e - x1) * dx + (n - y1) * dy) / L2; t = Math.max(0, Math.min(1, t));
+        d = Math.min(d, Math.hypot(e - (x1 + t * dx), n - (y1 + t * dy)));
+      }
+      return d;
+    }
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const cells = [];
+    for (let e = B.eMin; e < B.eMax; e += 36) for (let n = B.nMin; n < B.nMax; n += 36) {
+      const d = distToAxis(e + 18, n + 18);
+      if (d < 170) cells.push({ e, n, d, r: rnd() });
+    }
+    const cloud = Array.from({ length: 1400 }, () => {
+      const t = rnd(); const [x, y, a] = A.axisAt(t); const off = (rnd() - 0.5) * 2 * (40 + rnd() * 90);
+      return { e: x - Math.sin(a) * off, n: y + Math.cos(a) * off, t, r: rnd() };
+    });
+    const flow = Array.from({ length: 90 }, (_, i) => ({ t: i / 90 + rnd() * 0.01, o: (rnd() - 0.5) * 18, v: 0.018 + rnd() * 0.014 }));
+    const CL = { agua: "#2f95c2", veg: "#47a87c", suelo: "#c9a46a", edif: "#d96b8c", ped: "#8d949a" };
+    const PRI = { "Sin": "rgba(127,152,158,0.35)", "Baja": "#f2d16b", "Media": "#f0a04b", "Alta": "#e0533a", "Muy alta": "#9e1f3c" };
+    // vista de las manzanas urbanas para la escena GRD
+    const MB = (function () {
+      const D = window.ElquiGRD; if (!D) return B;
+      const cs = D.manzanas.map((m) => { const r = m.r[0]; return [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length]; });
+      const med = (k) => cs.map((c) => c[k]).sort((a, b) => a - b)[Math.floor(cs.length / 2)];
+      const mx = med(0), my = med(1);
+      return A.boundsOf(D.manzanas.filter((m, i) => Math.hypot(cs[i][0] - mx, cs[i][1] - my) < 2600).flatMap((m) => m.r));
+    })();
+
+    const capOn = () => !document.getElementById("hub-player").classList.contains("captions-off");
+    function hz(ctx, w, h) { const P = PAL(); ctx.fillStyle = P.bg; ctx.fillRect(0, 0, w, h); }
+    function rampZ(t) { // t 0..1 bajo->alto
+      const s = [[24, 98, 156], [70, 174, 207], [71, 168, 124], [235, 184, 103], [224, 83, 58]];
+      const k = Math.min(s.length - 1.001, t * (s.length - 1)); const i = Math.floor(k), f = k - i;
+      const c = s[i].map((v, j) => Math.round(v + (s[i + 1][j] - v) * f)); return `rgb(${c[0]},${c[1]},${c[2]})`;
+    }
+
+    /* ---------- Escenas (se reutilizan en las miniaturas) ---------- */
+    function drawScene(ctx, w, h, sc, p, clock, mouse, opts) {
+      const thumb = opts && opts.thumb;
+      const P = PAL();
+      hz(ctx, w, h);
+      if (sc === 6 && window.ElquiGRD) return drawGRD(ctx, w, h, p, clock, thumb);
+      const pad = thumb ? { l: 8, r: 8, t: 10, b: 10 } : { l: 34, r: 34, t: 64, b: capOn() ? 150 : 60 };
+      const mv = A.mapView(w, h, B, pad);
+      A.drawGrid(ctx, mv, w, h, P.grid, 500);
+      const dimRiver = sc === 5 ? 0.35 : 1;
+      A.drawRiver(ctx, mv, { style, alpha: dimRiver, barras: sc !== 5, huella: true });
+
+      // flujo E -> O sobre el eje real
+      if (sc !== 5) {
+        ctx.save(); ctx.strokeStyle = P.eje; ctx.lineWidth = 1.4;
+        flow.forEach((f) => {
+          const t = (f.t + clock * f.v * 0.5) % 1;
+          const [x, y, a] = A.axisAt(t); const [x2, y2] = A.axisAt(Math.min(1, t + 0.012));
+          const ox = -Math.sin(a) * f.o, oy = Math.cos(a) * f.o;
+          ctx.globalAlpha = 0.65 * Math.sin(Math.PI * t);
+          ctx.beginPath(); ctx.moveTo(mv.x(x + ox), mv.y(y + oy)); ctx.lineTo(mv.x(x2 + ox), mv.y(y2 + oy)); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      const E = A.ease;
+      if (sc === 0) {
+        // Eje que se recorre + puentes
+        const k = E.out(E.seg(p, 0, 0.7));
+        ctx.save(); ctx.strokeStyle = "#ebb867"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 120 * k; i++) { const [x, y] = A.axisAt(i / 120); if (i === 0) ctx.moveTo(mv.x(x), mv.y(y)); else ctx.lineTo(mv.x(x), mv.y(y)); }
+        ctx.stroke(); ctx.restore();
+        if (!thumb) {
+          const [ex, ey] = A.axisAt(0), [wx, wy] = A.axisAt(1);
+          bridge(ctx, mv.x(ex), mv.y(ey)); bridge(ctx, mv.x(wx), mv.y(wy));
+          A.tag(ctx, "Puente de la Ruta 41 · aguas arriba", mv.x(ex), mv.y(ey) - 18, { align: "right", color: "#f2eee4" });
+          A.tag(ctx, "Puente Fiscal · aguas abajo", mv.x(wx) + 4, mv.y(wy) + 30, { color: "#f2eee4" });
+          A.tag(ctx, `Eje ${fmt(3520.018 * k, 0)} m`, w / 2, 34, { align: "center", color: "#ebb867", size: 12, border: "#ebb867" });
+        }
+      }
+      if (sc === 1) drawGNSS(ctx, mv, w, h, p, clock, thumb, mouse);
+      if (sc === 2) {
+        // franjas de vuelo (esquemáticas) que barren la extensión
+        const k = E.inOut(p); const nL = thumb ? 10 : 16; const cols = ["#46aecf", "#7fd4ef", "#18629c"];
+        for (let i = 0; i < nL; i++) {
+          const n = B.nMin - 120 + (i + 0.5) * ((B.nMax - B.nMin + 240) / nL);
+          const third = Math.min(2, Math.floor(i / (nL / 3)));
+          const e1 = B.eMin - 80, e2 = B.eMin - 80 + (B.eMax - B.eMin + 160) * Math.min(1, Math.max(0, k * 3 - third));
+          if (e2 <= e1) continue;
+          ctx.strokeStyle = cols[third]; ctx.globalAlpha = 0.55; ctx.lineWidth = thumb ? 1 : 1.3;
+          ctx.beginPath(); ctx.moveTo(mv.x(e1), mv.y(n)); ctx.lineTo(mv.x(e2), mv.y(n)); ctx.stroke();
+          ctx.globalAlpha = 1;
+          if (!thumb && e2 < B.eMax + 80 && e2 > e1 + 10) { drone(ctx, mv.x(e2), mv.y(n), cols[third]); }
+        }
+        if (!thumb) A.tag(ctx, "3 vuelos · 1.037 fotos · 110–111 m · traslape 70 % / 70 %   (líneas de vuelo esquemáticas)", w / 2, 34, { align: "center", color: "#7fd4ef", border: "#46aecf" });
+      }
+      if (sc === 3) {
+        const k = E.out(p);
+        cloud.forEach((c) => {
+          if (c.r > k) return;
+          const z = 1 - c.t; ctx.fillStyle = rampZ(z); ctx.globalAlpha = 0.85;
+          ctx.fillRect(mv.x(c.e), mv.y(c.n), thumb ? 1.6 : 2, thumb ? 1.6 : 2);
+        });
+        ctx.globalAlpha = 1;
+        if (!thumb) {
+          A.tag(ctx, `Nube densa: ${fmt(158702448 * k, 0)} puntos`, w / 2, 34, { align: "center", color: "#ebb867", border: "#ebb867", size: 12 });
+          rampLegend(ctx, w - 190, h - 116, "Cota (esquemática) baja → alta");
+        }
+      }
+      if (sc === 4) {
+        // secciones transversales cada 100 m, de 100 m de largo
+        const n = Math.floor(35 * E.out(E.seg(p, 0, 0.8)));
+        ctx.strokeStyle = "#47a87c"; ctx.lineWidth = thumb ? 1 : 1.4;
+        for (let i = 0; i <= n; i++) {
+          const [x, y, a] = A.axisAt(i * 100 / AX.L);
+          const dx = -Math.sin(a) * 50, dy = Math.cos(a) * 50;
+          ctx.beginPath(); ctx.moveTo(mv.x(x - dx), mv.y(y - dy)); ctx.lineTo(mv.x(x + dx), mv.y(y + dy)); ctx.stroke();
+        }
+        if (!thumb) {
+          A.tag(ctx, "Secciones transversales cada 100 m (100 m de largo) · perfil 626,42 → 590,40 m", w / 2, 34, { align: "center", color: "#7be0b2", border: "#47a87c" });
+          // mini perfil longitudinal
+          const px = 40, py = h - 82, pw = Math.min(360, w * 0.42), ph = 42;
+          ctx.fillStyle = "rgba(8,16,18,0.85)"; ctx.beginPath(); A.safeRoundRect(ctx, px - 10, py - 22, pw + 20, ph + 34, 8); ctx.fill();
+          ctx.strokeStyle = "#47a87c"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + pw * E.seg(p, 0.2, 1), py + ph * E.seg(p, 0.2, 1)); ctx.stroke();
+          ctx.fillStyle = "#a9bcc0"; ctx.font = "500 10px 'JetBrains Mono', monospace";
+          ctx.fillText("626,42 m", px, py - 8); ctx.textAlign = "right"; ctx.fillText("590,40 m · Δ 36,02 m", px + pw, py + ph + 8); ctx.textAlign = "left";
+        }
+      }
+      if (sc === 5) {
+        const months = [{ m: "Julio", oa: "61,79 %", wa: 0.28 }, { m: "Agosto", oa: "73,49 %", wa: 0.62 }, { m: "Septiembre", oa: "81,93 %", wa: 0.46 }];
+        const mi = Math.min(2, Math.floor(p * 3)); const M = months[mi];
+        const s = mv.s * 36;
+        cells.forEach((c) => {
+          const dn = c.d / 170; let col;
+          if (dn < 0.12 + M.wa * 0.12) col = CL.agua; else if (dn < 0.38) col = c.r < 0.6 ? CL.ped : CL.suelo;
+          else if (dn < 0.62) col = c.r < 0.55 + mi * 0.08 ? CL.veg : CL.suelo; else col = c.r < 0.18 ? CL.edif : CL.suelo;
+          ctx.fillStyle = col; ctx.globalAlpha = 0.82; ctx.fillRect(mv.x(c.e), mv.y(c.n + 36), s - 0.6, s - 0.6);
+        });
+        ctx.globalAlpha = 1;
+        if (!thumb) A.tag(ctx, `PlanetScope · ${M.m} 2026 · exactitud global ${M.oa}   (mosaico ilustrativo)`, w / 2, 34, { align: "center", color: "#c9bff5", border: "#9d8ee0", size: 11.5 });
+      }
+
+      if (!thumb) {
+        mv.scaleBar(ctx, 40, h - 22, P.text);
+        mv.north(ctx, w - 30, 74, P.text);
+        // coordenadas bajo el cursor
+        if (mouse && mouse.in) {
+          const e = mv.e(mouse.x), n = mv.n(mouse.y);
+          A.updateCoordBar(e, n, null, "Portada · cursor sobre el tramo");
+          ctx.strokeStyle = "rgba(242,238,228,0.25)"; ctx.setLineDash([3, 4]);
+          ctx.beginPath(); ctx.moveTo(mouse.x, 0); ctx.lineTo(mouse.x, h); ctx.moveTo(0, mouse.y); ctx.lineTo(w, mouse.y); ctx.stroke(); ctx.setLineDash([]);
+        }
+      }
+    }
+
+    function bridge(ctx, x, y) {
+      ctx.save(); ctx.translate(x, y); ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-5, -16); ctx.lineTo(-5, 16); ctx.moveTo(5, -16); ctx.lineTo(5, 16); ctx.stroke(); ctx.restore();
+    }
+    function drone(ctx, x, y, c) {
+      ctx.save(); ctx.translate(x, y); ctx.strokeStyle = c; ctx.fillStyle = "#081012"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-6, -6); ctx.lineTo(6, 6); ctx.moveTo(6, -6); ctx.lineTo(-6, 6); ctx.stroke();
+      [[-6, -6], [6, 6], [6, -6], [-6, 6]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a, b, 3, 0, 7); ctx.fill(); ctx.stroke(); });
+      ctx.globalAlpha = 0.12; ctx.fillStyle = c; ctx.fillRect(-22, -16, 44, 32); ctx.restore();
+    }
+    function rampLegend(ctx, x, y, label) {
+      const g = ctx.createLinearGradient(x, 0, x + 150, 0);
+      ["#18629c", "#46aecf", "#47a87c", "#ebb867", "#e0533a"].forEach((c, i) => g.addColorStop(i / 4, c));
+      ctx.fillStyle = "rgba(8,16,18,0.8)"; ctx.fillRect(x - 8, y - 18, 168, 36);
+      ctx.fillStyle = g; ctx.fillRect(x, y, 150, 8);
+      ctx.fillStyle = "#a9bcc0"; ctx.font = "500 9.5px 'JetBrains Mono', monospace"; ctx.fillText(label, x, y - 6);
+    }
+
+    function drawGNSS(ctx, mv, w, h, p, clock, thumb, mouse) {
+      const E = A.ease; const base = A.BASE_PPK; const [bx, by] = mv.pt(base);
+      // vector LE-12 -> Base (LE-12 fuera del encuadre, al NE)
+      const ang = Math.atan2(-(A.LE12.norte - base.norte), A.LE12.este - base.este);
+      const k1 = E.out(E.seg(p, 0, 0.3));
+      const far = Math.hypot(w, h);
+      const lx = bx + Math.cos(ang) * far, ly = by + Math.sin(ang) * far;
+      ctx.save(); ctx.strokeStyle = "#ebb867"; ctx.lineWidth = thumb ? 1.2 : 2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + (bx - lx) * k1, ly + (by - ly) * k1); ctx.stroke(); ctx.restore();
+      if (!thumb && k1 > 0.2) {
+        A.tag(ctx, "↗ vector desde LE-12 (DOH, Calingasta, fuera del encuadre) · 00:43:40 · 2.620 épocas · PDOP 1,538", w - 16, 60, { align: "right", color: "#ebb867", border: "#ebb867" });
+      }
+      // vectores radiales Base -> PC
+      let hov = null;
+      A.GCP_POINTS.forEach((pc, i) => {
+        const k = E.out(E.seg(p, 0.25 + i * 0.08, 0.37 + i * 0.08));
+        const [px, py] = mv.pt(pc);
+        if (k > 0) {
+          ctx.strokeStyle = "rgba(224,83,58,0.85)"; ctx.lineWidth = thumb ? 1 : 1.5;
+          ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + (px - bx) * k, by + (py - by) * k); ctx.stroke();
+        }
+        if (k >= 1) {
+          const pulse = (clock * 0.9 + i * 0.2) % 1;
+          ctx.strokeStyle = "#e0533a"; ctx.globalAlpha = 1 - pulse; ctx.beginPath(); ctx.arc(px, py, 4 + pulse * 12, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+          ctx.fillStyle = "#e0533a"; ctx.strokeStyle = "#081012"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, thumb ? 2.6 : 4.5, 0, 7); ctx.fill(); ctx.stroke();
+          if (!thumb) { ctx.fillStyle = "#f2eee4"; ctx.font = "600 10px 'JetBrains Mono', monospace"; ctx.fillText(pc.id, px - 10, py - 9); }
+          if (mouse && mouse.in && Math.hypot(mouse.x - px, mouse.y - py) < 14) hov = { pc, px, py };
+        }
+      });
+      // base
+      ctx.fillStyle = "#ebb867"; ctx.strokeStyle = "#081012"; ctx.lineWidth = 2; const s = thumb ? 4 : 7;
+      ctx.beginPath(); ctx.moveTo(bx, by - s); ctx.lineTo(bx + s, by + s * 0.85); ctx.lineTo(bx - s, by + s * 0.85); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (!thumb) {
+        A.tag(ctx, "Base PPK", bx + 6, by + 24, { color: "#ebb867" });
+        A.tag(ctx, "Red radial: LE-12 → Base PPK → PC1–PC7 · RMS 1–3 mm", w / 2, 34, { align: "center", color: "#ff9d8a", border: "#e0533a" });
+        if (hov) {
+          const pc = hov.pc; const x = Math.min(w - 250, hov.px + 14), y = Math.max(60, hov.py - 70);
+          ctx.fillStyle = "rgba(8,16,18,0.95)"; ctx.strokeStyle = "#e0533a"; ctx.lineWidth = 1; ctx.beginPath(); A.safeRoundRect(ctx, x, y, 236, 74, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ff9d8a"; ctx.font = "600 11px 'JetBrains Mono', monospace"; ctx.fillText(`${pc.id} · vector ${fmt(pc.dist, 1)} m`, x + 10, y + 18);
+          ctx.fillStyle = "#f2eee4"; ctx.font = "400 10px 'JetBrains Mono', monospace";
+          ctx.fillText(`Posición esquemática`, x + 10, y + 36);
+          ctx.fillText(`H ${fmt(pc.hOrt, 3)} m · RMS ${fmt(pc.rms * 1000, 0)} mm`, x + 10, y + 51);
+          ctx.fillStyle = "#46aecf"; ctx.fillText(`PDOP ${fmt(pc.pdop, 3)} · ${pc.gps}+${pc.glo} sat. · ${pc.dur}`, x + 10, y + 66);
+          document.getElementById("hub-hover").textContent = `${pc.id} · H ${fmt(pc.hOrt, 3)} m`;
+        }
+      }
+    }
+
+    function drawGRD(ctx, w, h, p, clock, thumb) {
+      const D = window.ElquiGRD; const pad = thumb ? 8 : { l: 30, r: capOn() ? 300 : 30, t: 84, b: 40 };
+      const mv = A.mapView(w, h, MB, pad);
+      const order = ["Sin", "Baja", "Media", "Alta", "Muy alta"];
+      const k = thumb ? 1 : A.ease.seg(p, 0, 0.7);
+      D.manzanas.forEach((m) => {
+        const lvl = order.indexOf(m.pr) / 4;
+        const show = lvl <= k + 0.001;
+        ctx.beginPath(); mv.path(ctx, m.r, true);
+        ctx.fillStyle = show ? PRI[m.pr] : "rgba(127,152,158,0.15)"; ctx.fill();
+        ctx.strokeStyle = style === "papel" ? "rgba(30,36,34,0.35)" : "rgba(8,16,18,0.7)"; ctx.lineWidth = 0.6; ctx.stroke();
+      });
+      if (!thumb) {
+        A.tag(ctx, "301 manzanas urbanas · índice I = S × P × H (0–27)", w / 2, 34, { align: "center", color: "#f0a0b8", border: "#d96b8c" });
+        let x = 40; const y = 66;
+        order.forEach((o) => { ctx.fillStyle = PRI[o]; ctx.fillRect(x, y - 9, 12, 12); ctx.fillStyle = A.PALETTES[style].text; ctx.font = "500 10.5px 'JetBrains Mono', monospace"; ctx.fillText(o === "Sin" ? "Sin prioridad" : o, x + 17, y + 1); x += ctx.measureText(o === "Sin" ? "Sin prioridad" : o).width + 34; });
+        mv.scaleBar(ctx, 40, h - 22, A.PALETTES[style].text);
+      }
+    }
+
+    /* ---------- Video de portada ---------- */
+    const scenes = [
+      { title: "El tramo entre puentes", short: "Tramo", d: 6, text: "Unos 3,5 km del río Elqui en Vicuña, entre el puente de la Ruta 41 (aguas arriba) y el Puente Fiscal (aguas abajo). El eje longitudinal mide 3.520,018 m." },
+      { title: "Control geodésico GNSS", short: "GNSS", d: 7, text: "Desde el monolito DOH LE-12 se determinó una Base PPK propia y, desde ella, siete puntos de apoyo (PC1–PC7) en vectores radiales. Pase el cursor sobre un PC." },
+      { title: "Vuelo UAV-PPK", short: "UAV", d: 6, text: "DJI Mavic 3E con PPK: tres vuelos a 110–111 m por viento, 1.037 fotografías con traslape 70 % / 70 %." },
+      { title: "Fotogrametría SfM", short: "SfM", d: 6, text: "Alineación de 1.037 cámaras, apoyo en PC1–PC7 y densificación: nube de 158.702.448 puntos y ortomosaico de 172,7 ha." },
+      { title: "MDT, perfiles y cauce", short: "MDT", d: 7, text: "Clasificación del suelo (78,88 %), MDT de 11,27 cm/px, perfil longitudinal y secciones transversales cada 100 m; delimitación de agua, barras y brazos." },
+      { title: "Teledetección", short: "SAT", d: 7, text: "PlanetScope (julio, agosto, septiembre de 2026) clasificado con Random Forest en 5 coberturas, y retrodispersión Sentinel-1 VV/VH en torno al evento de julio." },
+      { title: "Integración GRD", short: "GRD", d: 7, text: "Fuera del cauce, la priorización de unidades habitacionales con I = S × P × H y de vías de evacuación. Mapa real de las 301 manzanas urbanas." }
+    ];
+    const hoverEl = document.getElementById("hub-hover");
+    A.Player({
+      root: "#hub-player", scenes,
+      draw: (ctx, w, h, s) => drawScene(ctx, w, h, s.scene, s.p, s.clock, s.mouse, {}),
+      onLeave: () => { hoverEl.textContent = "Mueva el cursor sobre el mapa"; }
+    });
+
+    /* ---------- Cadena de confiabilidad ---------- */
+    const chain = [
+      { n: "01", c: "#e0533a", t: "GNSS", in: "Monolito DOH LE-12 · receptores Topcon HiPer SR", out: "Base PPK y PC1–PC7 en EPSG:32719 + EGM2008", q: "RMS 0,001–0,003 m", qn: "15 % de la tolerancia de 2 cm (ETT-DOH)", kind: "info", lim: "Red radial sin figuras cerradas; época SIRGAS de LE-12 no documentada." },
+      { n: "02", c: "#46aecf", t: "UAV-PPK", in: "Base PPK (etapa 01) · plan de vuelo 1,43 km²", out: "1.037 fotos con posiciones PPK", q: "FIX 100 / 80 / 70 %", qn: "por vuelo, frente al criterio ≥ 95 %", kind: "warn", lim: "Traslape frontal 70 % (< 80 % ETT-DOH); dos vuelos bajo el criterio de FIX." },
+      { n: "03", c: "#ebb867", t: "SfM", in: "Fotos PPK + PC1–PC7", out: "Nube densa, ortomosaico 5 cm/px", q: "1,21 px · GCP XY 1,46 / Z 0,12 cm", qn: "error de reproyección y RMS de GCP (internos)", kind: "info", lim: "Sin puntos de verificación: la exactitud externa no quedó establecida." },
+      { n: "04", c: "#47a87c", t: "MDT", in: "Nube densa (158,7 M pts)", out: "MDT 11,27 cm/px, perfiles, delimitación", q: "Suelo 64,77 → 78,88 %", qn: "ruido 5,85 → 0,14 %", kind: "ok", lim: "20.285 m² del cauce sin puntos (agua): el lecho sumergido no está medido." },
+      { n: "05", c: "#9d8ee0", t: "Satélite", in: "PlanetScope 3 m · Sentinel-1 RTC 10 m", out: "Coberturas jul–sep y cambio VV/VH (dB)", q: "OA 61,79 → 81,93 %", qn: "Kappa 0,52 → 0,77", kind: "warn", lim: "Ningún mes alcanza el criterio OA ≥ 85 % y clase ≥ 70 %." },
+      { n: "06", c: "#d96b8c", t: "GRD", in: "Mapa GRD municipal · Censo 2024 · ALOS PALSAR 12,5 m", out: "Prioridad de manzanas, edificaciones y vías", q: "I = S × P × H (0–27)", qn: "vías: índice aditivo 0–6", kind: "warn", lim: "Pesos propuestos por el proyecto, no validados en terreno; no es evaluación de riesgo." }
+    ];
+    const tabsEl = document.getElementById("chain-tabs"), detEl = document.getElementById("chain-detail");
+    tabsEl.innerHTML = chain.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}" class="text-left rounded-xl border px-3 py-2.5 transition-colors" style="--st:${c.c}">
+        <div class="font-mono-tech text-[10px] text-[#7f989e]">${c.n}</div>
+        <div class="font-semibold text-[14px]" style="color:${c.c}">${c.t}</div>
+        <div class="font-mono-tech text-[10.5px] text-[#e2dccd] mt-0.5">${c.q}</div></button>`).join("");
+    const tabBtns = Array.from(tabsEl.children);
+    function showChain(i) {
+      const c = chain[i];
+      tabBtns.forEach((b, k) => {
+        const on = k === i; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+        b.style.borderColor = on ? c.c : "var(--tinta-700)"; b.style.background = on ? A.hexA(c.c, 0.1) : "rgba(8,16,18,0.5)";
+      });
+      detEl.innerHTML = `
+        <div class="lg:col-span-4"><div class="section-kicker">Recibe</div><p class="text-[14px] text-[#e2dccd] mt-1">${c.in}</p></div>
+        <div class="lg:col-span-4"><div class="section-kicker">Entrega</div><p class="text-[14px] text-[#e2dccd] mt-1">${c.out}</p></div>
+        <div class="lg:col-span-4"><div class="section-kicker">Control de calidad</div><p class="font-mono-tech text-[15px] mt-1" style="color:${c.c}">${c.q}</p><p class="text-[12.5px] text-[#a9bcc0]">${c.qn}</p></div>
+        <div class="lg:col-span-12 callout ${c.kind}" style="--cc:${c.c}"><div class="callout-title">Límite declarado</div>${c.lim}
+          <a class="ml-2 font-mono-tech text-[12px] underline underline-offset-2" style="color:${c.c}" href="${A.STAGES[Number(c.n)].href}">Ver etapa ${c.n} →</a></div>`;
+    }
+    tabBtns.forEach((b, i) => {
+      b.addEventListener("click", () => showChain(i));
+      b.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); const k = (i + (e.key === "ArrowRight" ? 1 : -1) + 6) % 6; showChain(k); tabBtns[k].focus(); } });
+    });
+    showChain(0);
+
+    /* ---------- Tarjetas con miniaturas animadas ---------- */
+    const cards = [
+      { s: 1, k: "Geodesia GNSS", h: "Control geodésico y red de apoyo", p: "Vinculación al monolito DOH LE-12, Base PPK propia y 7 puntos de apoyo observados en modo estático rápido y ajustados en MAGNET Tools 7.3.0.", f: "Topcon HiPer SR · RMS 1–3 mm" },
+      { s: 2, k: "Adquisición UAV", h: "Levantamiento aerofotogramétrico PPK", p: "DJI Mavic 3E con PPK: 3 vuelos, 1.037 fotos, traslape 70 % / 70 %, altura ajustada a 110–111 m por viento; posproceso en Emlid Studio.", f: "26-09-2026 · GSD 2,92 cm/px" },
+      { s: 3, k: "Fotogrametría SfM", h: "Nube densa y ortomosaico", p: "Agisoft Metashape Professional: alineación, apoyo PC1–PC7, optimización, mapas de profundidad, nube densa y ortomosaico georreferenciado.", f: "158.702.448 pts · 1,21 px" },
+      { s: 4, k: "SIG y topografía", h: "MDT, perfiles y delimitación del cauce", p: "Clasificación LAS en ModelBuilder, MDT y pendientes, perfil longitudinal y secciones en Civil 3D, y delimitación hidrogeomorfológica del cauce.", f: "MDT 11,27 cm/px · 34,2 ha" },
+      { s: 5, k: "Teledetección", h: "Coberturas PlanetScope y radar Sentinel-1", p: "Random Forest en 5 coberturas (julio–septiembre 2026) con evaluación de exactitud, y cambio de retrodispersión VV/VH en torno al evento de julio.", f: "OA 61,79–81,93 % · VV/VH" },
+      { s: 6, k: "Integración GRD", h: "Priorización territorial I = S × P × H", p: "Susceptibilidad municipal, pendiente FAO y población del Censo 2024 combinadas en un índice para manzanas y edificaciones, más un índice para vías de evacuación.", f: "301 manzanas · 276 vías" }
+    ];
+    const host = document.getElementById("hub-cards");
+    host.innerHTML = cards.map((c) => {
+      const st = A.STAGES[c.s];
+      return `<a href="${st.href}" class="hub-card reveal" style="--st:${st.color}">
+        <div class="hub-thumb"><canvas data-thumb="${c.s}" aria-hidden="true"></canvas><span class="thumb-num">${st.num}</span><span class="thumb-play">▶ animar</span></div>
+        <div class="hub-body">
+          <span class="hub-tag">${st.num} · ${c.k.toUpperCase()}</span>
+          <h3 class="font-display text-[20px] font-bold text-[#f2eee4] leading-snug">${c.h}</h3>
+          <p class="text-[13.5px] text-[#a9bcc0] leading-relaxed">${c.p}</p>
+          <div class="hub-foot"><span>${c.f}</span><span class="go">Explorar →</span></div>
+        </div></a>`;
+    }).join("");
+    host.querySelectorAll(".reveal").forEach((el) => setTimeout(() => el.classList.add("is-in"), 50));
+    host.querySelectorAll("canvas[data-thumb]").forEach((cv) => {
+      const sc = Number(cv.dataset.thumb); const card = cv.closest(".hub-card");
+      let hover = false, t0 = 0, visible = false;
+      card.addEventListener("pointerenter", () => { hover = true; t0 = performance.now(); });
+      card.addEventListener("pointerleave", () => { hover = false; });
+      card.addEventListener("focus", () => { hover = true; t0 = performance.now(); });
+      card.addEventListener("blur", () => { hover = false; });
+      new IntersectionObserver((e) => e.forEach((x) => { visible = x.isIntersecting; })).observe(cv);
+      let drawnStatic = "";
+      function frame(now) {
+        if (visible) {
+          const key = style + (hover ? now : "");
+          if (hover || drawnStatic !== key) {
+            const { ctx, w, h } = A.setupHiDPICanvas(cv);
+            const p = hover && !A.reducedMotion ? Math.min(1, (now - t0) / 3500) : 1;
+            drawScene(ctx, w, h, sc, p, hover ? now / 1000 : 0, null, { thumb: true });
+            drawnStatic = key;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  })();
+  </script>
+</body>
+</html>

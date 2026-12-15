@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 · Adquisición UAV-PPK · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="02" data-stage-label="Etapa 02 · Vuelo UAV DJI Mavic 3E · 3 vuelos · PPK en Emlid Studio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">02 · Adquisición UAV-PPK</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Método</b> §2.3.4 · §2.3.5 · §2.4.2</span>
+          <span class="meta-chip"><b>Resultados</b> §3.3.2 · Tabla 34</span>
+          <span class="meta-chip"><b>Norma</b> ETT-DOH 2021</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">02</span> Adquisición aérea · UAV-PPK</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">Tres vuelos, <em>1.037 fotografías</em> y posiciones corregidas desde la Base PPK</h1>
+          <p class="lead">
+            El tramo entre el <strong>Puente Fiscal Vicuña</strong> y el <strong>puente de la Ruta 41</strong> se fotografió el <strong>26 de septiembre de 2026</strong>
+            con un <strong>DJI Mavic 3 Enterprise</strong> (sensor CMOS 4/3 de 20 MP) con módulo RTK, usado para registrar observaciones GNSS y corregirlas
+            después (PPK) en <strong>Emlid Studio</strong> con la Base PPK de la <a class="underline decoration-dotted" href="01-control-geodesico.html">etapa 01</a>.
+          </p>
+          <p class="text-[13.5px] text-[#a9bcc0] leading-relaxed">El viento obligó a subir de 100 m a <span class="font-mono-tech text-[#f2eee4]">110–111 m</span>. Con tres baterías y un equipo prestado, los traslapes se fijaron en <span class="font-mono-tech text-[#f2eee4]">70 % / 70 %</span>.</p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout warn">
+            <div class="callout-title">Dos desviaciones declaradas</div>
+            El traslape frontal de <strong>70 %</strong> queda bajo el <strong>80 %</strong> de la ETT-DOH (el lateral supera el mínimo de 40 %), y la solución PPK alcanzó
+            <strong>100 %, 80 % y 70 % FIX</strong> en los tres vuelos frente al umbral propuesto de 95 %. Ambas se compensan y se declaran; no se ocultan. <span class="src">§2.4.2 · §3.3.3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">Fotografías</div><div class="kpi-value"><span data-count="1037">1.037</span></div><div class="kpi-note">100 % alineadas en un bloque</div></div>
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Vuelos</div><div class="kpi-value">3<small>· 110–111 m</small></div><div class="kpi-note">uno por batería · 26-09-2026</div></div>
+        <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">GSD obtenido</div><div class="kpi-value">2,92<small>cm/px</small></div><div class="kpi-note">criterio ≤ 3,0 cm/px · cumple</div></div>
+        <div class="spec-card kpi" style="--k:#e0533a"><div class="kpi-label">PPK FIX por vuelo</div><div class="kpi-value">100·80·70<small>%</small></div><div class="kpi-note">umbral ≥ 95 % · parcialmente</div></div>
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Cobertura alineada</div><div class="kpi-value">1,75<small>km²</small></div><div class="kpi-note">planificado 1,43 km²</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 6 capítulos</div>
+          <h2 class="section-title">De la planificación al vuelo corregido</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · clic en un capítulo para saltar</span>
+      </div>
+      <div class="sim-frame" id="uav-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Cauce real</span><span class="font-mono-tech text-xs text-[#f2eee4]">Líneas de vuelo esquemáticas · cifras de Tabla 34</span></div>
+          <span id="uav-hud" class="font-mono-tech text-[11px] text-[#7fd4ef]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-uav-video" aria-label="Video animado del levantamiento UAV: área de la misión, líneas de vuelo, tres vuelos, corrección PPK, resolución y traslape"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="uav-legend"></div>
+          <span class="text-[#7f989e]">Las pasadas dibujadas ilustran el patrón; no son las líneas exportadas de DJI Pilot 2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Flujo de trabajo</div>
+      <h2 class="section-title">Insumos → proceso → productos</h2>
+      <div class="flow-grid mt-5">
+        <article class="flow-node reveal" style="--fc:#46aecf">
+          <span class="flow-step-badge">01 · Planificación</span>
+          <h4>Misión en DJI Pilot 2</h4>
+          <ul>
+            <li>Cobertura de ≈ <strong>1,43 km²</strong> entre ambos puentes.</li>
+            <li>Pasadas paralelas, traslape <strong>70 % / 70 %</strong>.</li>
+            <li>GSD estimado, <strong>44,32 km</strong> de vuelo y <strong>≈ 59 min 58 s</strong>.</li>
+            <li>Consulta del Mapa Aeronáutico DGAC y avisos NOTAM (aeródromo Huancara cercano).</li>
+          </ul>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#ebb867">
+          <span class="flow-step-badge">02 · Ejecución</span>
+          <h4>Tres vuelos el 26-09-2026</h4>
+          <ul>
+            <li>Altura ajustada a <strong>110–111 m</strong> por viento.</li>
+            <li>Un vuelo por batería, procurando continuidad entre bloques.</li>
+            <li>Registro GNSS del UAV y de la Base PPK en paralelo.</li>
+            <li>Misma jornada: observación de Base PPK y PC1–PC7.</li>
+          </ul>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#e0533a">
+          <span class="flow-step-badge">03 · PPK</span>
+          <h4>Emlid Studio</h4>
+          <ul>
+            <li>Procesamiento independiente de cada vuelo con los archivos de la Base PPK.</li>
+            <li>Revisión de soluciones <strong>FIX / FLOAT</strong> por centro de foto.</li>
+            <li>Fotos FLOAT: precisión a priori reducida en Metashape o exclusión.</li>
+            <li>Geoetiquetas corregidas → <a class="underline decoration-dotted" href="03-fotogrametria.html">etapa 03</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- LABORATORIO GSD + TRASLAPE -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Laboratorio de vuelo</div>
+      <h2 class="section-title">Por qué subir 11 m cambia la resolución</h2>
+      <p class="section-sub">Mueva la altura: el GSD teórico sale de la geometría de la cámara informada en la tesis (f = 12,29 mm, píxel 3,36 µm). Los valores en vivo son cálculos con esa fórmula; las marcas fijas son las cifras reportadas.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <label class="ctl flex-1 min-w-[240px]"><span class="font-mono-tech text-[11px] text-[#7f989e]">Altura de vuelo: <b id="h-val" class="text-[#f2eee4]">111</b> m</span>
+              <input id="h-range" class="range w-full" type="range" min="60" max="150" step="1" value="111" aria-label="Altura de vuelo en metros"></label>
+            <div class="flex gap-2"><button type="button" class="sim-btn" data-h="100">100 m · plan</button><button type="button" class="sim-btn" data-h="111">111 m · volado</button></div>
+          </div>
+          <div class="formula mt-4">GSD = H × píxel ÷ f = <span class="v" id="f-h">111</span> m × 3,36 µm ÷ 12,29 mm = <b class="text-[#f2eee4]" id="f-gsd">3,03 cm/px</b></div>
+          <div class="mt-5"><canvas id="cv-gsd" style="width:100%;height:220px" aria-label="Gráfico del GSD teórico según la altura de vuelo"></canvas></div>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-3">El GSD efectivo que entregó Metashape fue <strong>2,92 cm/px</strong>, coherente con la altura volada. Por la fórmula, el GSD teórico llega a 3,0 cm/px cerca de 110 m (cálculo propio). El GSD expresa resolución de imagen, <strong>no</strong> precisión posicional. <span class="src">§3.3.3</span></p>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold">Traslape frontal</h3>
+            <div class="seg" id="ov-seg" role="group" aria-label="Traslape frontal"><button type="button" data-v="70" aria-pressed="true">70 % · volado</button><button type="button" data-v="80" aria-pressed="false">80 % · ETT-DOH</button></div>
+          </div>
+          <canvas id="cv-ov" style="width:100%;height:220px" class="mt-3" aria-label="Esquema de fotos consecutivas con traslape frontal"></canvas>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-2" id="ov-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN VS EJECUTADO + PPK -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Planificado frente a ejecutado · Tabla 34</div>
+      <h2 class="section-title">Qué cambió en terreno</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-display text-lg font-bold" id="cmp-title">Fotografías</h3>
+            <div class="seg" id="cmp-seg" role="group" aria-label="Parámetro">
+              <button type="button" data-v="fotos" aria-pressed="true">Fotos</button>
+              <button type="button" data-v="area" aria-pressed="false">Cobertura</button>
+              <button type="button" data-v="alt" aria-pressed="false">Altura</button>
+              <button type="button" data-v="gsd" aria-pressed="false">GSD</button>
+            </div>
+          </div>
+          <div id="ch-cmp"></div>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-3" id="cmp-note"></p>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <h3 class="font-display text-lg font-bold">Solución PPK por vuelo</h3>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-1">Porcentaje de centros de foto con solución FIX en Emlid Studio.</p>
+          <div id="ch-fix" class="mt-4"></div>
+          <div class="callout alert mt-4"><div class="callout-title">Lectura correcta</div>Solo el primer vuelo cumple el umbral de 95 % propuesto en §2.4.2. Las fotos FLOAT se ponderan con menor precisión a priori o se excluyen; el bloque se apoyó además en PC1–PC7, que cubren ≈ 1,7 de los 3,5 km.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLAS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Control de calidad</div>
+      <h2 class="section-title">Criterios de la adquisición</h2>
+      <div class="mt-5" data-tabs>
+        <div class="tabs-list"><button data-tab="crit">Criterios</button><button data-tab="t34">Tabla 34</button></div>
+        <div data-panel="crit" class="mt-5">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Criterios de §2.4.2 contrastados con Tabla 35</caption>
+              <thead><tr><th>Indicador</th><th>Criterio</th><th>Obtenido</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>GSD efectivo</td><td>≤ 3,0 cm/px</td><td class="font-mono-tech">2,92 cm/px</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Alineación</td><td>Bloque continuo</td><td class="font-mono-tech">1.037 de 1.037 (100 %)</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Traslape frontal</td><td>≥ 80 % (ETT-DOH 2021)</td><td class="font-mono-tech">70 %</td><td><span class="status no">No · desviación asumida</span></td></tr>
+                <tr><td>Traslape lateral</td><td>≥ 40 % (ETT-DOH 2021)</td><td class="font-mono-tech">70 %</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Compensación del traslape</td><td>Sin vacíos en el mapa de traslape · ≥ 5 imágenes por sector</td><td class="font-mono-tech">Multiplicidad media 5,27</td><td><span class="status ok">Cumple · no acredita el 80 %</span></td></tr>
+                <tr><td>Solución PPK</td><td>≥ 95 % FIX por vuelo (umbral propuesto)</td><td class="font-mono-tech">100 % · 80 % · 70 %</td><td><span class="status warn">Parcialmente</span></td></tr>
+                <tr><td>Información aeronáutica</td><td>Revisión DGAC y NOTAM</td><td>Consultada como antecedente; no constituye autorización</td><td><span class="status info">Informativo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div data-panel="t34" class="mt-5">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Tabla 34 · Parámetros planificados y ejecutados del levantamiento</caption>
+              <thead><tr><th>Parámetro</th><th>Planificado</th><th>Ejecutado / obtenido</th></tr></thead>
+              <tbody>
+                <tr><td>Fecha de vuelo</td><td>26-09-2026</td><td>26-09-2026, 3 vuelos</td></tr>
+                <tr><td>Aeronave / sensor</td><td>DJI Mavic 3E, CMOS 4/3, 20 MP</td><td>Igual</td></tr>
+                <tr><td>Altura de vuelo</td><td class="font-mono-tech">100 m</td><td class="font-mono-tech">110–111 m (ajustada por viento)</td></tr>
+                <tr><td>Traslape frontal / lateral</td><td class="font-mono-tech">70 % / 70 %</td><td class="font-mono-tech">70 % / 70 %</td></tr>
+                <tr><td>N.° de fotografías</td><td class="font-mono-tech">1.697</td><td class="font-mono-tech">1.037 (100 % alineadas)</td></tr>
+                <tr><td>Cobertura</td><td class="font-mono-tech">1,43 km²</td><td class="font-mono-tech">1,75 km² (alineación) · ortomosaico de 172,7 ha</td></tr>
+                <tr><td>GSD</td><td class="font-mono-tech">2,26 cm/px <span class="text-[#7f989e]">(2,42 en §2.3.4)</span></td><td class="font-mono-tech">2,92 cm/px</td></tr>
+                <tr><td>Distancia y duración estimadas</td><td class="font-mono-tech">44,32 km · 59 min 58 s</td><td>—</td></tr>
+                <tr><td>Puntos de apoyo</td><td class="font-mono-tech">7</td><td class="font-mono-tech">PC1–PC7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[12px] text-[#7f989e] mt-3">Inconsistencia de la tesis: el GSD planificado aparece como 2,42 cm/px en el texto de §2.3.4 y como 2,26 cm/px en la Tabla 34. La tesis no explica la diferencia entre 1.697 fotos planificadas y 1.037 tomadas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Interpretación y limitaciones</div>
+      <h2 class="section-title">Qué sostiene la adquisición y qué no</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+        <div class="callout ok reveal"><div class="callout-title">Sostiene</div>Un bloque continuo de 1.037 fotos con resolución dentro del criterio (2,92 ≤ 3,0 cm/px), apto para el MDT y el ortomosaico de la etapa 03.</div>
+        <div class="callout warn reveal"><div class="callout-title">Traslape</div>70 % frontal es menos que el 80 % normativo. La multiplicidad media de 5,27 favorece la geometría, pero no acredita el traslape.</div>
+        <div class="callout warn reveal"><div class="callout-title">PPK parcial</div>Vuelos 2 y 3 con 80 % y 70 % FIX: parte de los centros de foto entra al ajuste con precisión reducida.</div>
+        <div class="callout info reveal"><div class="callout-title">Condiciones</div>Viento creciente, agua en movimiento, vegetación de ribera y cambios de luz entre vuelos: explican el error de reproyección de 1,21 px (etapa 03).</div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, G = window.ElquiGeo, fmt = A.fmt, $ = (id) => document.getElementById(id);
+    const BASE = A.BASE_PPK;
+    const GSD = (h) => h * 3.36e-6 / 12.29e-3 * 100; // cm/px
+
+    /* ---------- Geometría esquemática de la misión (marco rotado según el eje) ---------- */
+    const a0 = A.axisAt(0), a1 = A.axisAt(1);
+    const ang = Math.atan2(a0[1] - a1[1], a0[0] - a1[0]); // dirección O→E
+    const ux = [Math.cos(ang), Math.sin(ang)], uy = [-Math.sin(ang), Math.cos(ang)];
+    const c0 = [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2];
+    const toL = (e, n) => [(e - c0[0]) * ux[0] + (n - c0[1]) * ux[1], (e - c0[0]) * uy[0] + (n - c0[1]) * uy[1]];
+    const toW = (u, v) => [c0[0] + u * ux[0] + v * uy[0], c0[1] + u * ux[1] + v * uy[1]];
+    let uMin = Infinity, uMax = -Infinity, vMin = Infinity, vMax = -Infinity;
+    G.huella.forEach((r) => r.forEach(([e, n]) => { const [u, v] = toL(e, n); uMin = Math.min(uMin, u); uMax = Math.max(uMax, u); vMin = Math.min(vMin, v); vMax = Math.max(vMax, v); }));
+    uMin -= 120; uMax += 120; vMin -= 90; vMax += 90;
+    const MISSION = [[toW(uMin, vMin), toW(uMax, vMin), toW(uMax, vMax), toW(uMin, vMax)]];
+    const NL = 9, step = (vMax - vMin) / (NL - 1);
+    const PATH = [];
+    for (let i = 0; i < NL; i++) { const v = vMin + i * step; const L = i % 2 ? [toW(uMax, v), toW(uMin, v)] : [toW(uMin, v), toW(uMax, v)]; PATH.push(L[0], L[1]); }
+    const cum = [0]; for (let i = 1; i < PATH.length; i++) cum.push(cum[i - 1] + Math.hypot(PATH[i][0] - PATH[i - 1][0], PATH[i][1] - PATH[i - 1][1]));
+    const LTOT = cum[cum.length - 1];
+    function along(t) { const d = t * LTOT; let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [PATH[i - 1][0] + (PATH[i][0] - PATH[i - 1][0]) * f, PATH[i - 1][1] + (PATH[i][1] - PATH[i - 1][1]) * f]; }
+    const BLK = ["#46aecf", "#ebb867", "#e0533a"], FIX = [100, 80, 70];
+    const B_M = A.boundsOf(MISSION, [BASE]);
+
+    function drawPath(ctx, mv, t0, t1, col, w, dash) {
+      ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      const n = 160; for (let k = 0; k <= n; k++) { const q = along(t0 + (t1 - t0) * k / n); const X = mv.x(q[0]), Y = mv.y(q[1]); if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    function drone(ctx, x, y, a, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-7, -7); ctx.lineTo(7, 7); ctx.moveTo(7, -7); ctx.lineTo(-7, 7); ctx.stroke();
+      [[-7, -7], [7, 7], [7, -7], [-7, 7]].forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 3.6, 0, 7); ctx.strokeStyle = "rgba(242,238,228,0.75)"; ctx.lineWidth = 1; ctx.stroke(); });
+      ctx.fillStyle = col; ctx.fillRect(-3, -3, 6, 6); ctx.restore();
+    }
+    function tri(ctx, x, y, r, col) { ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.9, y + r * 0.7); ctx.lineTo(x - r * 0.9, y + r * 0.7); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#081012"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    function panel(ctx, x, y, w, h) { ctx.fillStyle = "rgba(7,16,18,0.86)"; ctx.strokeStyle = "rgba(70,174,207,0.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke(); }
+    function txt(ctx, s, x, y, col, size, weight, align) { ctx.fillStyle = col; ctx.font = `${weight || 500} ${size || 11}px 'JetBrains Mono', monospace`; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left"; }
+
+    /* ================= VIDEO ================= */
+    const hud = $("uav-hud"), leg = $("uav-legend");
+    const LEGS = {
+      plan: [["#7fd4ef", "Área de la misión (esquema)"], ["#1f7fae", "Lámina de agua"], ["#a9bcc0", "Pasadas"]],
+      vuelo: [[BLK[0], "Vuelo 1"], [BLK[1], "Vuelo 2"], [BLK[2], "Vuelo 3"]],
+      ppk: [["#ebb867", "Base PPK"], ["#47a87c", "FIX"], ["#e0533a", "FLOAT"]],
+      lab: [["#46aecf", "Teórico (fórmula)"], ["#47a87c", "Reportado"], ["#ebb867", "Criterio"]]
+    };
+    const scenes = [
+      { title: "El área de la misión", short: "Área", d: 6, k: "plan", text: "Cobertura planificada de ≈ 1,43 km² entre el Puente Fiscal Vicuña (oeste) y el puente de la Ruta 41 (este): cauce, márgenes y terrenos adyacentes." },
+      { title: "Pasadas paralelas al 70 / 70", short: "Plan", d: 7, k: "plan", text: "DJI Pilot 2 estimó 44,32 km de vuelo, unos 59 min 58 s y 1.697 fotos con traslape frontal y lateral de 70 %. Las pasadas del dibujo son un esquema del patrón." },
+      { title: "Tres vuelos, tres baterías", short: "Vuelos", d: 9, k: "vuelo", text: "El 26-09-2026 se voló en tres bloques consecutivos a 110–111 m por el viento. Resultado: 1.037 fotografías, todas alineadas después en un solo bloque. La división en tercios es ilustrativa." },
+      { title: "Corrección PPK con la Base", short: "PPK", d: 8, k: "ppk", text: "Emlid Studio procesó cada vuelo con los registros de la Base PPK. Centros de foto con solución FIX: 100 %, 80 % y 70 %. El umbral propuesto era 95 %: cumple solo el vuelo 1." },
+      { title: "Resolución: GSD", short: "GSD", d: 7, k: "lab", text: "Con f = 12,29 mm y píxel de 3,36 µm, el GSD teórico es 2,73 cm/px a 100 m y 3,03 a 111 m. Metashape entregó 2,92 cm/px, dentro del criterio de ≤ 3,0 cm/px." },
+      { title: "Traslape: 70 % frente a 80 %", short: "Traslape", d: 7, k: "lab", text: "La ETT-DOH pide 80 % frontal. Se voló a 70 % y se compensó: sin vacíos en el mapa de traslape y una multiplicidad media de 5,27 imágenes por punto de enlace." }
+    ];
+    A.Player({
+      root: "#uav-player", scenes,
+      onScene: (i, s) => { leg.innerHTML = LEGS[s.k].map(([c, l]) => `<span><i class="dot" style="--c:${c}"></i>${l}</span>`).join(""); },
+      onLeave: () => { hud.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        const E = A.ease, p = st.p, sc = st.scene;
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !$("uav-player").classList.contains("captions-off");
+        if (sc >= 4) { drawLab(ctx, w, h, sc, p, capOn); return; }
+        const pad = { l: 30, r: 30, t: 40, b: capOn ? 150 : 44 };
+        const mv = A.mapView(w, h, B_M, pad);
+        A.drawGrid(ctx, mv, w, h, "rgba(70,174,207,0.05)", 250);
+        A.drawRiver(ctx, mv, { alpha: 0.9 });
+        // área de misión
+        const kA = sc === 0 ? E.out(E.seg(p, 0.1, 0.6)) : 1;
+        ctx.globalAlpha = kA; ctx.beginPath(); mv.path(ctx, MISSION, true); ctx.fillStyle = "rgba(70,174,207,0.07)"; ctx.fill();
+        ctx.setLineDash([6, 5]); ctx.strokeStyle = "#7fd4ef"; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        const wEnd = toW(uMin, vMax), eEnd = toW(uMax, vMin);
+        if (sc === 0 && kA > 0.6) {
+          A.tag(ctx, "Puente Fiscal Vicuña", mv.x(a1[0]) - 10, mv.y(a1[1]) - 30, { color: "#f2eee4", border: "#7fd4ef" });
+          A.tag(ctx, "Puente Ruta 41", mv.x(a0[0]) - 120, mv.y(a0[1]) + 40, { color: "#f2eee4", border: "#7fd4ef" });
+          A.tag(ctx, "≈ 1,43 km² planificados", mv.x(wEnd[0]) + 8, mv.y(wEnd[1]) - 10, { color: "#7fd4ef", border: "#46aecf" });
+        }
+        // pasadas
+        if (sc === 1) {
+          const k = E.inOut(E.seg(p, 0.05, 0.85));
+          drawPath(ctx, mv, 0, k, "rgba(169,188,192,0.8)", 1.3, [5, 4]);
+          const q = along(k); drone(ctx, mv.x(q[0]), mv.y(q[1]), st.clock * 4, "#7fd4ef");
+          panel(ctx, 40, 54, 250, 96);
+          txt(ctx, "PLAN · DJI PILOT 2", 54, 76, "#7fd4ef", 10, 700);
+          txt(ctx, `Distancia   ${fmt(44.32 * k, 2)} / 44,32 km`, 54, 98, "#f2eee4", 11);
+          txt(ctx, `Duración    ≈ 59 min 58 s`, 54, 116, "#f2eee4", 11);
+          txt(ctx, `Fotos plan  ${fmt(Math.round(1697 * k), 0)} / 1.697`, 54, 134, "#f2eee4", 11);
+          hud.textContent = `Traslape 70 % / 70 % · H plan 100 m`;
+        }
+        // tres vuelos
+        if (sc === 2) {
+          const k = E.inOut(E.seg(p, 0.03, 0.92));
+          for (let b = 0; b < 3; b++) { const t0 = b / 3, t1 = Math.min(k, (b + 1) / 3); if (t1 > t0) drawPath(ctx, mv, t0, t1, BLK[b], 2.6); }
+          // fotos
+          const nf = Math.floor(k * 120);
+          for (let i = 0; i < nf; i++) { const q = along(i / 120); ctx.fillStyle = BLK[Math.min(2, Math.floor(i / 40))]; ctx.globalAlpha = 0.85; ctx.fillRect(mv.x(q[0]) - 1.5, mv.y(q[1]) - 1.5, 3, 3); }
+          ctx.globalAlpha = 1;
+          const q = along(k), b = Math.min(2, Math.floor(k * 3));
+          drone(ctx, mv.x(q[0]), mv.y(q[1]), st.clock * 4, BLK[b]);
+          panel(ctx, 40, 54, 236, 100);
+          txt(ctx, "EJECUCIÓN · 26-09-2026", 54, 76, "#ebb867", 10, 700);
+          txt(ctx, `Vuelo ${b + 1} de 3`, 54, 100, BLK[b], 13, 700);
+          txt(ctx, `Fotos  ${fmt(Math.round(1037 * k), 0)} / 1.037`, 54, 122, "#f2eee4", 11);
+          txt(ctx, `Altura 110–111 m (viento)`, 54, 140, "#f2eee4", 11);
+          hud.textContent = `Vuelo ${b + 1} · batería ${b + 1}`;
+        }
+        // PPK
+        if (sc === 3) {
+          for (let b = 0; b < 3; b++) drawPath(ctx, mv, b / 3, (b + 1) / 3, A.hexA(BLK[b], 0.55), 2);
+          const xb = mv.x(BASE.este), yb = mv.y(BASE.norte);
+          const b = Math.min(2, Math.floor(E.seg(p, 0.05, 0.95) * 3));
+          const pulse = (st.clock % 1.2) / 1.2;
+          ctx.strokeStyle = "rgba(235,184,103," + (0.6 * (1 - pulse)) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xb, yb, 10 + 60 * pulse, 0, 7); ctx.stroke();
+          // centros de foto del vuelo activo coloreados FIX/FLOAT de forma ilustrativa según el porcentaje reportado
+          const nB = 40;
+          for (let b2 = 0; b2 <= b; b2++) for (let i = 0; i < nB; i++) {
+            const q = along((b2 * nB + i) / 120); const fix = ((i * 37) % 100) < FIX[b2];
+            ctx.beginPath(); ctx.arc(mv.x(q[0]), mv.y(q[1]), 2.6, 0, 7); ctx.fillStyle = fix ? "#47a87c" : "#e0533a"; ctx.fill();
+          }
+          tri(ctx, xb, yb, 9, "#ebb867"); A.tag(ctx, "Base PPK", xb + 12, yb - 10, { color: "#f6d9a6", border: "#ebb867" });
+          panel(ctx, 40, 54, 250, 120);
+          txt(ctx, "EMLID STUDIO · % FIX", 54, 76, "#ebb867", 10, 700);
+          for (let i = 0; i < 3; i++) {
+            const y = 94 + i * 24, k = i <= b ? E.out(E.seg(p, 0.05 + i * 0.3, 0.25 + i * 0.3)) : 0;
+            txt(ctx, "V" + (i + 1), 54, y + 9, BLK[i], 11, 700);
+            ctx.fillStyle = "rgba(127,152,158,0.18)"; ctx.fillRect(80, y, 150, 11);
+            ctx.fillStyle = FIX[i] >= 95 ? "#47a87c" : "#e0533a"; ctx.fillRect(80, y, 150 * FIX[i] / 100 * k, 11);
+            ctx.strokeStyle = "#ebb867"; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(80 + 150 * 0.95, y - 3); ctx.lineTo(80 + 150 * 0.95, y + 14); ctx.stroke(); ctx.setLineDash([]);
+            if (k > 0.9) txt(ctx, FIX[i] + " %", 236, y + 10, "#f2eee4", 11, 600);
+          }
+          txt(ctx, "┆ umbral 95 %", 196, 166, "#ebb867", 9.5);
+          hud.textContent = "Puntos verde/rojo: proporción FIX/FLOAT ilustrativa";
+        }
+        mv.scaleBar(ctx, 30, h - (capOn ? 140 : 30), "#f2eee4"); mv.north(ctx, w - 26, 32, "#f2eee4");
+      }
+    });
+
+    function drawLab(ctx, w, h, sc, p, capOn) {
+      const E = A.ease;
+      const L = { l: 70, r: 40, t: 50, b: capOn ? 160 : 60 };
+      if (sc === 4) {
+        const hx = (H) => L.l + (w - L.l - L.r) * (H - 60) / 90, gy = (g) => L.t + (h - L.t - L.b) * (1 - (g - 1.5) / 2.7);
+        ctx.strokeStyle = "rgba(127,152,158,0.15)"; ctx.lineWidth = 1;
+        for (let g = 1.5; g <= 4.2; g += 0.5) { const y = gy(g); ctx.beginPath(); ctx.moveTo(L.l, y); ctx.lineTo(w - L.r, y); ctx.stroke(); txt(ctx, fmt(g, 1), L.l - 10, y + 4, "#7f989e", 10, 500, "right"); }
+        for (let H = 60; H <= 150; H += 10) txt(ctx, H + " m", hx(H), h - L.b + 18, "#7f989e", 10, 500, "center");
+        txt(ctx, "GSD (cm/px)", L.l, L.t - 16, "#a9bcc0", 10, 600);
+        // criterio
+        ctx.strokeStyle = "#ebb867"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(L.l, gy(3)); ctx.lineTo(w - L.r, gy(3)); ctx.stroke(); ctx.setLineDash([]);
+        txt(ctx, "criterio ≤ 3,0 cm/px", w - L.r - 4, gy(3) - 6, "#ebb867", 10, 600, "right");
+        const k = E.out(E.seg(p, 0.05, 0.5));
+        ctx.strokeStyle = "#46aecf"; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let H = 60; H <= 60 + 90 * k; H += 1) { const X = hx(H), Y = gy(GSD(H)); if (H > 60) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke();
+        const k2 = E.out(E.seg(p, 0.45, 0.8));
+        if (k2 > 0) {
+          const mk = (H, g, col, lab, dy) => { ctx.globalAlpha = k2; ctx.beginPath(); ctx.arc(hx(H), gy(g), 6, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#071012"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; A.tag(ctx, lab, hx(H) + 10, gy(g) + dy, { color: "#f2eee4", border: col, size: 10 }); };
+          mk(100, GSD(100), "#46aecf", "100 m → 2,73 teórico", 26);
+          mk(111, GSD(111), "#46aecf", "111 m → 3,03 teórico", -16);
+          mk(111, 2.92, "#47a87c", "Obtenido: 2,92 cm/px", 34);
+          mk(100, 2.26, "#9d8ee0", "Plan: 2,26 (Tabla 34)", 4);
+        }
+        return;
+      }
+      // traslape
+      const ov = E.seg(p, 0.5, 0.9) > 0 ? 0.7 + 0.1 * E.inOut(E.seg(p, 0.5, 0.8)) : 0.7;
+      const k = E.out(E.seg(p, 0.0, 0.4));
+      const fw = Math.min(220, (w - 200) / 3.2), fh = fw * 0.75, y0 = L.t + 40;
+      const stepX = fw * (1 - ov), x0 = 70;
+      const n = Math.min(9, Math.floor(1 + 7 * k));
+      for (let i = 0; i < n; i++) { ctx.fillStyle = A.hexA(i % 2 ? "#46aecf" : "#9d8ee0", 0.13); ctx.strokeStyle = A.hexA(i % 2 ? "#46aecf" : "#9d8ee0", 0.8); ctx.lineWidth = 1.2; ctx.fillRect(x0 + i * stepX, y0 + (i % 2) * 6, fw, fh); ctx.strokeRect(x0 + i * stepX, y0 + (i % 2) * 6, fw, fh); }
+      const px = x0 + fw * 0.98; ctx.strokeStyle = "#f2eee4"; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(px, y0 - 14); ctx.lineTo(px, y0 + fh + 20); ctx.stroke(); ctx.setLineDash([]);
+      const nIm = 1 / (1 - ov);
+      A.tag(ctx, `Frontal ${fmt(ov * 100, 0)} % → cada punto en ≈ ${fmt(nIm, 1)} fotos de una pasada (teórico)`, x0, y0 - 22, { color: "#f2eee4", border: ov > 0.75 ? "#ebb867" : "#46aecf" });
+      const yb = y0 + fh + 48;
+      txt(ctx, "Compensación verificada en Metashape:", x0, yb, "#a9bcc0", 11, 600);
+      txt(ctx, "· sin vacíos en el mapa de traslape  · ≥ 5 imágenes por sector  · multiplicidad media 5,27", x0, yb + 20, "#bff2da", 11);
+    }
+
+    /* ================= LABORATORIO ================= */
+    const hR = $("h-range"), cvG = $("cv-gsd");
+    function setH(v) { hR.value = v; $("h-val").textContent = v; $("f-h").textContent = v; $("f-gsd").textContent = fmt(GSD(+v), 2) + " cm/px"; $("f-gsd").style.color = GSD(+v) <= 3 ? "#7be0b2" : "#ff9d8a"; }
+    hR.addEventListener("input", () => setH(hR.value));
+    document.querySelectorAll("[data-h]").forEach((b) => b.addEventListener("click", () => setH(b.dataset.h)));
+    setH(111);
+    A.liveCanvas(cvG, (ctx, w, h, t, mouse) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = { l: 40, r: 14, t: 14, b: 24 };
+      const hx = (H) => L.l + (w - L.l - L.r) * (H - 60) / 90, gy = (g) => L.t + (h - L.t - L.b) * (1 - (g - 1.5) / 2.7);
+      ctx.strokeStyle = "rgba(127,152,158,0.15)"; ctx.lineWidth = 1;
+      for (let g = 1.5; g <= 4.2; g += 0.5) { const y = gy(g); ctx.beginPath(); ctx.moveTo(L.l, y); ctx.lineTo(w - L.r, y); ctx.stroke(); txt(ctx, fmt(g, 1), L.l - 6, y + 3, "#7f989e", 9.5, 500, "right"); }
+      for (let H = 60; H <= 150; H += 15) txt(ctx, H + " m", hx(H), h - 6, "#7f989e", 9.5, 500, "center");
+      ctx.fillStyle = "rgba(224,83,58,0.07)"; ctx.fillRect(L.l, L.t, w - L.l - L.r, gy(3) - L.t);
+      ctx.strokeStyle = "#ebb867"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(L.l, gy(3)); ctx.lineTo(w - L.r, gy(3)); ctx.stroke(); ctx.setLineDash([]);
+      txt(ctx, "≤ 3,0 cm/px", L.l + 6, gy(3) - 5, "#ebb867", 9.5, 600);
+      ctx.strokeStyle = "#46aecf"; ctx.lineWidth = 2; ctx.beginPath(); for (let H = 60; H <= 150; H++) { const X = hx(H), Y = gy(GSD(H)); if (H > 60) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke();
+      const dot = (H, g, c) => { ctx.beginPath(); ctx.arc(hx(H), gy(g), 5, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = "#071012"; ctx.lineWidth = 1.5; ctx.stroke(); };
+      dot(111, 2.92, "#47a87c"); txt(ctx, "2,92 obtenido", hx(111) + 8, gy(2.92) + 14, "#7be0b2", 9.5, 600);
+      const H = +hR.value; ctx.strokeStyle = "rgba(242,238,228,0.5)"; ctx.beginPath(); ctx.moveTo(hx(H), L.t); ctx.lineTo(hx(H), h - L.b); ctx.stroke();
+      dot(H, GSD(H), "#f2eee4");
+      txt(ctx, fmt(GSD(H), 2), hx(H) + (H > 135 ? -8 : 8), gy(GSD(H)) - 8, "#f2eee4", 10, 700, H > 135 ? "right" : "left");
+    });
+    cvG.addEventListener("pointerdown", (e) => { const r = cvG.getBoundingClientRect(); const H = Math.round(60 + 90 * (e.clientX - r.left - 40) / (r.width - 54)); setH(Math.max(60, Math.min(150, H))); });
+
+    // traslape interactivo
+    let OV = 0.7, ovShow = 0.7;
+    document.querySelectorAll("#ov-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#ov-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); OV = +b.dataset.v / 100; ovNote(); }));
+    function ovNote() { $("ov-note").innerHTML = OV < 0.75 ? "Con 70 % frontal, cada punto cae en ≈ <b>3,3</b> fotos consecutivas de una pasada (relación teórica 1 ÷ (1 − 0,70)). Se compensó con traslape lateral de 70 % y control de multiplicidad (media 5,27)." : "Con 80 % frontal, como exige la ETT-DOH, cada punto cae en ≈ <b>5</b> fotos consecutivas (1 ÷ (1 − 0,80)). Esa configuración no se voló."; }
+    ovNote();
+    A.liveCanvas($("cv-ov"), (ctx, w, h, t) => {
+      ctx.clearRect(0, 0, w, h); ovShow += (OV - ovShow) * 0.12;
+      const fw = w * 0.42, fh = h * 0.5, stepX = fw * (1 - ovShow), y0 = 34;
+      const n = Math.ceil((w - 20) / stepX) + 1; const off = A.reducedMotion ? 0 : (t * 18) % stepX;
+      for (let i = -1; i < n; i++) { const x = 10 + i * stepX - off; const c = i % 2 ? "#46aecf" : "#9d8ee0"; ctx.fillStyle = A.hexA(c, 0.1); ctx.strokeStyle = A.hexA(c, 0.75); ctx.lineWidth = 1; ctx.fillRect(x, y0 + (i % 2 ? 6 : 0), fw, fh); ctx.strokeRect(x, y0 + (i % 2 ? 6 : 0), fw, fh); }
+      const px = w * 0.5; ctx.strokeStyle = "#f2eee4"; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(px, 20); ctx.lineTo(px, y0 + fh + 14); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(px, y0 + fh / 2, 4, 0, 7); ctx.fillStyle = "#f2eee4"; ctx.fill();
+      txt(ctx, `≈ ${fmt(1 / (1 - ovShow), 1)} fotos ven este punto`, px, 14, "#f2eee4", 10.5, 600, "center");
+      ctx.fillStyle = "rgba(127,152,158,0.2)"; ctx.fillRect(10, h - 34, w - 20, 10);
+      ctx.fillStyle = ovShow > 0.75 ? "#47a87c" : "#ebb867"; ctx.fillRect(10, h - 34, (w - 20) * ovShow, 10);
+      ctx.strokeStyle = "#e0533a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10 + (w - 20) * 0.8, h - 40); ctx.lineTo(10 + (w - 20) * 0.8, h - 18); ctx.stroke();
+      txt(ctx, `traslape ${fmt(ovShow * 100, 0)} %`, 10, h - 6, "#a9bcc0", 10);
+      txt(ctx, "80 % ETT-DOH", 10 + (w - 20) * 0.8, h - 6, "#ff9d8a", 10, 600, "center");
+    });
+
+    /* ================= PLAN VS EJECUTADO ================= */
+    const CMP = {
+      fotos: { t: "Fotografías", rows: [["Planificado", 1697, "1.697"], ["Ejecutado", 1037, "1.037 · 100 % alineadas"]], note: "Se tomaron 1.037 de las 1.697 fotos estimadas; todas se alinearon. La tesis no detalla la causa de la diferencia (la altura mayor amplía la huella de cada foto)." },
+      area: { t: "Cobertura (km²)", rows: [["Planificado", 1.43, "1,43 km²"], ["Ejecutado · alineación", 1.75, "1,75 km²"], ["Ortomosaico", 1.727, "172,7 ha"]], note: "El bloque alineado cubre 1,75 km² y el ortomosaico 172,7 ha (3,46 × 1,38 km). El MDT final se recorta a 34,2 ha del cauce (etapa 03)." },
+      alt: { t: "Altura de vuelo (m)", rows: [["Planificado", 100, "100 m"], ["Ejecutado", 111, "110–111 m"]], note: "El viento obligó a subir la altura; los demás parámetros se mantuvieron." },
+      gsd: { t: "GSD (cm/px)", rows: [["Planificado (Tabla 34)", 2.26, "2,26"], ["Planificado (§2.3.4)", 2.42, "2,42"], ["Teórico a 111 m (fórmula)", GSD(111), fmt(GSD(111), 2)], ["Obtenido (Metashape)", 2.92, "2,92"]], ref: { value: 3, label: "criterio 3,0 cm/px" }, note: "La tesis da dos GSD planificados distintos (2,26 y 2,42). El obtenido, 2,92 cm/px, cumple el criterio de ≤ 3,0 cm/px." }
+    };
+    const CC = ["#9d8ee0", "#46aecf", "#47a87c", "#ebb867"];
+    function drawCmp(v) {
+      const o = CMP[v]; $("cmp-title").textContent = o.t; $("cmp-note").textContent = o.note;
+      A.charts.mini($("ch-cmp"), { max: v === "gsd" ? 3.5 : undefined, ref: o.ref, rows: o.rows.map((r, i) => ({ label: r[0], value: r[1], display: r[2], color: CC[i] })) });
+    }
+    document.querySelectorAll("#cmp-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#cmp-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawCmp(b.dataset.v); }));
+    drawCmp("fotos");
+    A.charts.mini($("ch-fix"), { max: 100, ref: { value: 95, label: "umbral 95 % FIX" }, rows: FIX.map((f, i) => ({ label: "Vuelo " + (i + 1), value: f, display: f + " % FIX", color: f >= 95 ? "#47a87c" : "#e0533a" })) });
+  })();
+  </script>
+</body>
+</html>

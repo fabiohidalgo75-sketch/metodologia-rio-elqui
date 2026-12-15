@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Fotogrametría SfM y MDT · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="03" data-stage-label="Etapa 03 · Fotogrametría SfM · Metashape + ModelBuilder · MDT 11,27 cm/px">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">03 · Fotogrametría y MDT</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Método</b> §2.3.5 · §2.3.6 · §2.4.3</span>
+          <span class="meta-chip"><b>Resultados</b> §3.3.2–3.3.4 · Tablas 35–36</span>
+          <span class="meta-chip"><b>Software</b> Agisoft Metashape · ArcGIS Pro</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">03</span> Fotogrametría SfM · nube, MDT y ortomosaico</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">De 1.037 fotos a <em>158,7 millones</em> de puntos y un MDT de 11,27 cm</h1>
+          <p class="lead">
+            En <strong>Agisoft Metashape</strong> las fotos con posiciones PPK se alinearon en un solo bloque, se ajustaron a los siete puntos de apoyo PC1–PC7
+            y produjeron la nube densa y el ortomosaico. La nube se clasificó en <strong>ArcGIS Pro</strong> con un modelo de <strong>ModelBuilder</strong>
+            y los puntos de suelo dieron el <strong>MDT</strong> del corredor del cauce.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout info">
+            <div class="callout-title">Precisión interna, no exactitud acreditada</div>
+            El RMS en los PC fue de <strong>1,46 cm en XY</strong> y <strong>0,12 cm en Z</strong>, pero esos puntos se usaron en el ajuste.
+            Sin puntos de verificación independientes, la exactitud externa del MDT <strong>no queda acreditada</strong>. <span class="src">§3.3.3</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Puntos de enlace</div><div class="kpi-value"><span data-count="780778">780.778</span></div><div class="kpi-note">4.033.164 proyecciones · 5,27 por punto</div></div>
+        <div class="spec-card kpi" style="--k:#e0533a"><div class="kpi-label">Reproyección RMS</div><div class="kpi-value">1,21<small>px</small></div><div class="kpi-note">recomendado ≤ 1 px · levemente sobre</div></div>
+        <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">RMS en PC1–PC7</div><div class="kpi-value">1,46<small>cm XY</small></div><div class="kpi-note">0,12 cm Z · total 1,47 cm</div></div>
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">Nube densa</div><div class="kpi-value">158,7<small>M pts</small></div><div class="kpi-note">suelo 78,88 % tras refinar</div></div>
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">MDT</div><div class="kpi-value">11,27<small>cm/px</small></div><div class="kpi-note">34,2 ha · 590,03–629,53 m</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 6 capítulos</div>
+          <h2 class="section-title">El procesamiento fotogramétrico, paso a paso</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · clic en un capítulo para saltar</span>
+      </div>
+      <div class="sim-frame" id="sfm-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Huella real del MDT</span><span class="font-mono-tech text-xs text-[#f2eee4]">Nube dibujada como muestra · cifras de Tablas 35 y 36</span></div>
+          <span id="sfm-hud" class="font-mono-tech text-[11px] text-[#f6d9a6]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-sfm-video" aria-label="Video animado del procesamiento fotogramétrico: alineación, ajuste con puntos de control, nube densa, clasificación, productos y vacíos"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="sfm-legend"></div>
+          <span class="text-[#7f989e]">Los puntos son una muestra ilustrativa dentro de la huella real; las cifras son las reportadas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Flujo de trabajo · Figura 214</div>
+      <h2 class="section-title">Cuatro programas, una cadena</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+        <article class="flow-node reveal" style="--fc:#e0533a"><span class="flow-step-badge">MAGNET Tools</span><h4>Puntos de apoyo</h4><ul><li>Coordenadas ajustadas de PC1–PC7 y de la Base PPK.</li></ul></article>
+        <article class="flow-node reveal" style="--fc:#46aecf"><span class="flow-step-badge">Emlid Studio</span><h4>Posiciones PPK</h4><ul><li>Centros de foto corregidos, vuelo por vuelo.</li></ul></article>
+        <article class="flow-node reveal" style="--fc:#ebb867"><span class="flow-step-badge">Agisoft Metashape</span><h4>SfM</h4><ul><li>Orientación, ajuste con PC, mapas de profundidad, nube densa, ortomosaico.</li><li>Exportación GeoTIFF y LAS.</li></ul></article>
+        <article class="flow-node reveal" style="--fc:#47a87c"><span class="flow-step-badge">ArcGIS Pro</span><h4>Clasificación y MDT</h4><ul><li>LAS Dataset, modelo de ModelBuilder (3D Analyst).</li><li>MDT, pendientes y relieve sombreado.</li></ul></article>
+      </div>
+    </section>
+
+    <!-- MODELBUILDER -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Clasificación de la nube · ModelBuilder (Figura 182)</div>
+      <h2 class="section-title">Cinco herramientas para separar el suelo</h2>
+      <p class="section-sub">Recorra el modelo: cada paso muestra qué hace y con qué parámetros (§2.3.6). A la derecha, el efecto medido del refinamiento sobre la nube.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <ol class="grid grid-cols-1 sm:grid-cols-5 gap-2" id="mb-steps"></ol>
+          <div class="mt-5 rounded-xl border border-[#21363c] bg-[#0b1618] p-5 min-h-[150px]" id="mb-detail" aria-live="polite"></div>
+          <div class="flex items-center gap-2 mt-4"><button class="sim-btn" id="mb-prev" type="button">← Anterior</button><button class="sim-btn" id="mb-next" type="button">Siguiente →</button><button class="sim-btn" id="mb-play" type="button">▶ Recorrer</button></div>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold">Composición de la nube</h3>
+            <div class="seg" id="cls-seg" role="group" aria-label="Momento"><button type="button" data-v="0" aria-pressed="false">Antes</button><button type="button" data-v="1" aria-pressed="true">Después</button></div>
+          </div>
+          <div id="cls-bar" class="mt-4"></div>
+          <div id="cls-rows" class="mt-4"></div>
+          <p class="text-[12px] text-[#7f989e] mt-3">Suelo y ruido: antes y después según §3.3.3. Vegetación 13,9 % informada para la nube final. «Otras clases» se obtiene por diferencia (cálculo propio).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALIDAD -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Calidad del bloque · Tabla 35</div>
+      <h2 class="section-title">Siete indicadores contra sus criterios</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Tabla 35 · Indicadores de calidad y contraste</caption>
+              <thead><tr><th>Indicador</th><th>Criterio (Cap. 2)</th><th>Resultado</th><th>Cumple</th></tr></thead>
+              <tbody>
+                <tr><td>GSD efectivo</td><td>≤ 3,0 cm/px</td><td class="font-mono-tech">2,92 cm/px</td><td><span class="status ok">Sí</span></td></tr>
+                <tr><td>Alineación</td><td>Bloque continuo</td><td class="font-mono-tech">1.037 (100 %)</td><td><span class="status ok">Sí</span></td></tr>
+                <tr><td>Multiplicidad (fotos por punto)</td><td>≥ 5 (compensa traslape de 70 %)</td><td class="font-mono-tech">5,27 en media</td><td><span class="status ok">Sí</span></td></tr>
+                <tr><td>Error de reproyección RMS</td><td>≤ 1 px (recomendación Agisoft)</td><td class="font-mono-tech">1,21 px</td><td><span class="status warn">Levemente</span></td></tr>
+                <tr><td>Solución PPK</td><td>≥ 95 % FIX por vuelo</td><td class="font-mono-tech">100 % · 80 % · 70 %</td><td><span class="status warn">Parcialmente</span></td></tr>
+                <tr><td>RMSE en puntos de control</td><td>≤ 2 cm · consistencia interna</td><td class="font-mono-tech">XY 1,46 cm · total 1,47 cm</td><td><span class="status ok">Sí · interna</span></td></tr>
+                <tr><td>Traslape frontal</td><td>≥ 80 % (ETT-DOH)</td><td class="font-mono-tech">70 %</td><td><span class="status no">No · asumida y compensada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="panel-card p-5">
+            <div class="section-kicker">Reproyección</div>
+            <div id="ch-rep" class="mt-3"></div>
+            <p class="text-[12.5px] text-[#a9bcc0] mt-2">Supera en 0,21 px lo recomendado. Causas atribuidas: vegetación movida por el viento, agua en movimiento, luz distinta entre los tres vuelos y viento creciente. Mide consistencia del ajuste, no exactitud planimétrica.</p>
+          </div>
+          <div class="panel-card p-5">
+            <div class="section-kicker">RMS en PC1–PC7 frente a 2 cm</div>
+            <div id="ch-gcp" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Productos finales · Tabla 36</div>
+      <h2 class="section-title">Ortomosaico, MDT, MDS y relieve sombreado</h2>
+      <div class="mt-5" data-tabs>
+        <div class="tabs-list"><button data-tab="cards">Fichas</button><button data-tab="alt">Rangos de altura</button><button data-tab="pend">Pendientes del MDT</button></div>
+        <div data-panel="cards" class="mt-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Ortomosaico · ORTOFOTO RIO ELQUI</div><div class="kpi-value">5<small>cm/px</small></div><div class="kpi-note">172,7 ha (3,46 × 1,38 km) · RGB + alfa, 8 bits. Muestra el canal pardo de sedimentos, el lecho de gravas gris, dos puentes, la trama urbana al norte y viñedos al sur.</div></div>
+            <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">MDT · MDT FINAL</div><div class="kpi-value">11,27<small>cm/px</small></div><div class="kpi-note">34,2 ha del corredor · 590,03–629,53 m (EGM2008) · desnivel 39,5 m · 3,9 veces el GSD; conserva bordes de terraza y taludes.</div></div>
+            <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">MDS</div><div class="kpi-value">≈ 11<small>cm/px</small></div><div class="kpi-note">Área de vuelo · 589,23–645,44 m (EGM2008). Incluye vegetación y construcciones.</div></div>
+            <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Relieve sombreado · HillShade</div><div class="kpi-value">315° / 45°</div><div class="kpi-note">Azimut y altura solar · 11,27 cm/px · 34,2 ha. Revela escarpes, canales secundarios y rellenos artificiales.</div></div>
+          </div>
+        </div>
+        <div data-panel="alt" class="mt-5 panel-card p-5">
+          <canvas id="cv-alt" style="width:100%;height:240px" aria-label="Rangos de altura del MDT, del MDS y del perfil longitudinal"></canvas>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-2">El MDS llega a 645,44 m porque incluye copas y techos; el MDT, solo suelo, llega a 629,53 m. El perfil longitudinal del eje (etapa 04) va de 590,40 a 626,42 m.</p>
+        </div>
+        <div data-panel="pend" class="mt-5 panel-card p-5">
+          <div id="ch-slope"></div>
+          <p class="text-[12.5px] text-[#a9bcc0] mt-3">Pendientes calculadas a 1 m. Menos de 5°: lecho, barras y terrazas bajas. Más de 30°: taludes y escarpes de ribera. El tramo intermedio se obtiene por diferencia (cálculo propio).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Limitaciones · §3.3.3</div>
+      <h2 class="section-title">Dónde el MDT es superficie interpolada</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+        <div class="callout alert reveal"><div class="callout-title">Agua</div>La fotogrametría no ve el lecho sumergido. <strong>20.285 m²</strong> del cauce quedaron sin puntos (22 % de la lámina de agua): ahí el MDT es interpolado; donde hay puntos, la cota es la del agua.</div>
+        <div class="callout warn reveal"><div class="callout-title">Vegetación</div>El 13,9 % de la nube es vegetación. Bajo la ribera densa (Figura 216) el MDT se interpola entre pocos puntos de suelo.</div>
+        <div class="callout warn reveal"><div class="callout-title">Red de apoyo</div>PC1–PC7 cubren 1,7 de los 3,5 km del eje: en los extremos la georreferenciación depende solo del PPK de las fotos.</div>
+        <div class="callout info reveal"><div class="callout-title">Control de cotas</div>Las cotas del MDT se contrastaron con los siete PC, los mismos del ajuste: es coherencia, no verificación independiente.</div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, G = window.ElquiGeo, fmt = A.fmt, $ = (id) => document.getElementById(id);
+    const PCS = A.GCP_POINTS;
+    function txt(ctx, s, x, y, col, size, weight, align) { ctx.fillStyle = col; ctx.font = `${weight || 500} ${size || 11}px 'JetBrains Mono', monospace`; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left"; }
+    function panel(ctx, x, y, w, h, c) { ctx.fillStyle = "rgba(7,16,18,0.88)"; ctx.strokeStyle = c || "rgba(235,184,103,0.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke(); }
+
+    /* ---------- muestra de puntos dentro de la huella real ---------- */
+    function pip(rings, x, y) { let ins = false; rings.forEach((r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } }); return ins; }
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const BH = A.boundsOf(G.huella);
+    const BARRAS = (G.barrasInt || []).concat(G.barrasExt || []);
+    const AX = A.axis();
+    const PTS = [];
+    while (PTS.length < 3400) {
+      const e = BH.eMin + rnd() * (BH.eMax - BH.eMin), n = BH.nMin + rnd() * (BH.nMax - BH.nMin);
+      if (!pip(G.huella, e, n)) continue;
+      const water = pip(G.agua, e, n), bar = !water && pip(BARRAS, e, n);
+      let best = 0, bd = Infinity; for (let i = 0; i < AX.pts.length; i += 2) { const d = (AX.pts[i][0] - e) ** 2 + (AX.pts[i][1] - n) ** 2; if (d < bd) { bd = d; best = i; } }
+      const t = AX.cum[best] / AX.L;
+      const r = rnd();
+      // clase ilustrativa: en agua, una fracción queda sin puntos (vacío) y otra es superficie de agua
+      let cls = "suelo";
+      if (water) cls = r < 0.22 ? "vacio" : "agua";
+      else if (!bar && r < 0.24) cls = "veg";
+      else if (r > 0.94) cls = "ruido";
+      PTS.push({ e, n, t, cls, r: rnd() });
+    }
+    const CLS = { suelo: "#c9a46a", veg: "#47a87c", ruido: "#e0533a", agua: "#46aecf", vacio: "#46aecf" };
+    const hyps = (t) => { const z = 629.53 - (629.53 - 590.03) * t; const k = (z - 590) / 40; const c1 = [70, 120, 160], c2 = [120, 170, 100], c3 = [235, 184, 103]; const m = k < 0.5 ? [c1, c2, k * 2] : [c2, c3, (k - 0.5) * 2]; return `rgb(${m[0].map((v, i) => Math.round(v + (m[1][i] - v) * m[2])).join(",")})`; };
+
+    /* ================= VIDEO ================= */
+    const hud = $("sfm-hud"), leg = $("sfm-legend");
+    const LEGS = {
+      al: [["#ebb867", "Cámaras (muestra)"], ["#f2eee4", "Puntos de enlace"]],
+      gcp: [["#7be0b2", "PC1–PC7"], ["#ebb867", "Residuo (exagerado)"]],
+      nube: [["#c9a46a", "Suelo"], ["#47a87c", "Vegetación"], ["#e0533a", "Ruido"], ["#46aecf", "Agua"]],
+      prod: [["rgb(70,120,160)", "≈ 590 m (oeste)"], ["rgb(120,170,100)", "≈ 610 m"], ["rgb(235,184,103)", "≈ 630 m (este)"]],
+      lim: [["#e0533a", "Agua sin puntos"], ["#47a87c", "Vegetación"], ["#7be0b2", "Tramo con PC"]]
+    };
+    const scenes = [
+      { title: "Alineación del bloque", short: "Alineación", d: 7, k: "al", text: "Las 1.037 fotos se orientaron en un solo bloque: 780.778 puntos de enlace y 4.033.164 proyecciones; cada punto se ve, en promedio, en 5,27 imágenes. Reproyección RMS: 1,21 px." },
+      { title: "Ajuste con PC1–PC7", short: "Ajuste", d: 7, k: "gcp", text: "Los siete puntos de apoyo entran al ajuste como GCP. RMS: 1,46 cm en XY, 0,12 cm en Z y 1,47 cm total. Como no hubo checkpoints, expresa precisión interna." },
+      { title: "Nube densa", short: "Nube", d: 7, k: "nube", text: "Mapas de profundidad y nube densa: 158.702.448 puntos sobre el cauce, sus riberas y el entorno. Aquí se dibuja solo una muestra de unos 3.400 puntos." },
+      { title: "Clasificación en ModelBuilder", short: "Clasificar", d: 8, k: "nube", text: "Ground (Conservative), Building (2 m, 6 m²), By Height y Noise. El suelo pasó de 64,77 % a 78,88 % y el ruido de 5,85 % a 0,14 %." },
+      { title: "MDT y productos", short: "MDT", d: 7, k: "prod", text: "MDT de 11,27 cm/px sobre 34,2 ha, de 590,03 m (oeste, aguas abajo) a 629,53 m (este): 39,5 m de desnivel. Ortomosaico de 172,7 ha a 5 cm/px. Color ilustrativo según posición en el eje." },
+      { title: "Donde no hay datos", short: "Vacíos", d: 8, k: "lim", text: "20.285 m² del agua sin puntos (22 % de la lámina): el MDT es interpolado. 13,9 % de la nube es vegetación. Los PC cubren 1,7 de 3,5 km; los extremos dependen del PPK." }
+    ];
+    // cámaras esquemáticas (3 bandas) para la escena de alineación
+    const CAMS = []; for (let b = 0; b < 3; b++) for (let i = 0; i < 26; i++) { const q = A.axisAt(i / 25); const off = (b - 1) * 140; CAMS.push([q[0] - Math.sin(q[2]) * off, q[1] + Math.cos(q[2]) * off]); }
+    A.Player({
+      root: "#sfm-player", scenes,
+      onScene: (i, s) => { leg.innerHTML = LEGS[s.k].map(([c, l]) => `<span><i class="dot" style="--c:${c}"></i>${l}</span>`).join(""); },
+      onLeave: () => { hud.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        const E = A.ease, p = st.p, sc = st.scene;
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !$("sfm-player").classList.contains("captions-off");
+        const pad = { l: 30, r: 30, t: 40, b: capOn ? 150 : 44 };
+        const mv = A.mapView(w, h, A.boundsOf(G.huella, CAMS.map((c) => ({ este: c[0], norte: c[1] }))), pad);
+        A.drawGrid(ctx, mv, w, h, "rgba(235,184,103,0.05)", 250);
+        A.drawRiver(ctx, mv, { alpha: sc >= 2 && sc <= 4 ? 0.25 : 0.7, brazos: false, eje: sc !== 4 });
+        const sz = Math.max(1.6, mv.s * 4);
+        if (sc === 0) {
+          const k = E.out(E.seg(p, 0.05, 0.8));
+          const nT = Math.floor(PTS.length * 0.35 * k);
+          for (let i = 0; i < nT; i++) { const q = PTS[i]; ctx.fillStyle = "rgba(242,238,228,0.7)"; ctx.fillRect(mv.x(q.e) - 1, mv.y(q.n) - 1, 2, 2); }
+          // rayos desde algunas cámaras
+          const ci = Math.floor((st.clock * 6) % CAMS.length);
+          for (let j = 0; j < 6; j++) { const c = CAMS[(ci + j * 13) % CAMS.length]; for (let r = 0; r < 5; r++) { const q = PTS[(ci * 7 + j * 31 + r * 97) % Math.max(1, nT)]; if (!q) continue; ctx.strokeStyle = "rgba(235,184,103,0.18)"; ctx.beginPath(); ctx.moveTo(mv.x(c[0]), mv.y(c[1])); ctx.lineTo(mv.x(q.e), mv.y(q.n)); ctx.stroke(); } }
+          CAMS.forEach((c) => { ctx.fillStyle = "#ebb867"; ctx.fillRect(mv.x(c[0]) - 3, mv.y(c[1]) - 2, 6, 4); });
+          panel(ctx, 40, 54, 270, 104);
+          txt(ctx, "METASHAPE · ALINEACIÓN", 54, 76, "#ebb867", 10, 700);
+          txt(ctx, `Puntos de enlace  ${fmt(Math.round(780778 * k), 0)}`, 54, 98, "#f2eee4", 11);
+          txt(ctx, `Proyecciones      ${fmt(Math.round(4033164 * k), 0)}`, 54, 116, "#f2eee4", 11);
+          txt(ctx, `Multiplicidad     5,27 · reproy. 1,21 px`, 54, 134, "#f2eee4", 11);
+          txt(ctx, `Fotos alineadas   1.037 / 1.037`, 54, 152, "#7be0b2", 11);
+          hud.textContent = "Cámaras dibujadas como muestra esquemática";
+        }
+        if (sc === 1) {
+          const k = E.out(E.seg(p, 0.05, 0.6));
+          PCS.forEach((q, i) => {
+            const x = mv.x(q.este), y = mv.y(q.norte), r = 14 + 6 * Math.sin(st.clock * 3 + i);
+            ctx.strokeStyle = "rgba(123,224,178,0.9)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fillStyle = "#7be0b2"; ctx.fill();
+            // residuo XY exagerado (radio = 1,46 cm × 1500)
+            ctx.strokeStyle = "rgba(235,184,103,0.85)"; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x, y, 0.0146 * 1500 * mv.s * k + 0.1, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+            A.tag(ctx, q.id, x, y + (i % 2 ? 30 : -20), { color: "#bff2da", size: 9.5, align: "center" });
+          });
+          panel(ctx, 40, 54, 280, 104, "rgba(71,168,124,0.45)");
+          txt(ctx, "AJUSTE CON PUNTOS DE APOYO (GCP)", 54, 76, "#7be0b2", 10, 700);
+          const bar = (lab, v, y) => { txt(ctx, lab, 54, y + 9, "#f2eee4", 11); ctx.fillStyle = "rgba(127,152,158,0.2)"; ctx.fillRect(130, y, 130, 10); ctx.fillStyle = "#47a87c"; ctx.fillRect(130, y, 130 * Math.min(1, v / 2) * k, 10); txt(ctx, fmt(v, 2) + " cm", 266, y + 9, "#f2eee4", 10.5, 600); };
+          bar("RMS XY", 1.46, 90); bar("RMS Z", 0.12, 108); bar("Total", 1.47, 126);
+          txt(ctx, "escala hasta 2 cm · sin checkpoints", 54, 152, "#a9bcc0", 9.5);
+          hud.textContent = "Círculo punteado: RMS XY × 1.500";
+        }
+        if (sc === 2 || sc === 3) {
+          const k = sc === 2 ? E.out(E.seg(p, 0.05, 0.85)) : 1;
+          const kc = sc === 3 ? E.inOut(E.seg(p, 0.1, 0.7)) : 0;
+          const n = Math.floor(PTS.length * k);
+          for (let i = 0; i < n; i++) {
+            const q = PTS[i]; if (q.cls === "vacio") continue;
+            if (sc === 3 && q.cls === "ruido" && q.r < kc * 0.98) continue;
+            const c = sc === 2 ? "#a9bcc0" : (q.r < kc ? CLS[q.cls] : "#a9bcc0");
+            ctx.fillStyle = c; ctx.globalAlpha = 0.85; ctx.fillRect(mv.x(q.e) - sz / 2, mv.y(q.n) - sz / 2, sz, sz);
+          }
+          ctx.globalAlpha = 1;
+          panel(ctx, 40, 54, 270, sc === 2 ? 64 : 108);
+          if (sc === 2) { txt(ctx, "NUBE DENSA", 54, 76, "#ebb867", 10, 700); txt(ctx, `${fmt(Math.round(158702448 * k), 0)} puntos`, 54, 100, "#f2eee4", 13, 700); hud.textContent = "Muestra de ≈ 3.400 puntos"; }
+          else {
+            txt(ctx, "CLASIFICACIÓN · % DE LA NUBE", 54, 76, "#ebb867", 10, 700);
+            const row = (lab, a, b, c, y) => { const v = a + (b - a) * kc; txt(ctx, lab, 54, y + 9, c, 11, 600); ctx.fillStyle = "rgba(127,152,158,0.2)"; ctx.fillRect(120, y, 120, 10); ctx.fillStyle = c; ctx.fillRect(120, y, 120 * v / 100, 10); txt(ctx, fmt(v, 2) + " %", 246, y + 9, "#f2eee4", 10.5, 600); };
+            row("Suelo", 64.77, 78.88, "#c9a46a", 90); row("Ruido", 5.85, 0.14, "#e0533a", 110);
+            txt(ctx, "Vegetación final: 13,9 %", 54, 148, "#7be0b2", 10.5);
+            const steps = ["Classify LAS Ground", "Classify LAS Building", "Classify LAS By Height", "Classify LAS Noise", "Change LAS Class Codes"];
+            hud.textContent = "Herramienta: " + steps[Math.min(4, Math.floor(E.seg(p, 0, 0.9) * 5))];
+          }
+        }
+        if (sc === 4) {
+          const k = E.out(E.seg(p, 0.05, 0.6));
+          for (let i = 0; i < PTS.length * k; i++) { const q = PTS[i]; ctx.fillStyle = hyps(q.t); ctx.fillRect(mv.x(q.e) - sz * 0.8, mv.y(q.n) - sz * 0.8, sz * 1.6, sz * 1.6); }
+          const W = A.axisAt(1), Ee = A.axisAt(0);
+          A.tag(ctx, "590,03 m · oeste", mv.x(W[0]) + 4, mv.y(W[1]) - 18, { color: "#9fd0ef", border: "rgb(70,120,160)" });
+          A.tag(ctx, "629,53 m · este", mv.x(Ee[0]) - 110, mv.y(Ee[1]) + 26, { color: "#f6d9a6", border: "#ebb867" });
+          panel(ctx, 40, 54, 270, 104);
+          txt(ctx, "PRODUCTOS (TABLA 36)", 54, 76, "#ebb867", 10, 700);
+          txt(ctx, "MDT   11,27 cm/px · 34,2 ha", 54, 98, "#f2eee4", 11);
+          txt(ctx, "MDS   ≈ 11 cm/px · 589,23–645,44 m", 54, 116, "#f2eee4", 11);
+          txt(ctx, "Orto  5 cm/px · 172,7 ha", 54, 134, "#f2eee4", 11);
+          txt(ctx, "Hillshade 315° / 45°", 54, 152, "#f2eee4", 11);
+          hud.textContent = "Rampa de color ilustrativa: no es el ráster del MDT";
+        }
+        if (sc === 5) {
+          const k = E.out(E.seg(p, 0.05, 0.45));
+          PTS.forEach((q) => {
+            if (q.cls === "vacio") { const pul = 0.5 + 0.5 * Math.sin(st.clock * 4 + q.r * 6); ctx.fillStyle = `rgba(224,83,58,${0.35 + 0.5 * pul * k})`; ctx.fillRect(mv.x(q.e) - sz, mv.y(q.n) - sz, sz * 2, sz * 2); }
+            else if (q.cls === "veg") { ctx.fillStyle = "rgba(71,168,124,0.8)"; ctx.fillRect(mv.x(q.e) - sz / 2, mv.y(q.n) - sz / 2, sz, sz); }
+            else { ctx.fillStyle = "rgba(169,188,192,0.25)"; ctx.fillRect(mv.x(q.e) - sz / 2, mv.y(q.n) - sz / 2, sz, sz); }
+          });
+          const k2 = E.out(E.seg(p, 0.45, 0.85));
+          if (k2 > 0) {
+            const tA = 0.36, tB = 0.85; // posición de PC1–PC7 sobre el eje se calcula abajo
+            ctx.lineWidth = 4; ctx.globalAlpha = k2;
+            const seg = (t0, t1, col) => { ctx.strokeStyle = col; ctx.beginPath(); for (let s = 0; s <= 50; s++) { const q = A.axisAt(t0 + (t1 - t0) * s / 50); const X = mv.x(q[0]), Y = mv.y(q[1]); if (s) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke(); };
+            seg(0, PC_T[0], "rgba(224,83,58,0.9)"); seg(PC_T[0], PC_T[1], "#7be0b2"); seg(PC_T[1], 1, "rgba(224,83,58,0.9)"); ctx.globalAlpha = 1;
+          }
+          panel(ctx, 40, 54, 270, 86, "rgba(224,83,58,0.45)");
+          txt(ctx, "LIMITACIONES DEL MDT", 54, 76, "#ff9d8a", 10, 700);
+          txt(ctx, "Agua sin puntos  20.285 m² (22 %)", 54, 98, "#f2eee4", 11);
+          txt(ctx, "Vegetación       13,9 % de la nube", 54, 116, "#f2eee4", 11);
+          txt(ctx, "Con PC           1,7 de 3,5 km", 54, 134, "#f2eee4", 11);
+          hud.textContent = "Rojo: sectores representativos de agua sin puntos (ilustrativo)";
+        }
+        mv.scaleBar(ctx, 30, h - (capOn ? 140 : 30), "#f2eee4"); mv.north(ctx, w - 26, 32, "#f2eee4");
+      }
+    });
+    // posición de los PC extremos sobre el eje
+    const PC_T = (function () { const ts = PCS.map((q) => { let best = 0, bd = Infinity; for (let k = 0; k <= 400; k++) { const a = A.axisAt(k / 400); const d = Math.hypot(a[0] - q.este, a[1] - q.norte); if (d < bd) { bd = d; best = k / 400; } } return best; }); return [Math.min(...ts), Math.max(...ts)]; })();
+
+    /* ================= MODELBUILDER ================= */
+    const MB = [
+      { n: "Classify LAS Ground", c: "#c9a46a", p: "Método: Conservative", d: "Identifica los puntos de terreno. El método conservador evita clasificar como suelo objetos bajos sobre él; es la base del MDT." },
+      { n: "Classify LAS Building", c: "#ebb867", p: "Altura mínima 2 m · superficie mínima 6 m²", d: "Separa techos y estructuras para que no contaminen el terreno junto a la trama urbana de la ribera norte." },
+      { n: "Classify LAS By Height", c: "#47a87c", p: "Altura respecto del suelo clasificado", d: "Asigna clases según la altura sobre el terreno, lo que separa vegetación baja, media y alta de la ribera." },
+      { n: "Classify LAS Noise", c: "#e0533a", p: "Registros aislados o anómalos", d: "Marca puntos espurios (reflejos en agua, aristas). El ruido bajó de 5,85 % a 0,14 % de la nube." },
+      { n: "Change LAS Class Codes", c: "#46aecf", p: "Reasignación de códigos LAS", d: "Ajusta los códigos de clase finales para que el MDT use solo los puntos de suelo. Resultado: 78,88 % de suelo." }
+    ];
+    let mbI = 0, mbTimer = null;
+    $("mb-steps").innerHTML = MB.map((s, i) => `<li><button type="button" class="w-full text-left rounded-lg border border-[#21363c] p-3 transition hover:border-[#ebb867]" data-i="${i}" aria-pressed="false"><span class="font-mono-tech text-[10px] text-[#7f989e]">${String(i + 1).padStart(2, "0")}</span><span class="block text-[12px] text-[#f2eee4] mt-1 leading-tight">${s.n.replace("Classify LAS ", "")}</span><span class="block h-1 rounded-full mt-2" style="background:${s.c}"></span></button></li>`).join("");
+    function mbSet(i) {
+      mbI = (i + MB.length) % MB.length; const s = MB[mbI];
+      document.querySelectorAll("#mb-steps button").forEach((b) => { const on = +b.dataset.i === mbI; b.setAttribute("aria-pressed", String(on)); b.style.borderColor = on ? s.c : ""; b.style.background = on ? A.hexA(s.c, 0.08) : ""; });
+      $("mb-detail").innerHTML = `<div class="font-mono-tech text-[11px]" style="color:${s.c}">Paso ${mbI + 1} de 5 · 3D Analyst</div><div class="font-display text-xl text-[#f2eee4] font-bold mt-1">${s.n}</div><div class="font-mono-tech text-[12px] text-[#ebb867] mt-2">${s.p}</div><p class="text-[13.5px] text-[#c9d6d8] mt-2 leading-relaxed">${s.d}</p>`;
+    }
+    $("mb-steps").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { stopMb(); mbSet(+b.dataset.i); } });
+    $("mb-prev").addEventListener("click", () => { stopMb(); mbSet(mbI - 1); });
+    $("mb-next").addEventListener("click", () => { stopMb(); mbSet(mbI + 1); });
+    function stopMb() { clearInterval(mbTimer); mbTimer = null; $("mb-play").textContent = "▶ Recorrer"; }
+    $("mb-play").addEventListener("click", () => { if (mbTimer) return stopMb(); $("mb-play").textContent = "❚❚ Pausa"; mbTimer = setInterval(() => mbSet(mbI + 1), 2600); });
+    mbSet(0);
+
+    // composición antes / después
+    const COMP = [
+      [{ l: "Suelo", v: 64.77, c: "#c9a46a" }, { l: "Ruido", v: 5.85, c: "#e0533a" }, { l: "Resto sin desagregar", v: 100 - 64.77 - 5.85, c: "#4a5e63", calc: true }],
+      [{ l: "Suelo", v: 78.88, c: "#c9a46a" }, { l: "Vegetación", v: 13.9, c: "#47a87c" }, { l: "Ruido", v: 0.14, c: "#e0533a" }, { l: "Otras clases", v: 100 - 78.88 - 13.9 - 0.14, c: "#4a5e63", calc: true }]
+    ];
+    function drawComp(i) {
+      const rows = COMP[i];
+      $("cls-bar").innerHTML = `<div class="flex h-7 rounded-lg overflow-hidden border border-[#21363c]">${rows.map((r) => `<div title="${r.l}: ${fmt(r.v, 2)} %" style="width:${r.v}%;background:${r.c};transition:width .6s"></div>`).join("")}</div>`;
+      A.charts.mini($("cls-rows"), { max: 100, rows: rows.map((r) => ({ label: r.l + (r.calc ? " (por diferencia)" : ""), value: r.v, display: fmt(r.v, 2) + " %", color: r.c })) });
+    }
+    document.querySelectorAll("#cls-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#cls-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawComp(+b.dataset.v); }));
+    drawComp(1);
+
+    /* ================= CALIDAD ================= */
+    A.charts.mini($("ch-rep"), { max: 1.5, ref: { value: 1, label: "recomendado ≤ 1 px" }, rows: [{ label: "Reproyección RMS", value: 1.21, display: "1,21 px", color: "#e0533a" }] });
+    A.charts.mini($("ch-gcp"), { max: 2.2, ref: { value: 2, label: "≤ 2 cm" }, rows: [{ label: "XY", value: 1.46, display: "1,46 cm", color: "#47a87c" }, { label: "Z", value: 0.12, display: "0,12 cm", color: "#46aecf" }, { label: "Total", value: 1.47, display: "1,47 cm", color: "#9d8ee0" }] });
+
+    /* ================= PRODUCTOS ================= */
+    A.liveCanvas($("cv-alt"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = 190, R = 30, z0 = 585, z1 = 650, X = (z) => L + (w - L - R) * (z - z0) / (z1 - z0);
+      for (let z = 590; z <= 650; z += 10) { ctx.strokeStyle = "rgba(127,152,158,0.15)"; ctx.beginPath(); ctx.moveTo(X(z), 10); ctx.lineTo(X(z), h - 26); ctx.stroke(); txt(ctx, z + " m", X(z), h - 8, "#7f989e", 10, 500, "center"); }
+      const rows = [["MDT (suelo)", 590.03, 629.53, "#47a87c"], ["MDS (superficie)", 589.23, 645.44, "#46aecf"], ["Perfil longitudinal", 590.40, 626.42, "#ebb867"]];
+      rows.forEach((r, i) => { const y = 30 + i * 62; txt(ctx, r[0], 14, y + 14, "#f2eee4", 12, 600); ctx.fillStyle = A.hexA(r[3], 0.25); ctx.fillRect(X(r[1]), y, X(r[2]) - X(r[1]), 20); ctx.fillStyle = r[3]; ctx.fillRect(X(r[1]), y, 3, 20); ctx.fillRect(X(r[2]) - 3, y, 3, 20); txt(ctx, fmt(r[1], 2), X(r[1]) - 6, y + 34, "#a9bcc0", 10, 500, "left"); txt(ctx, fmt(r[2], 2), X(r[2]) + 4, y + 34, "#a9bcc0", 10, 500, "right"); txt(ctx, "Δ " + fmt(r[2] - r[1], 2) + " m", (X(r[1]) + X(r[2])) / 2, y + 14, "#f2eee4", 10.5, 700, "center"); });
+    });
+    A.charts.mini($("ch-slope"), { max: 100, rows: [{ label: "< 5° · lecho, barras y terrazas bajas", value: 43.6, display: "43,6 %", color: "#47a87c" }, { label: "5–30° · intermedio (por diferencia)", value: 100 - 43.6 - 5.6, display: fmt(100 - 43.6 - 5.6, 1) + " %", color: "#ebb867" }, { label: "> 30° · taludes y escarpes", value: 5.6, display: "5,6 %", color: "#e0533a" }] });
+  })();
+  </script>
+</body>
+</html>

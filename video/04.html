@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 · MDT, perfiles y cauce · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="04" data-stage-label="Etapa 04 · Perfiles longitudinal y transversales · delimitación hidrogeomorfológica del cauce">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">04 · MDT, perfiles y cauce</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Resultados</b> §3.3.5 · §3.3.6</span>
+          <span class="meta-chip"><b>Tablas</b> 37 · 38</span>
+          <span class="meta-chip"><b>Software</b> Civil 3D · ArcGIS Pro</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">04</span> Análisis SIG · perfiles y cauce activo</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">Leer la forma del río: un eje de <em>3,5 km</em>, secciones cada 100 m y un cauce trenzado</h1>
+          <p class="lead">
+            Sobre el MDT y el ortomosaico se trazó el eje del cauce siguiendo el brazo con más agua, se muestrearon secciones transversales y se
+            delimitaron por fotointerpretación la <strong>lámina de agua</strong>, las <strong>barras de gravas</strong>, los <strong>brazos secundarios</strong> y las
+            <strong>islas con vegetación</strong>. El resultado describe un cauce trenzado sobre un lecho de gravas.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout warn">
+            <div class="callout-title">Qué no son estos productos</div>
+            Donde hay agua, el perfil muestra la <strong>superficie del agua</strong> o valores interpolados, no el lecho: no es batimetría ni sirve para diseño hidráulico.
+            La delimitación es <strong>hidrogeomorfológica</strong>, no la huella de una crecida de cierto período de retorno. <span class="src">§3.3.5 · §3.3.6</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#89e0fa"><div class="kpi-label">Eje longitudinal</div><div class="kpi-value">3.520<small>m</small></div><div class="kpi-note">3.520,018 m en planta (Civil 3D) · 3.520,99 m en 3D</div></div>
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Desnivel del perfil</div><div class="kpi-value">36,02<small>m</small></div><div class="kpi-note">590,40 → 626,42 m · media 609,26 m</div></div>
+        <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">Cauce activo</div><div class="kpi-value">22,99<small>ha</small></div><div class="kpi-note">229.953 m² · ancho medio 65,8 m</div></div>
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">Lámina de agua</div><div class="kpi-value">12,6<small>ha</small></div><div class="kpi-note">125.875,62 m² · clase 1</div></div>
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Islas · brazos</div><div class="kpi-value">258<small>· 7.191 m</small></div><div class="kpi-note">islas con vegetación · brazos secundarios</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 6 capítulos</div>
+          <h2 class="section-title">Del eje al diagnóstico del cauce</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · clic en un capítulo para saltar</span>
+      </div>
+      <div class="sim-frame" id="sig-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Capas reales</span><span class="font-mono-tech text-xs text-[#f2eee4]">Delimitación del Geoportal Elqui · Tablas 37 y 38</span></div>
+          <span id="sig-hud" class="font-mono-tech text-[11px] text-[#7be0b2]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-sig-video" aria-label="Video animado: eje del río, secciones transversales, flujo Civil 3D–ArcGIS Pro, perfil longitudinal, delimitación de agua y barras, y lectura del cauce"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="sig-legend"></div>
+          <span class="text-[#7f989e]">Anchos por sección calculados de las capas digitalizadas (cálculo propio)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Flujo de trabajo · Figuras 220 y 221</div>
+      <h2 class="section-title">De Civil 3D a ArcGIS Pro y Excel</h2>
+      <div class="flow-grid mt-5">
+        <article class="flow-node reveal" style="--fc:#ebb867"><span class="flow-step-badge">01 · Civil 3D</span><h4>Trazado</h4><ul><li>Superficie <strong>TIN</strong> como base topográfica.</li><li>Eje sobre el ortomosaico, siguiendo el brazo con más agua.</li><li>Líneas de muestreo cada <strong>100 m</strong>, de 100 m de largo.</li><li>Exportación del eje y de las secciones en <strong>KML</strong>.</li></ul></article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#47a87c"><span class="flow-step-badge">02 · ArcGIS Pro</span><h4>Perfiles 3D</h4><ul><li><strong>KML a capa</strong>.</li><li><strong>Interpolar forma</strong> sobre la superficie de elevación.</li><li><strong>Agregar información de Z</strong>: cotas mínima, máxima y media y longitud 3D.</li><li>Delimitación por clases 1, 2 y 3 sobre el ortomosaico.</li></ul></article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#46aecf"><span class="flow-step-badge">03 · Resultados</span><h4>Gráficos y tablas</h4><ul><li>Gráficos de perfiles en Excel (Figuras 224–228).</li><li>Tabla 37: altimetría de los perfiles.</li><li>Tabla 38: elementos hidrogeomorfológicos.</li><li>Insumo de la <a class="underline decoration-dotted" href="06-integracion-grd.html">integración GRD</a>.</li></ul></article>
+      </div>
+    </section>
+
+    <!-- EXPLORADOR DEL CAUCE -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="section-kicker">Explorador del cauce</div>
+          <h2 class="section-title">Recorra el río sección por sección</h2>
+          <p class="section-sub">Arrastre el control o pase el cursor por el gráfico. Los anchos se calculan sobre las capas digitalizadas (agua y barras), perpendiculares al eje: son una lectura propia, no cifras de la tesis.</p>
+        </div>
+        <div class="legend" id="ex-layers" role="group" aria-label="Capas visibles"></div>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mt-5">
+        <div class="xl:col-span-8 sim-frame">
+          <div class="sim-canvas-wrap" style="aspect-ratio:16/8"><canvas id="cv-ex" aria-label="Mapa del cauce con sección móvil"></canvas></div>
+          <div class="sim-bottombar"><label class="ctl flex-1"><span class="font-mono-tech text-[11px] text-[#7f989e]">Posición: <b id="pk-val" class="text-[#f2eee4]">PK 0</b> desde el extremo aguas arriba (puente Ruta 41)</span><input id="pk" class="range w-full" type="range" min="0" max="1000" value="120" aria-label="Posición a lo largo del eje"></label></div>
+        </div>
+        <div class="xl:col-span-4 space-y-3">
+          <div class="panel-card p-5" aria-live="polite" id="ex-card"></div>
+          <div class="callout info"><div class="callout-title">Cómo leerlo</div>La tesis ubica los mayores ensanchamientos en los tramos <strong>T05–T06 (PK 2300 a PK 2800)</strong>, con un cauce activo de 81 a 91 m en T06, y un canal único y amplio en T01 (40,9 m de agua). La franja PK 2300–2800 se marca suponiendo los PK medidos desde aguas arriba.</div>
+        </div>
+      </div>
+      <div class="panel-card p-5 mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h3 class="font-display text-lg font-bold">Ancho a lo largo del eje</h3><div class="legend"><span><i class="line" style="--c:#46aecf"></i>Agua</span><span><i class="line" style="--c:#c9a46a"></i>Agua + barras</span><span><i style="--c:rgba(217,107,140,0.35)"></i>PK 2300–2800</span></div></div>
+        <canvas id="cv-w" style="width:100%;height:220px" class="mt-3" aria-label="Gráfico del ancho de agua y de agua más barras a lo largo del eje"></canvas>
+      </div>
+    </section>
+
+    <!-- PERFILES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Perfiles · Tabla 37</div>
+      <h2 class="section-title">Cinco secciones transversales y el perfil longitudinal</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold" id="t-title">Perfil T1</h3>
+            <div class="seg" id="t-seg" role="group" aria-label="Perfil transversal"></div>
+          </div>
+          <canvas id="cv-t" style="width:100%;height:230px" class="mt-3" aria-label="Esquema del perfil transversal seleccionado"></canvas>
+          <p class="text-[13px] text-[#c9d6d8] mt-2" id="t-desc"></p>
+          <p class="text-[11.5px] text-[#7f989e] mt-2">Forma dibujada a partir de la descripción de la tesis (Figuras 224–228); las cotas mínima y máxima y la longitud 3D son las de la Tabla 37. Sur a la izquierda, norte a la derecha.</p>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <h3 class="font-display text-lg font-bold">Dónde cae cada perfil en altura</h3>
+          <canvas id="cv-band" style="width:100%;height:270px" class="mt-3" aria-label="Rango de cotas de cada perfil frente al perfil longitudinal"></canvas>
+          <p class="text-[12px] text-[#7f989e] mt-2">Barras: rango mínimo–máximo de cada sección. Franja: rango del perfil longitudinal (590,40–626,42 m). El rango de cada sección no es necesariamente el desnivel entre sus extremos.</p>
+        </div>
+      </div>
+      <div class="tech-table-wrap mt-5">
+        <table class="tech-table">
+          <caption>Tabla 37 · Características altimétricas de los perfiles</caption>
+          <thead><tr><th>Perfil</th><th class="num">Longitud 3D (m)</th><th class="num">Cota mínima (m)</th><th class="num">Cota máxima (m)</th><th class="num">Cota media (m)</th><th class="num">Diferencia (m)</th><th>Uso</th></tr></thead>
+          <tbody id="tb37"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TABLA 38 -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Delimitación hidrogeomorfológica · Tabla 38</div>
+      <h2 class="section-title">Agua, gravas y cauce activo</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Tabla 38 · Elementos hidrogeomorfológicos delimitados</caption>
+              <thead><tr><th>Elemento</th><th>Medida</th><th class="num">Valor</th><th>Fuente</th></tr></thead>
+              <tbody>
+                <tr><td>Eje del río</td><td>Longitud</td><td class="num">3.500 m</td><td>Eje del cauce (shp)</td></tr>
+                <tr><td>Superficie de agua</td><td>Área</td><td class="num">125.875,62 m² (12,6 ha)</td><td>Trazado propio · clase 1</td></tr>
+                <tr><td>Lecho activo seco (barras e islas de gravas)</td><td>Área</td><td class="num">47.008 m² (4,7 ha)</td><td>Trazado propio · clases 2 y 3</td></tr>
+                <tr><td>Cauce activo total</td><td>Área</td><td class="num">229.953 m² (ancho medio 65,8 m)</td><td>Suma de clases 1 y 2</td></tr>
+                <tr><td>Brazos secundarios</td><td>Longitud</td><td class="num">7.191 m</td><td>Trazado propio sobre el ortomosaico</td></tr>
+                <tr><td>Islas con vegetación</td><td>Número</td><td class="num">258</td><td>Trazado propio · clase 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn mt-4"><div class="callout-title">Nota de consistencia</div>La tesis afirma que el agua ocupa el 40 % del cauce activo y las gravas el 60 %. Con las áreas de la Tabla 38, agua ÷ cauce activo da 54,7 % y agua + barras suman 172.884 m², no 229.953 m² (cálculo propio). La diferencia no se explica en el documento; conviene aclararla antes de la defensa.</div>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <h3 class="font-display text-lg font-bold">Composición del cauce activo</h3>
+          <div class="seg mt-3" id="comp-seg" role="group" aria-label="Fuente de la proporción"><button type="button" data-v="tesis" aria-pressed="true">Texto de la tesis</button><button type="button" data-v="tabla" aria-pressed="false">Áreas de Tabla 38</button></div>
+          <div id="comp-bar" class="mt-4"></div>
+          <div id="comp-rows" class="mt-4"></div>
+          <p class="text-[12px] text-[#7f989e] mt-2" id="comp-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Lectura del cauce · §3.3.6 y §3.6</div>
+      <h2 class="section-title">Dónde mirar primero</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div class="panel-card p-5 reveal" style="border-color:rgba(217,107,140,0.55)"><div class="font-mono-tech text-[11px] text-[#ff9db8]">Prioridad 1</div><div class="font-display text-xl font-bold text-[#f2eee4] mt-1">T05–T06 · PK 2300–2800</div><p class="text-[13px] text-[#c9d6d8] mt-2">Mayor ancho (81–91 m en T06), más barras y riberas más bajas. Posibles zonas de laminación y de las primeras en afectarse ante una crecida: hipótesis a confirmar con modelación hidráulica.</p></div>
+        <div class="panel-card p-5 reveal" style="border-color:rgba(235,184,103,0.5)"><div class="font-mono-tech text-[11px] text-[#ebb867]">Prioridad 2</div><div class="font-display text-xl font-bold text-[#f2eee4] mt-1">Vegetación densa y agua sin puntos</div><p class="text-[13px] text-[#c9d6d8] mt-2">Donde el MDT es interpolado. Se recomienda levantamiento complementario (batimetría o topografía terrestre).</p></div>
+        <div class="panel-card p-5 reveal" style="border-color:rgba(71,168,124,0.5)"><div class="font-mono-tech text-[11px] text-[#7be0b2]">Prioridad 3</div><div class="font-display text-xl font-bold text-[#f2eee4] mt-1">T01 y T07</div><p class="text-[13px] text-[#c9d6d8] mt-2">Tramos extremos de canal más definido y forma similar; configuración más estable. T01 con lámina de 40,9 m.</p></div>
+      </div>
+      <div class="callout info mt-5"><div class="callout-title">Crecida de julio de 2026</div>El ensanchamiento con barras es compatible con depósitos de crecidas como la de julio de 2026 (149,9 mm entre el 16 y el 21 de julio; caudal máximo instantáneo de 24,56 m³/s), pero no es atribuible solo a ese evento: las barras acumulan múltiples crecidas.</div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, G = window.ElquiGeo, fmt = A.fmt, $ = (id) => document.getElementById(id);
+    function txt(ctx, s, x, y, col, size, weight, align) { ctx.fillStyle = col; ctx.font = `${weight || 500} ${size || 11}px 'JetBrains Mono', monospace`; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left"; }
+    function panel(ctx, x, y, w, h, c) { ctx.fillStyle = "rgba(7,16,18,0.88)"; ctx.strokeStyle = c || "rgba(71,168,124,0.4)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke(); }
+    const LEN = 3520.018; // longitud horizontal del eje (Civil 3D)
+
+    /* ---------- anchos por sección calculados sobre las capas ---------- */
+    function prep(rings) { return rings.map((r) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return { r, x0, x1, y0, y1 }; }); }
+    function inside(P, x, y) { let ins = false; for (const o of P) { if (x < o.x0 || x > o.x1 || y < o.y0 || y > o.y1) continue; const r = o.r; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } } return ins; }
+    const PA = prep(G.agua), PB = prep((G.barrasInt || []).concat(G.barrasExt || []));
+    const NS = 141, W = []; // estaciones cada 25 m
+    for (let k = 0; k < NS; k++) {
+      const t = k / (NS - 1), q = A.axisAt(t), nx = -Math.sin(q[2]), ny = Math.cos(q[2]);
+      let wa = 0, wt = 0, aMin = null, aMax = null, tMin = null, tMax = null;
+      for (let s = -220; s <= 220; s += 1) { const x = q[0] + nx * s, y = q[1] + ny * s; const a = inside(PA, x, y); const b = a || inside(PB, x, y); if (a) { wa++; } if (b) { wt++; if (tMin === null) tMin = s; tMax = s; } }
+      W.push({ t, pk: t * LEN, wa, wt, q, nx, ny, tMin, tMax });
+    }
+    const pk2t = (pk) => pk / LEN;
+
+    /* ================= VIDEO ================= */
+    const hud = $("sig-hud"), leg = $("sig-legend");
+    const LEGS = {
+      eje: [["#89e0fa", "Eje del cauce"], ["#ebb867", "Secciones cada 100 m"]],
+      flujo: [["#ebb867", "Civil 3D"], ["#47a87c", "ArcGIS Pro"], ["#46aecf", "Excel"]],
+      perfil: [["#ebb867", "Rango del perfil longitudinal"], ["#47a87c", "Secciones T1–T5"]],
+      del: [["#1f7fae", "Agua · clase 1"], ["#9c8a63", "Barras internas · clase 2"], ["#6f7d5d", "Barras externas · clase 3"], ["#89e0fa", "Brazos secundarios"]],
+      ancho: [["#46aecf", "Ancho de agua"], ["#c9a46a", "Agua + barras"], ["#d96b8c", "PK 2300–2800"]]
+    };
+    const scenes = [
+      { title: "El eje del cauce", short: "Eje", d: 6, k: "eje", text: "En Civil 3D se trazó el eje sobre el ortomosaico, por el brazo con más agua: 3.520,018 m en planta y 3.520,99 m en 3D. Sentido del flujo: de este (Ruta 41) a oeste (Puente Fiscal)." },
+      { title: "Secciones cada 100 m", short: "Secciones", d: 7, k: "eje", text: "Líneas de muestreo transversales cada 100 m y de 100 m de largo, orientadas de sur a norte. Se exportaron en KML junto con el eje." },
+      { title: "Civil 3D → ArcGIS Pro → Excel", short: "Flujo", d: 7, k: "flujo", text: "KML a capa, Interpolar forma sobre la superficie de elevación y Agregar información de Z: cotas mínima, máxima y media y longitud 3D de cada perfil." },
+      { title: "El perfil longitudinal", short: "Perfil", d: 7, k: "perfil", text: "De 626,42 m aguas arriba a 590,40 m aguas abajo: 36,02 m de desnivel con una tendencia descendente y variaciones locales. T1 a T5 caen en distintas alturas del tramo." },
+      { title: "Agua, barras y brazos", short: "Delimitar", d: 8, k: "del", text: "Fotointerpretación sobre el ortomosaico: agua 12,6 ha (clase 1), barras e islas de gravas 4,7 ha (clases 2 y 3), 7.191 m de brazos secundarios y 258 islas con vegetación." },
+      { title: "Dónde se ensancha el río", short: "Lectura", d: 8, k: "ancho", text: "Patrón trenzado. T01 tiene un canal único y amplio; T05–T06 (PK 2300–2800) concentran el ensanchamiento y las barras: posibles zonas de laminación, a confirmar con modelación hidráulica." }
+    ];
+    const B = A.boundsOf(G.huella);
+    A.Player({
+      root: "#sig-player", scenes,
+      onScene: (i, s) => { leg.innerHTML = LEGS[s.k].map(([c, l]) => `<span><i class="dot" style="--c:${c}"></i>${l}</span>`).join(""); },
+      onLeave: () => { hud.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        const E = A.ease, p = st.p, sc = st.scene;
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !$("sig-player").classList.contains("captions-off");
+        if (sc === 2) return drawFlow(ctx, w, h, p, capOn);
+        if (sc === 3) return drawLong(ctx, w, h, p, capOn);
+        const pad = { l: 30, r: 30, t: 40, b: capOn ? 150 : 44 };
+        const mv = A.mapView(w, h, B, pad);
+        A.drawGrid(ctx, mv, w, h, "rgba(71,168,124,0.05)", 250);
+        if (sc <= 1) {
+          A.drawRiver(ctx, mv, { alpha: 0.45, eje: false, brazos: false });
+          const k = sc === 0 ? E.inOut(E.seg(p, 0.05, 0.85)) : 1;
+          ctx.strokeStyle = "#89e0fa"; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let s = 0; s <= 200 * k; s++) { const q = A.axisAt(s / 200); const X = mv.x(q[0]), Y = mv.y(q[1]); if (s) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke();
+          for (let pk = 0; pk <= LEN * k; pk += 500) { const q = A.axisAt(pk2t(pk)); ctx.beginPath(); ctx.arc(mv.x(q[0]), mv.y(q[1]), 3.5, 0, 7); ctx.fillStyle = "#f2eee4"; ctx.fill(); if (sc === 0) A.tag(ctx, "PK " + fmt(pk, 0), mv.x(q[0]), mv.y(q[1]) - 12, { color: "#c9f1ff", size: 9.5, align: "center" }); }
+          const qh = A.axisAt(k); if (sc === 0) { ctx.beginPath(); ctx.arc(mv.x(qh[0]), mv.y(qh[1]), 6, 0, 7); ctx.fillStyle = "#89e0fa"; ctx.fill(); hud.textContent = `Longitud trazada ${fmt(LEN * k, 1)} m`; }
+          if (sc === 1) {
+            const n = Math.floor(35 * E.out(E.seg(p, 0.05, 0.85)));
+            for (let i = 0; i <= n; i++) { const q = A.axisAt(pk2t(i * 100)), nx = -Math.sin(q[2]), ny = Math.cos(q[2]); ctx.strokeStyle = "rgba(235,184,103,0.9)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(mv.x(q[0] - nx * 50), mv.y(q[1] - ny * 50)); ctx.lineTo(mv.x(q[0] + nx * 50), mv.y(q[1] + ny * 50)); ctx.stroke(); }
+            hud.textContent = `${n + 1} líneas de muestreo · 100 m cada una`;
+            A.tag(ctx, "S", mv.x(W[70].q[0] - W[70].nx * 70), mv.y(W[70].q[1] - W[70].ny * 70), { color: "#ebb867", size: 10, align: "center" });
+            A.tag(ctx, "N", mv.x(W[70].q[0] + W[70].nx * 70), mv.y(W[70].q[1] + W[70].ny * 70), { color: "#ebb867", size: 10, align: "center" });
+          }
+        }
+        if (sc === 4) {
+          const k1 = E.out(E.seg(p, 0.0, 0.3)), k2 = E.out(E.seg(p, 0.25, 0.55)), k3 = E.out(E.seg(p, 0.5, 0.8));
+          A.drawRiver(ctx, mv, { agua: false, barras: false, brazos: false, eje: false, alpha: 0.6 });
+          A.drawRiver(ctx, mv, { huella: false, barras: false, brazos: false, eje: false, alpha: k1 });
+          A.drawRiver(ctx, mv, { huella: false, agua: false, brazos: false, eje: false, alpha: k2 });
+          A.drawRiver(ctx, mv, { huella: false, agua: false, barras: false, eje: false, alpha: k3 });
+          panel(ctx, 40, 54, 270, 110);
+          txt(ctx, "TABLA 38", 54, 76, "#7be0b2", 10, 700);
+          txt(ctx, `Agua      ${fmt(125875.62 * k1, 0)} m²`, 54, 98, "#9fd0ef", 11);
+          txt(ctx, `Barras    ${fmt(47008 * k2, 0)} m²`, 54, 116, "#d8c59a", 11);
+          txt(ctx, `Brazos    ${fmt(7191 * k3, 0)} m`, 54, 134, "#c9f1ff", 11);
+          txt(ctx, `Islas     ${fmt(Math.round(258 * k3), 0)}`, 54, 152, "#bff2da", 11);
+          hud.textContent = "Capas reales del Geoportal Elqui";
+        }
+        if (sc === 5) {
+          A.drawRiver(ctx, mv, { alpha: 0.55 });
+          const t0 = pk2t(2300), t1 = pk2t(2800), kk = E.out(E.seg(p, 0.05, 0.4));
+          ctx.globalAlpha = kk; ctx.strokeStyle = "rgba(217,107,140,0.55)"; ctx.lineWidth = 26; ctx.lineCap = "round"; ctx.beginPath();
+          for (let s = 0; s <= 40; s++) { const q = A.axisAt(t0 + (t1 - t0) * s / 40); const X = mv.x(q[0]), Y = mv.y(q[1]); if (s) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke(); ctx.lineCap = "butt"; ctx.globalAlpha = 1;
+          const qm = A.axisAt((t0 + t1) / 2); A.tag(ctx, "T05–T06 · PK 2300–2800", mv.x(qm[0]), mv.y(qm[1]) - 30, { color: "#ffc2d3", border: "#d96b8c", align: "center" });
+          const q1 = A.axisAt(0.03); A.tag(ctx, "T01 · agua 40,9 m", mv.x(q1[0]) - 30, mv.y(q1[1]) + 34, { color: "#c9f1ff", border: "#46aecf", align: "center" });
+          // mini gráfico de anchos
+          const gx = 40, gy = 54, gw = Math.min(360, w * 0.4), gh = 110; panel(ctx, gx, gy, gw, gh, "rgba(217,107,140,0.4)");
+          txt(ctx, "ANCHO POR SECCIÓN (CAPAS)", gx + 12, gy + 20, "#ffc2d3", 10, 700);
+          const k = E.out(E.seg(p, 0.2, 0.8)); const mx = Math.max(...W.map((r) => r.wt));
+          const X = (t) => gx + 12 + (gw - 24) * t, Y = (v) => gy + gh - 12 - (gh - 42) * v / mx;
+          ctx.fillStyle = "rgba(217,107,140,0.18)"; ctx.fillRect(X(t0), gy + 28, X(t1) - X(t0), gh - 40);
+          [["wt", "#c9a46a"], ["wa", "#46aecf"]].forEach(([key, c]) => { ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.beginPath(); W.forEach((r, i) => { if (r.t > k) return; const xx = X(r.t), yy = Y(r[key]); if (i) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); }); ctx.stroke(); });
+          hud.textContent = "Aguas arriba (izq.) → aguas abajo (der.)";
+        }
+        mv.scaleBar(ctx, 30, h - (capOn ? 140 : 30), "#f2eee4"); mv.north(ctx, w - 26, 32, "#f2eee4");
+      }
+    });
+    function drawFlow(ctx, w, h, p, capOn) {
+      const E = A.ease; const steps = [["Civil 3D", "TIN · eje · líneas de muestreo", "#ebb867"], ["KML", "eje y secciones exportados", "#a9bcc0"], ["KML a capa", "ArcGIS Pro", "#47a87c"], ["Interpolar forma", "Z desde la superficie", "#47a87c"], ["Agregar info. de Z", "mín · máx · media · long. 3D", "#47a87c"], ["Excel", "gráficos de perfiles", "#46aecf"]];
+      const hh = capOn ? h - 160 : h - 40, bw = Math.min(170, (w - 80) / 6 - 14), y = 40 + (hh - 40) / 2 - 40;
+      steps.forEach((s, i) => {
+        const k = E.out(E.seg(p, i * 0.13, i * 0.13 + 0.2)); if (k <= 0) return;
+        const x = 40 + i * (bw + 14);
+        ctx.globalAlpha = k; ctx.fillStyle = A.hexA(s[2], 0.12); ctx.strokeStyle = s[2]; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(x, y + (1 - k) * 20, bw, 84, 10); ctx.fill(); ctx.stroke();
+        txt(ctx, String(i + 1).padStart(2, "0"), x + 12, y + 22, s[2], 10, 700); txt(ctx, s[0], x + 12, y + 44, "#f2eee4", 12.5, 700);
+        ctx.font = "500 10px 'JetBrains Mono', monospace"; const words = s[1].split(" "); let line = "", ly = y + 64; words.forEach((wd) => { if (ctx.measureText(line + wd).width > bw - 20) { txt(ctx, line, x + 12, ly, "#a9bcc0", 10); line = ""; ly += 13; } line += wd + " "; }); txt(ctx, line, x + 12, ly, "#a9bcc0", 10);
+        if (i < steps.length - 1) { ctx.strokeStyle = "rgba(242,238,228,0.5)"; ctx.beginPath(); ctx.moveTo(x + bw + 2, y + 42); ctx.lineTo(x + bw + 12, y + 42); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+      });
+      hud.textContent = "Figuras 220 y 221";
+    }
+    function drawLong(ctx, w, h, p, capOn) {
+      const E = A.ease; const L = { l: 70, r: 40, t: 40, b: capOn ? 160 : 50 };
+      const X = (pk) => L.l + (w - L.l - L.r) * pk / LEN, Y = (z) => L.t + (h - L.t - L.b) * (1 - (z - 585) / 45);
+      for (let z = 590; z <= 630; z += 10) { ctx.strokeStyle = "rgba(127,152,158,0.15)"; ctx.beginPath(); ctx.moveTo(L.l, Y(z)); ctx.lineTo(w - L.r, Y(z)); ctx.stroke(); txt(ctx, z + " m", L.l - 8, Y(z) + 4, "#7f989e", 10, 500, "right"); }
+      for (let pk = 0; pk <= 3500; pk += 500) txt(ctx, "PK " + pk, X(pk), h - L.b + 18, "#7f989e", 10, 500, "center");
+      txt(ctx, "aguas arriba · Ruta 41", L.l, h - L.b + 34, "#a9bcc0", 10); txt(ctx, "aguas abajo · Puente Fiscal", w - L.r, h - L.b + 34, "#a9bcc0", 10, 500, "right");
+      const k = E.inOut(E.seg(p, 0.05, 0.6));
+      ctx.fillStyle = "rgba(235,184,103,0.1)"; ctx.fillRect(L.l, Y(626.42), (w - L.l - L.r) * k, Y(590.40) - Y(626.42));
+      ctx.strokeStyle = "#ebb867"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(0), Y(626.42)); ctx.lineTo(X(LEN * k), Y(626.42 - 36.02 * k)); ctx.stroke(); ctx.setLineDash([]);
+      [[626.42, "máx 626,42"], [609.26, "media 609,26"], [590.40, "mín 590,40"]].forEach(([z, l]) => { ctx.strokeStyle = "rgba(235,184,103,0.35)"; ctx.beginPath(); ctx.moveTo(L.l, Y(z)); ctx.lineTo(L.l + (w - L.l - L.r) * k, Y(z)); ctx.stroke(); if (k > 0.95) txt(ctx, l, w - L.r - 4, Y(z) - 5, "#ebb867", 10, 600, "right"); });
+      const k2 = E.out(E.seg(p, 0.55, 0.9));
+      if (k2 > 0) TS.forEach((t, i) => { const x = L.l + 40 + i * ((w - L.l - L.r - 80) / 4); ctx.globalAlpha = k2; ctx.fillStyle = "#47a87c"; ctx.fillRect(x - 5, Y(t.max), 10, Y(t.min) - Y(t.max)); txt(ctx, t.id, x, Y(t.max) - 8, "#bff2da", 10.5, 700, "center"); ctx.globalAlpha = 1; });
+      if (k2 > 0.5) txt(ctx, "T1–T5 ordenados por su número; la posición horizontal no es su PK", L.l + 40, L.t - 12, "#a9bcc0", 10);
+      hud.textContent = "Tendencia entre extremos de la Tabla 37 (la tesis no publica la serie del perfil)";
+    }
+
+    /* ================= EXPLORADOR ================= */
+    const cv = $("cv-ex"); const LAY = { agua: true, barras: true, brazos: true, eje: true };
+    const LAYDEF = [["agua", "#1f7fae", "Agua"], ["barras", "#9c8a63", "Barras"], ["brazos", "#89e0fa", "Brazos"], ["eje", "#f2eee4", "Eje"]];
+    $("ex-layers").innerHTML = LAYDEF.map(([k, c, l]) => `<button type="button" data-l="${k}" aria-pressed="true"><i style="--c:${c}"></i>${l}</button>`).join("");
+    $("ex-layers").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { LAY[b.dataset.l] = !LAY[b.dataset.l]; b.setAttribute("aria-pressed", String(LAY[b.dataset.l])); b.style.opacity = LAY[b.dataset.l] ? 1 : 0.45; }));
+    const pkR = $("pk"); let curI = 0;
+    function setI(i) { curI = Math.max(0, Math.min(NS - 1, i)); pkR.value = Math.round(curI / (NS - 1) * 1000); const r = W[curI]; $("pk-val").textContent = "PK " + fmt(r.pk, 0); const inZone = r.pk >= 2300 && r.pk <= 2800;
+      $("ex-card").innerHTML = `<div class="font-mono-tech text-[11px] text-[#7f989e]">Sección calculada</div><div class="font-display text-2xl font-bold text-[#f2eee4]">PK ${fmt(r.pk, 0)}</div>
+      <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12.5px]"><dt class="text-[#7f989e]">Ancho de agua</dt><dd class="text-right text-[#9fd0ef]">${fmt(r.wa, 0)} m</dd><dt class="text-[#7f989e]">Agua + barras</dt><dd class="text-right text-[#d8c59a]">${fmt(r.wt, 0)} m</dd><dt class="text-[#7f989e]">Proporción de agua</dt><dd class="text-right text-[#f2eee4]">${r.wt ? fmt(100 * r.wa / r.wt, 0) + " %" : "—"}</dd></dl>
+      ${inZone ? '<div class="mt-3"><span class="status warn">Dentro de PK 2300–2800 (T05–T06)</span></div>' : ""}<p class="text-[11.5px] text-[#7f989e] mt-3">Medido sobre una línea perpendicular al eje; en tramos con brazos separados suma todos los segmentos de agua.</p>`; }
+    pkR.addEventListener("input", () => setI(Math.round(pkR.value / 1000 * (NS - 1))));
+    setI(Math.round(0.12 * (NS - 1)));
+    let exMv = null;
+    cv.addEventListener("pointerdown", (e) => { if (!exMv) return; const r = cv.getBoundingClientRect(); const E0 = exMv.e(e.clientX - r.left), N0 = exMv.n(e.clientY - r.top); let bi = 0, bd = Infinity; W.forEach((w, i) => { const d = Math.hypot(w.q[0] - E0, w.q[1] - N0); if (d < bd) { bd = d; bi = i; } }); setI(bi); });
+    A.liveCanvas(cv, (ctx, w, h, t, mouse) => {
+      ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+      exMv = A.mapView(w, h, B, 24);
+      A.drawGrid(ctx, exMv, w, h, "rgba(71,168,124,0.05)", 250);
+      A.drawRiver(ctx, exMv, { agua: LAY.agua, barras: LAY.barras, brazos: LAY.brazos, eje: LAY.eje });
+      // franja T05–T06
+      ctx.strokeStyle = "rgba(217,107,140,0.35)"; ctx.lineWidth = 3; ctx.setLineDash([2, 4]); ctx.beginPath();
+      for (let s = 0; s <= 40; s++) { const q = A.axisAt(pk2t(2300 + 500 * s / 40)); const nx = -Math.sin(q[2]) * 75, ny = Math.cos(q[2]) * 75; const X = exMv.x(q[0] + nx), Y = exMv.y(q[1] + ny); if (s) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke(); ctx.setLineDash([]);
+      const r = W[curI]; const x1 = exMv.x(r.q[0] - r.nx * 120), y1 = exMv.y(r.q[1] - r.ny * 120), x2 = exMv.x(r.q[0] + r.nx * 120), y2 = exMv.y(r.q[1] + r.ny * 120);
+      ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      if (r.tMin !== null) { ctx.strokeStyle = "#c9a46a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(exMv.x(r.q[0] + r.nx * r.tMin), exMv.y(r.q[1] + r.ny * r.tMin)); ctx.lineTo(exMv.x(r.q[0] + r.nx * r.tMax), exMv.y(r.q[1] + r.ny * r.tMax)); ctx.stroke(); }
+      A.tag(ctx, "PK " + fmt(r.pk, 0), x2 + 6, y2 - 6, { color: "#f2eee4", border: "#c9a46a" });
+      if (mouse.in) A.updateCoordBar(exMv.e(mouse.x), exMv.n(mouse.y), null, "Explorador del cauce");
+      exMv.scaleBar(ctx, 24, h - 16, "#f2eee4"); exMv.north(ctx, w - 22, 30, "#f2eee4");
+    });
+    // gráfico de anchos
+    const cW = $("cv-w"); let wHover = null;
+    cW.addEventListener("pointermove", (e) => { const r = cW.getBoundingClientRect(); const t = (e.clientX - r.left - 46) / (r.width - 60); if (t >= 0 && t <= 1) { wHover = Math.round(t * (NS - 1)); } });
+    cW.addEventListener("pointerleave", () => { wHover = null; });
+    cW.addEventListener("pointerdown", () => { if (wHover !== null) setI(wHover); });
+    A.liveCanvas(cW, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = { l: 46, r: 14, t: 10, b: 26 }, mx = Math.ceil(Math.max(...W.map((r) => r.wt)) / 20) * 20;
+      const X = (t) => L.l + (w - L.l - L.r) * t, Y = (v) => L.t + (h - L.t - L.b) * (1 - v / mx);
+      for (let v = 0; v <= mx; v += 20) { ctx.strokeStyle = "rgba(127,152,158,0.13)"; ctx.beginPath(); ctx.moveTo(L.l, Y(v)); ctx.lineTo(w - L.r, Y(v)); ctx.stroke(); txt(ctx, v + " m", L.l - 6, Y(v) + 3, "#7f989e", 9.5, 500, "right"); }
+      for (let pk = 0; pk <= 3500; pk += 500) txt(ctx, "PK " + pk, X(pk2t(pk)), h - 8, "#7f989e", 9.5, 500, "center");
+      ctx.fillStyle = "rgba(217,107,140,0.16)"; ctx.fillRect(X(pk2t(2300)), L.t, X(pk2t(2800)) - X(pk2t(2300)), h - L.t - L.b);
+      ctx.fillStyle = "rgba(201,164,106,0.18)"; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); W.forEach((r) => ctx.lineTo(X(r.t), Y(r.wt))); ctx.lineTo(X(1), Y(0)); ctx.fill();
+      [["wt", "#c9a46a"], ["wa", "#46aecf"]].forEach(([k, c]) => { ctx.strokeStyle = c; ctx.lineWidth = 1.8; ctx.beginPath(); W.forEach((r, i) => { if (i) ctx.lineTo(X(r.t), Y(r[k])); else ctx.moveTo(X(r.t), Y(r[k])); }); ctx.stroke(); });
+      const showI = wHover !== null ? wHover : curI, r = W[showI];
+      ctx.strokeStyle = "rgba(242,238,228,0.6)"; ctx.beginPath(); ctx.moveTo(X(r.t), L.t); ctx.lineTo(X(r.t), h - L.b); ctx.stroke();
+      const lx = X(r.t) > w - 180 ? X(r.t) - 8 : X(r.t) + 8, al = X(r.t) > w - 180 ? "right" : "left";
+      txt(ctx, `PK ${fmt(r.pk, 0)} · agua ${fmt(r.wa, 0)} m · total ${fmt(r.wt, 0)} m`, lx, L.t + 12, "#f2eee4", 10.5, 600, al);
+    });
+
+    /* ================= PERFILES ================= */
+    const TS = [
+      { id: "T1", len: 94.97, min: 622.11, max: 625.77, mean: 623.36, use: "Cartografía principal", shape: [[0, 0.95], [0.18, 0.7], [0.4, 0.15], [0.55, 0], [0.72, 0.3], [0.88, 0.75], [1, 1]], d: "Disminuye hacia el sector central y luego asciende hacia la margen norte: diferencias de nivel entre los extremos y la superficie central." },
+      { id: "T2", len: 96.76, min: 609.91, max: 613.43, mean: 611.33, use: "Cartografía principal", shape: [[0, 0.8], [0.12, 0.55], [0.3, 0.12], [0.5, 0], [0.66, 0.1], [0.8, 0.55], [1, 1]], d: "Variaciones hacia ambos extremos y un sector central de menor altura, seguido de un ascenso hacia la margen norte." },
+      { id: "T3", len: 100.87, min: 599.10, max: 601.49, mean: 599.97, use: "Cartografía principal", shape: [[0, 0.55], [0.15, 0.2], [0.3, 0.1], [0.42, 0.45], [0.5, 0.08], [0.65, 0], [0.75, 0.35], [0.85, 0.1], [1, 1]], d: "Sectores relativamente uniformes interrumpidos por elevaciones localizadas; la menor amplitud de las cinco secciones (2,40 m)." },
+      { id: "T4", len: 88.20, min: 592.50, max: 595.80, mean: 593.81, use: "Complementario", shape: [[0, 1], [0.2, 0.55], [0.4, 0.08], [0.55, 0], [0.7, 0.2], [0.85, 0.55], [1, 0.85]], d: "Desciende desde la margen sur hacia un sector central más bajo y asciende de forma progresiva hacia la margen norte." },
+      { id: "T5", len: 83.39, min: 617.40, max: 621.06, mean: 618.70, use: "Complementario · cerca de infraestructura vial", shape: [[0, 0.7], [0.2, 0.25], [0.32, 0.05], [0.5, 0], [0.68, 0.05], [0.8, 0.3], [0.9, 0.85], [1, 1]], d: "Desciende desde el sur hacia un fondo central uniforme y asciende con fuerza hacia el norte. Cerca de infraestructura vial; no se atribuyen las variaciones a erosión o sedimentación." }
+    ];
+    let tSel = 0, tAnim = 0;
+    $("t-seg").innerHTML = TS.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${t.id}</button>`).join("");
+    $("t-seg").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { $("t-seg").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); tSel = +b.dataset.i; tAnim = 0; tInfo(); }));
+    function tInfo() { const t = TS[tSel]; $("t-title").textContent = `Perfil ${t.id} · ${t.use}`; $("t-desc").textContent = t.d; }
+    tInfo();
+    A.liveCanvas($("cv-t"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h); tAnim = Math.min(1, tAnim + 0.03); const t = TS[tSel];
+      const L = { l: 62, r: 20, t: 22, b: 30 }; const z0 = t.min - 0.6, z1 = t.max + 0.6;
+      const X = (u) => L.l + (w - L.l - L.r) * u, Y = (z) => L.t + (h - L.t - L.b) * (1 - (z - z0) / (z1 - z0));
+      for (let z = Math.ceil(z0); z <= z1; z += 1) { ctx.strokeStyle = "rgba(127,152,158,0.13)"; ctx.beginPath(); ctx.moveTo(L.l, Y(z)); ctx.lineTo(w - L.r, Y(z)); ctx.stroke(); txt(ctx, fmt(z, 0) + " m", L.l - 6, Y(z) + 3, "#7f989e", 9.5, 500, "right"); }
+      txt(ctx, "S", L.l, h - 8, "#ebb867", 11, 700); txt(ctx, "N", w - L.r, h - 8, "#ebb867", 11, 700, "right"); txt(ctx, `${fmt(t.len, 2)} m (longitud 3D)`, (L.l + w - L.r) / 2, h - 8, "#a9bcc0", 10, 500, "center");
+      const pts = t.shape.map(([u, v]) => [X(u), Y(t.min + (t.max - t.min) * v * A.ease.out(tAnim))]);
+      ctx.fillStyle = "rgba(201,164,106,0.15)"; ctx.beginPath(); ctx.moveTo(pts[0][0], h - L.b); pts.forEach((p) => ctx.lineTo(p[0], p[1])); ctx.lineTo(pts[pts.length - 1][0], h - L.b); ctx.fill();
+      ctx.strokeStyle = "#c9a46a"; ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((p, i) => { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+      [[t.max, "máx " + fmt(t.max, 2), "#ebb867"], [t.mean, "media " + fmt(t.mean, 2), "#a9bcc0"], [t.min, "mín " + fmt(t.min, 2), "#46aecf"]].forEach(([z, l, c]) => { ctx.strokeStyle = A.hexA(c, 0.6); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L.l, Y(z)); ctx.lineTo(w - L.r, Y(z)); ctx.stroke(); ctx.setLineDash([]); txt(ctx, l, w - L.r - 4, Y(z) - 4, c, 10, 600, "right"); });
+      txt(ctx, `Δ ${fmt(t.max - t.min, 2)} m`, L.l + 8, L.t + 4, "#f2eee4", 11, 700);
+    });
+    A.liveCanvas($("cv-band"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = { l: 54, r: 14, t: 14, b: 24 }, Y = (z) => L.t + (h - L.t - L.b) * (1 - (z - 586) / 44);
+      for (let z = 590; z <= 630; z += 10) { ctx.strokeStyle = "rgba(127,152,158,0.13)"; ctx.beginPath(); ctx.moveTo(L.l, Y(z)); ctx.lineTo(w - L.r, Y(z)); ctx.stroke(); txt(ctx, z + " m", L.l - 6, Y(z) + 3, "#7f989e", 9.5, 500, "right"); }
+      ctx.fillStyle = "rgba(235,184,103,0.08)"; ctx.fillRect(L.l, Y(626.42), w - L.l - L.r, Y(590.40) - Y(626.42));
+      const order = TS.map((t, i) => i).sort((a, b) => TS[b].mean - TS[a].mean);
+      order.forEach((i, j) => { const t = TS[i], x = L.l + 30 + j * ((w - L.l - L.r - 60) / 4); const on = i === tSel;
+        ctx.fillStyle = on ? "#c9a46a" : "rgba(201,164,106,0.45)"; ctx.fillRect(x - (on ? 8 : 6), Y(t.max), on ? 16 : 12, Math.max(3, Y(t.min) - Y(t.max)));
+        txt(ctx, t.id, x, Y(t.max) - 7, on ? "#f2eee4" : "#a9bcc0", 11, 700, "center"); txt(ctx, fmt(t.mean, 1), x, Y(t.min) + 14, "#7f989e", 9.5, 500, "center"); });
+      txt(ctx, "Ordenados de mayor a menor cota media (≈ aguas arriba → aguas abajo)", L.l, h - 6, "#7f989e", 9.5);
+    });
+    $("tb37").innerHTML = `<tr><td>Longitudinal</td><td class="num">3.520,99</td><td class="num">590,40</td><td class="num">626,42</td><td class="num">609,26</td><td class="num">36,02</td><td>Eje completo</td></tr>` +
+      TS.map((t) => `<tr><td>${t.id}</td><td class="num">${fmt(t.len, 2)}</td><td class="num">${fmt(t.min, 2)}</td><td class="num">${fmt(t.max, 2)}</td><td class="num">${fmt(t.mean, 2)}</td><td class="num">${fmt(t.max - t.min, 2)}</td><td>${t.use}</td></tr>`).join("");
+
+    /* ================= COMPOSICIÓN ================= */
+    const COMP = {
+      tesis: { rows: [["Agua", 40, "#46aecf", "40 %"], ["Barras e islas de gravas", 60, "#c9a46a", "60 %"]], note: "Proporción tal como la enuncia el análisis de §3.3.6." },
+      tabla: { rows: [["Agua (125.875,62 m²)", 125875.62 / 229953 * 100, "#46aecf"], ["Barras (47.008 m²)", 47008 / 229953 * 100, "#c9a46a"], ["Resto sin explicar", (229953 - 125875.62 - 47008) / 229953 * 100, "#4a5e63"]], note: "Porcentajes sobre el cauce activo de 229.953 m², calculados con las áreas de la Tabla 38 (cálculo propio)." }
+    };
+    function drawComp(k) {
+      const o = COMP[k]; $("comp-note").textContent = o.note;
+      $("comp-bar").innerHTML = `<div class="flex h-7 rounded-lg overflow-hidden border border-[#21363c]">${o.rows.map((r) => `<div title="${r[0]}" style="width:${r[1]}%;background:${r[2]};transition:width .6s"></div>`).join("")}</div>`;
+      A.charts.mini($("comp-rows"), { max: 100, rows: o.rows.map((r) => ({ label: r[0], value: r[1], display: r[3] || fmt(r[1], 1) + " %", color: r[2] })) });
+    }
+    document.querySelectorAll("#comp-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#comp-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawComp(b.dataset.v); }));
+    drawComp("tesis");
+  })();
+  </script>
+</body>
+</html>

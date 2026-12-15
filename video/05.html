@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 · Teledetección · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+  <style>
+    .cm { display:grid; grid-template-columns: 118px repeat(5, minmax(0,1fr)) 54px; gap:3px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+    .cm div { padding:7px 4px; border-radius:6px; text-align:center; }
+    .cm .h { color:#7f989e; font-size:10.5px; background:transparent; }
+    .cm .rh { text-align:left; color:#c9d6d8; font-size:11px; }
+    .cm .c { cursor:pointer; color:#f2eee4; transition: outline-color .2s, transform .15s; outline:1px solid transparent; }
+    .cm .c:hover, .cm .c.sel { outline-color:#f2eee4; transform:scale(1.04); }
+    .cm .t { color:#a9bcc0; }
+    .cm .dim { opacity:.35; }
+  </style>
+</head>
+<body class="carto-grid-bg" data-stage="05" data-stage-label="Etapa 05 · Teledetección · PlanetScope Random Forest · Sentinel-1 HyP3 · julio–septiembre 2026">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">05 · Teledetección</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Resultados</b> §3.1 · §3.2</span>
+          <span class="meta-chip"><b>Tablas</b> 12–31</span>
+          <span class="meta-chip"><b>Datos</b> PlanetScope SuperDove · Sentinel-1 · DGA</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">05</span> Teledetección · el río antes y después de la crecida de julio</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">Tres meses vistos desde el espacio: <em>coberturas</em> y <em>señal radar</em></h1>
+          <p class="lead">
+            Las imágenes <strong>PlanetScope</strong> de julio, agosto y septiembre de 2026 se clasificaron con <strong>Random Forest</strong> en cinco coberturas
+            y se compararon entre sí. Dos pares <strong>Sentinel-1</strong> procesados en ASF HyP3 midieron el cambio de retrodispersión alrededor del evento de
+            precipitaciones de julio, contextualizado con registros de la <strong>DGA</strong>.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout warn">
+            <div class="callout-title">Lectura obligada</div>
+            Ninguna clasificación alcanza el criterio propuesto en el Capítulo 2 (exactitud global ≥ 85 % y clases ≥ 70 %). Las diferencias entre mapas
+            son diferencias entre <strong>clasificaciones</strong>, no necesariamente cambios físicos del territorio. <span class="src">§2.4.2 · §3.1.4</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Exactitud global</div><div class="kpi-value">61,8 → 81,9<small>%</small></div><div class="kpi-note">julio → septiembre · +20,14 pp</div></div>
+        <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">Kappa</div><div class="kpi-value">0,52 → 0,77</div><div class="kpi-note">moderada → sustancial (Landis y Koch)</div></div>
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">Agua clasificada</div><div class="kpi-value">5,75 → 14,23<small>ha</small></div><div class="kpi-note">julio → agosto · 10,23 ha en septiembre</div></div>
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Lluvia 16–21 jul</div><div class="kpi-value">149,9<small>mm</small></div><div class="kpi-note">Vicuña (INIA) · máx. diario 41,0 mm el 19</div></div>
+        <div class="spec-card kpi" style="--k:#e0533a"><div class="kpi-label">Caudal medio diario</div><div class="kpi-value">23,273<small>m³/s</small></div><div class="kpi-note">Algarrobal, 20 jul · 1,626 el 7 jul</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 6 capítulos</div>
+          <h2 class="section-title">De la crecida a la clasificación</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · clic en un capítulo para saltar</span>
+      </div>
+      <div class="sim-frame" id="sat-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Datos de la tesis</span><span class="font-mono-tech text-xs text-[#f2eee4]">DGA · Tablas 12, 24, 25 y 31</span></div>
+          <span id="sat-hud" class="font-mono-tech text-[11px] text-[#c9bfff]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-sat-video" aria-label="Video animado: línea de tiempo de julio, preparación de bandas, Random Forest, validación, superficies por mes y cambio de retrodispersión"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="sat-legend"></div>
+          <span class="text-[#7f989e]">Solo se grafican valores publicados; no se interpolan series diarias</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Dos cadenas de procesamiento · Figuras 190–195 y 201–206</div>
+      <h2 class="section-title">Óptico y radar, por separado</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+        <div class="panel-card p-5">
+          <div class="font-mono-tech text-[11px] text-[#c9bfff]">PlanetScope SuperDove · 3 m · ArcGIS Pro</div>
+          <ol class="mt-3 space-y-2 text-[13.5px] text-[#c9d6d8]" id="flow-ps"></ol>
+        </div>
+        <div class="panel-card p-5">
+          <div class="font-mono-tech text-[11px] text-[#9fd0ef]">Sentinel-1 · IW · VV/VH · órbita relativa 120 ascendente</div>
+          <ol class="mt-3 space-y-2 text-[13.5px] text-[#c9d6d8]" id="flow-s1"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIZ DE CONFUSIÓN -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="section-kicker">Exactitud temática · Tablas 15–24</div>
+          <h2 class="section-title">Explorador de la matriz de confusión</h2>
+          <p class="section-sub">Filas: lo que asignó el clasificador. Columnas: la referencia. Haga clic en una celda para ver qué significa ese error.</p>
+        </div>
+        <div class="seg" id="m-seg" role="group" aria-label="Mes"><button type="button" data-m="0" aria-pressed="true">Julio</button><button type="button" data-m="1" aria-pressed="false">Agosto</button><button type="button" data-m="2" aria-pressed="false">Septiembre</button></div>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mt-5">
+        <div class="xl:col-span-7 panel-card p-5 overflow-x-auto">
+          <div class="cm min-w-[560px]" id="cm"></div>
+          <p class="text-[11.5px] text-[#7f989e] mt-3" id="cm-foot"></p>
+        </div>
+        <div class="xl:col-span-5 space-y-4">
+          <div class="panel-card p-5" id="cm-card" aria-live="polite"></div>
+          <div class="panel-card p-5">
+            <div class="flex items-center justify-between"><h3 class="font-display text-lg font-bold">Exactitud por clase</h3><div class="legend"><span><i style="--c:#9d8ee0"></i>Usuario</span><span><i style="--c:#46aecf"></i>Productor</span></div></div>
+            <div id="ch-cls" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Tabla 24 · Comparación de los indicadores de exactitud temática</caption>
+              <thead><tr><th>Indicador</th><th class="num">Julio</th><th class="num">Agosto</th><th class="num">Septiembre</th></tr></thead>
+              <tbody>
+                <tr><td>Puntos válidos (de 250)</td><td class="num">246</td><td class="num">249</td><td class="num">249</td></tr>
+                <tr><td>Exactitud global</td><td class="num">61,79 %</td><td class="num">73,49 %</td><td class="num">81,93 %</td></tr>
+                <tr><td>Índice Kappa</td><td class="num">0,5221</td><td class="num">0,6639</td><td class="num">0,7741</td></tr>
+                <tr><td>Exactitud del usuario media</td><td class="num">61,87 %</td><td class="num">70,02 %</td><td class="num">81,96 %</td></tr>
+                <tr><td>Exactitud del productor media</td><td class="num">65,17 %</td><td class="num">73,31 %</td><td class="num">83,94 %</td></tr>
+                <tr><td>F1 macro</td><td class="num">0,6116</td><td class="num">0,6972</td><td class="num">0,8121</td></tr>
+                <tr><td>Jaccard medio</td><td class="num">0,4462</td><td class="num">0,5535</td><td class="num">0,6963</td></tr>
+                <tr><td>Concordancia Kappa</td><td class="num">Moderada</td><td class="num">Sustancial</td><td class="num">Sustancial</td></tr>
+                <tr><td>Criterio Cap. 2 (OA ≥ 85 %, clases ≥ 70 %)</td><td class="num"><span class="status no">No</span></td><td class="num"><span class="status no">No</span></td><td class="num"><span class="status no">No</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <h3 class="font-display text-lg font-bold">Kappa en la escala de Landis y Koch</h3>
+          <canvas id="cv-kappa" style="width:100%;height:150px" class="mt-3" aria-label="Escala de Kappa con los tres meses"></canvas>
+          <p class="text-[12px] text-[#7f989e] mt-2">La tesis usa la escala como referencia descriptiva, no como criterio de aprobación. Septiembre contó con el apoyo visual del ortomosaico de octubre, lo que puede haber influido; su efecto no se cuantificó.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPERFICIES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Análisis multitemporal · Tablas 25 y 26</div>
+      <h2 class="section-title">Cómo cambian las superficies clasificadas</h2>
+      <p class="section-sub">Superficie común de 144,4059 ha (160.451 píxeles de 3 m por período). Pase el cursor sobre las barras.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3"><h3 class="font-display text-lg font-bold">Superficie por cobertura (ha)</h3><div class="legend" id="cls-legend"></div></div>
+          <canvas id="cv-area" style="width:100%;height:300px" class="mt-3" aria-label="Barras apiladas de superficie por cobertura en julio, agosto y septiembre"></canvas>
+        </div>
+        <div class="lg:col-span-5 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold">Variación neta (ha)</h3>
+            <div class="seg" id="net-seg" role="group" aria-label="Período"><button type="button" data-p="0" aria-pressed="true">Jul–ago</button><button type="button" data-p="1" aria-pressed="false">Ago–sep</button><button type="button" data-p="2" aria-pressed="false">Jul–sep</button></div>
+          </div>
+          <canvas id="cv-net" style="width:100%;height:240px" class="mt-3" aria-label="Variación neta por cobertura"></canvas>
+          <p class="text-[12px] text-[#7f989e] mt-2">Una variación neta no localiza el cambio ni separa ganancias y pérdidas simultáneas: por eso se usaron matrices de transición.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSICIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Matriz de transición julio → septiembre · Tabla 29 · geoproceso Combinar</div>
+      <h2 class="section-title">De dónde viene y a dónde va cada hectárea</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-8 panel-card p-5">
+          <canvas id="cv-flow" style="width:100%;height:380px" aria-label="Diagrama de flujos entre coberturas de julio y septiembre"></canvas>
+          <p class="text-[12px] text-[#7f989e] mt-2">Ancho de cada banda proporcional a las hectáreas de la Tabla 29. Pase el cursor por una cobertura para aislar sus flujos.</p>
+        </div>
+        <div class="lg:col-span-4 space-y-4">
+          <div class="panel-card p-5" id="flow-card" aria-live="polite"></div>
+          <div class="panel-card p-5">
+            <h3 class="font-display text-lg font-bold">Permanencia vs diferencia · Tabla 30</h3>
+            <div id="ch-perm" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout info mt-5"><div class="callout-title">Qué transiciones tienen respaldo</div>Las mejor respaldadas son la persistencia de la vegetación y la permanencia del agua entre agosto y septiembre (7,837 ha). Las que involucran edificaciones (UA 33–50 %), el intercambio pedregoso–suelo desnudo y el agua de julio (UA 36,73 %) tienen menor respaldo.</div>
+    </section>
+
+    <!-- SENTINEL-1 -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Radar · Tabla 31 · ASF HyP3 RTC 10 m</div>
+      <h2 class="section-title">Cambio de retrodispersión: 10 · log₁₀(posterior / anterior)</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold">Media, mediana y ± 1 desviación estándar</h3>
+            <div class="seg" id="s1-seg" role="group" aria-label="Polarización"><button type="button" data-v="all" aria-pressed="true">Ambas</button><button type="button" data-v="VV" aria-pressed="false">VV</button><button type="button" data-v="VH" aria-pressed="false">VH</button></div>
+          </div>
+          <canvas id="cv-s1" style="width:100%;height:260px" class="mt-3" aria-label="Estadísticos de cambio de retrodispersión por par y polarización"></canvas>
+          <p class="text-[12px] text-[#7f989e] mt-2">Los pares S1C (7→19 jul, 12 días) y S1D (1→25 jul, 24 días) vienen de satélites distintos y cubren intervalos diferentes: se leen por separado, sin comparar magnitudes.</p>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Tabla 31 · Estadísticos zonales (dB)</caption>
+              <thead><tr><th>Producto</th><th class="num">Media</th><th class="num">Mediana</th><th class="num">Desv.</th></tr></thead>
+              <tbody>
+                <tr><td>S1C VV (07–19 jul)</td><td class="num">+0,050</td><td class="num">−0,068</td><td class="num">3,194</td></tr>
+                <tr><td>S1C VH (07–19 jul)</td><td class="num">−0,708</td><td class="num">−0,833</td><td class="num">4,105</td></tr>
+                <tr><td>S1D VV (01–25 jul)</td><td class="num">+0,287</td><td class="num">+0,151</td><td class="num">3,085</td></tr>
+                <tr><td>S1D VH (01–25 jul)</td><td class="num">−0,194</td><td class="num">−0,348</td><td class="num">3,778</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn"><div class="callout-title">Alcance</div>Las medias cercanas a 0 dB y las desviaciones de 3–4 dB indican cambios heterogéneos que se compensan en el área. Con píxeles de 10 m, agua, vegetación y sedimentos se mezclan: la señal no se atribuye a una cobertura ni directamente al evento de julio. Se prepararon máscaras de layover y shadow.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Limitaciones · §3.1.2 · §3.1.4 · §3.2</div>
+      <h2 class="section-title">Por qué estos mapas son antecedentes, no mediciones</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+        <div class="callout alert reveal"><div class="callout-title">Píxel de 3 m y sin SWIR</div>En tramos estrechos un píxel mezcla agua, vegetación, suelo y gravas. SuperDove no tiene infrarrojo de onda corta, lo que limita separar coberturas parecidas.</div>
+        <div class="callout warn reveal"><div class="callout-title">Edificaciones</div>Exactitud del usuario de 50,00 %, 33,33 % y 48,00 %: se confunden con suelo desnudo y suelo pedregoso.</div>
+        <div class="callout warn reveal"><div class="callout-title">Referencias</div>Puntos interpretados visualmente. Si no son independientes del entrenamiento, los indicadores son una estimación optimista. El ortomosaico de octubre no equivale a validación independiente.</div>
+        <div class="callout info reveal"><div class="callout-title">Modelos distintos</div>Cada mes usa una imagen y un modelo entrenado por separado; las diferencias de superficie no son por sí solas evidencia de cambios físicos.</div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, fmt = A.fmt, $ = (id) => document.getElementById(id);
+    function txt(ctx, s, x, y, col, size, weight, align) { ctx.fillStyle = col; ctx.font = `${weight || 500} ${size || 11}px 'JetBrains Mono', monospace`; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left"; }
+    function panel(ctx, x, y, w, h, c) { ctx.fillStyle = "rgba(7,16,18,0.88)"; ctx.strokeStyle = c || "rgba(157,142,224,0.4)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill(); ctx.stroke(); }
+
+    /* ---------- datos de la tesis ---------- */
+    const CL = ["Vegetación", "Agua", "Suelo desnudo", "Edificaciones", "Suelo pedregoso"];
+    const CC = ["#47a87c", "#46aecf", "#c9a46a", "#e0533a", "#a9bcc0"];
+    const MES = ["Julio", "Agosto", "Septiembre"];
+    const CM = [ // filas: clasificación · columnas: referencia (Tablas 15, 18, 21)
+      [[36, 2, 6, 2, 1], [7, 18, 9, 8, 7], [1, 1, 37, 2, 9], [4, 0, 15, 25, 6], [1, 1, 7, 5, 36]],
+      [[50, 3, 6, 2, 2], [2, 28, 6, 3, 9], [1, 0, 47, 2, 3], [1, 1, 9, 11, 11], [0, 0, 3, 2, 47]],
+      [[44, 1, 3, 1, 0], [1, 45, 2, 0, 2], [1, 2, 43, 1, 3], [1, 0, 8, 24, 17], [0, 1, 0, 1, 48]]
+    ];
+    const UAPA = [ // Tablas 17, 20, 23
+      [[76.60, 73.47], [36.73, 81.82], [74.00, 50.00], [50.00, 59.52], [72.00, 61.02]],
+      [[79.37, 92.59], [58.33, 87.50], [88.68, 66.20], [33.33, 55.00], [90.38, 65.28]],
+      [[89.80, 93.62], [90.00, 91.84], [86.00, 76.79], [48.00, 88.89], [96.00, 68.57]]
+    ];
+    const OA = [61.79, 73.49, 81.93], KAP = [0.5221, 0.6639, 0.7741];
+    const AREA = [[21.275, 5.750, 73.104, 6.115, 38.160], [35.443, 14.231, 43.537, 18.550, 32.642], [33.294, 10.234, 61.065, 12.069, 27.740]];
+    const NET = [[14.168, 8.481, -29.566, 12.435, -5.518], [-2.149, -3.996, 17.528, -6.480, -4.901], [12.019, 4.484, -12.038, 5.954, -10.420]];
+    const T29 = [[15.582, 1.296, 3.384, 0.886, 0.125], [0.905, 1.923, 1.669, 1.008, 0.243], [15.930, 4.446, 47.872, 2.743, 2.112], [0.534, 0.434, 1.521, 3.015, 0.608], [0.342, 2.133, 6.617, 4.415, 24.651]];
+    const S1 = [{ k: "S1C VV", pol: "VV", par: "S1C · 07→19 jul", mean: 0.050, med: -0.068, sd: 3.194 }, { k: "S1C VH", pol: "VH", par: "S1C · 07→19 jul", mean: -0.708, med: -0.833, sd: 4.105 }, { k: "S1D VV", pol: "VV", par: "S1D · 01→25 jul", mean: 0.287, med: 0.151, sd: 3.085 }, { k: "S1D VH", pol: "VH", par: "S1D · 01→25 jul", mean: -0.194, med: -0.348, sd: 3.778 }];
+    const Q = [[1, 1.623], [7, 1.626], [19, 19.911], [20, 23.273], [25, 7.661]]; // caudal medio diario Algarrobal (m³/s)
+
+    /* ================= VIDEO ================= */
+    const hud = $("sat-hud"), leg = $("sat-legend");
+    const LEGS = {
+      t: [["#ebb867", "Lluvia 16–21 jul (149,9 mm)"], ["#e0533a", "Caudal medio diario (puntual)"], ["#46aecf", "Adquisición Sentinel-1"]],
+      b: [["#9d8ee0", "8 bandas SuperDove"], ["#47a87c", "NDVI"], ["#46aecf", "NDWI"]],
+      rf: [["#9d8ee0", "Árbol de decisión"], ["#f2eee4", "Voto mayoritario"]],
+      v: CL.map((l, i) => [CC[i], l]),
+      a: CL.map((l, i) => [CC[i], l]),
+      s: [["#46aecf", "VV"], ["#e0533a", "VH"]]
+    };
+    const scenes = [
+      { title: "Julio de 2026: el evento", short: "Evento", d: 8, k: "t", text: "149,9 mm entre el 16 y el 21 de julio en Vicuña (INIA), 41,0 mm el 19. En Algarrobal el caudal medio diario pasó de 1,626 m³/s (7 jul) a 23,273 m³/s (20 jul) y bajó a 7,661 (25 jul). Las fechas Sentinel-1 caen antes, durante y después." },
+      { title: "Diez bandas por imagen", short: "Bandas", d: 7, k: "b", text: "Reflectancia de superficie de 8 bandas con máscara UDM2 para nubes y sombras. Se suman NDVI (vegetación) y NDWI (agua): un ráster de 10 bandas por mes." },
+      { title: "Random Forest", short: "Random Forest", d: 7, k: "rf", text: "Muestras de formación digitalizadas por clase; clasificador de árboles aleatorios con 100 árboles y profundidad máxima 30. Cada píxel recibe la clase más votada." },
+      { title: "Validación con 250 puntos", short: "Validación", d: 8, k: "v", text: "250 puntos por mes con muestreo aleatorio estratificado ecualizado; quedaron 246, 249 y 249 válidos. Exactitud global 61,79 %, 73,49 % y 81,93 %: ninguna llega al 85 % propuesto." },
+      { title: "Superficies por mes", short: "Superficies", d: 8, k: "a", text: "Sobre 144,4 ha comunes, el agua clasificada pasa de 5,75 ha en julio a 14,23 ha en agosto y 10,23 ha en septiembre. Puede ser coherente con el evento, pero el agua de julio tiene exactitud del usuario de 36,73 %." },
+      { title: "Cambio en la señal radar", short: "Radar", d: 8, k: "s", text: "Cuatro rásteres de cambio en dB. VV con medias levemente positivas (+0,050 y +0,287), VH negativas (−0,708 y −0,194) y dispersión de 3–4 dB: cambios heterogéneos, no atribuibles a una cobertura." }
+    ];
+    // árboles esquemáticos
+    const TREES = Array.from({ length: 24 }, (_, i) => ({ x: (i % 8) / 7, y: Math.floor(i / 8) / 2, v: [0, 2, 2, 1, 2, 4, 2, 0][i % 8] === 2 || i % 3 === 0 ? 2 : [0, 1, 4][i % 3] }));
+    A.Player({
+      root: "#sat-player", scenes,
+      onScene: (i, s) => { leg.innerHTML = LEGS[s.k].map(([c, l]) => `<span><i class="dot" style="--c:${c}"></i>${l}</span>`).join(""); },
+      onLeave: () => { hud.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        const E = A.ease, p = st.p, sc = st.scene;
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !$("sat-player").classList.contains("captions-off");
+        const B = capOn ? h - 150 : h - 40, T = 44, L = 70, R = w - 40;
+        if (sc === 0) {
+          const X = (d) => L + (R - L) * (d - 1) / 30, Y = (q) => B - (B - T - 30) * q / 25;
+          for (let q = 0; q <= 25; q += 5) { ctx.strokeStyle = "rgba(127,152,158,0.12)"; ctx.beginPath(); ctx.moveTo(L, Y(q)); ctx.lineTo(R, Y(q)); ctx.stroke(); txt(ctx, q + "", L - 8, Y(q) + 4, "#7f989e", 10, 500, "right"); }
+          txt(ctx, "m³/s", L - 8, T + 18, "#e0533a", 10, 600, "right");
+          for (let d = 1; d <= 31; d += 3) txt(ctx, d + " jul", X(d), B + 18, "#7f989e", 10, 500, "center");
+          const k = E.out(E.seg(p, 0.05, 0.35));
+          ctx.fillStyle = `rgba(235,184,103,${0.16 * k})`; ctx.fillRect(X(16), T + 10, X(21) - X(16), B - T - 10);
+          txt(ctx, "149,9 mm · 16–21 jul", (X(16) + X(21)) / 2, T + 26, A.hexA("#ebb867", k), 11, 700, "center");
+          ctx.fillStyle = A.hexA("#ebb867", 0.7 * k); ctx.fillRect(X(19) - 4, T + 34, 8, 40 * k); txt(ctx, "41,0 mm", X(19) + 8, T + 60, A.hexA("#f6d9a6", k), 10);
+          const k2 = E.inOut(E.seg(p, 0.25, 0.75));
+          ctx.strokeStyle = "#e0533a"; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath();
+          Q.forEach(([d, q], i) => { const dd = Math.min(d, 1 + 24 * k2); if (d > 1 + 24 * k2 + 0.01 && i) return; if (i) ctx.lineTo(X(d), Y(q)); else ctx.moveTo(X(d), Y(q)); }); ctx.stroke(); ctx.setLineDash([]);
+          Q.forEach(([d, q]) => { if (d > 1 + 24 * k2 + 0.01) return; ctx.beginPath(); ctx.arc(X(d), Y(q), 5, 0, 7); ctx.fillStyle = "#e0533a"; ctx.fill(); txt(ctx, fmt(q, 3), X(d) + (d === 19 ? -8 : 8), Y(q) - 8, "#ffb3a6", 10.5, 600, d === 19 ? "right" : "left"); });
+          const k3 = E.out(E.seg(p, 0.6, 0.9));
+          [[1, "S1D"], [7, "S1C"], [19, "S1C"], [25, "S1D"]].forEach(([d, s], i) => { ctx.globalAlpha = k3; ctx.strokeStyle = "#46aecf"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(d), B); ctx.lineTo(X(d), B - 30 - i % 2 * 16); ctx.stroke(); txt(ctx, `${s} ${d}`, X(d), B - 36 - i % 2 * 16, "#9fd0ef", 10.5, 700, "center"); ctx.globalAlpha = 1; });
+          hud.textContent = "Puntos: caudales publicados; la línea solo los une";
+        }
+        if (sc === 1) {
+          const cx = w / 2, cy = (T + B) / 2, bw = Math.min(260, w * 0.3), bh = Math.min(130, (B - T) * 0.45);
+          for (let i = 0; i < 10; i++) {
+            const k = E.out(E.seg(p, i * 0.06, i * 0.06 + 0.25)); if (k <= 0) continue;
+            const off = (i - 4.5) * 14, c = i < 8 ? "#9d8ee0" : i === 8 ? "#47a87c" : "#46aecf";
+            ctx.globalAlpha = k; ctx.fillStyle = A.hexA(c, 0.16 + 0.04 * (i % 3)); ctx.strokeStyle = c; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(cx - bw / 2 + off, cy - bh / 2 - off * 0.6); ctx.lineTo(cx + bw / 2 + off, cy - bh / 2 - off * 0.6); ctx.lineTo(cx + bw / 2 + off - 40, cy + bh / 2 - off * 0.6); ctx.lineTo(cx - bw / 2 + off - 40, cy + bh / 2 - off * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+            txt(ctx, i < 8 ? "B" + (i + 1) : i === 8 ? "NDVI" : "NDWI", cx + bw / 2 + off + 8, cy - bh / 2 - off * 0.6 + 4, c, 10, 700); ctx.globalAlpha = 1;
+          }
+          panel(ctx, 40, T + 10, 270, 92);
+          txt(ctx, "RÁSTER DE ENTRADA", 54, T + 32, "#c9bfff", 10, 700);
+          txt(ctx, "8 bandas SR + UDM2", 54, T + 54, "#f2eee4", 11);
+          txt(ctx, "+ NDVI + NDWI = 10 bandas", 54, T + 72, "#f2eee4", 11);
+          txt(ctx, "píxel ≈ 3 m · sin SWIR", 54, T + 90, "#a9bcc0", 10.5);
+          hud.textContent = "Bandas compuestas en ArcGIS Pro";
+        }
+        if (sc === 2) {
+          const gx = w * 0.12, gw = w * 0.62, gy = T + 30, gh = (B - T) * 0.62;
+          TREES.forEach((t, i) => {
+            const k = E.out(E.seg(p, i * 0.02, i * 0.02 + 0.3)); if (k <= 0) return;
+            const x = gx + gw * t.x, y = gy + gh * t.y, s = 14;
+            ctx.globalAlpha = k; ctx.strokeStyle = "rgba(157,142,224,0.8)"; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - s, y + s); ctx.moveTo(x, y); ctx.lineTo(x + s, y + s); ctx.moveTo(x - s, y + s); ctx.lineTo(x - s * 1.5, y + 2 * s); ctx.moveTo(x - s, y + s); ctx.lineTo(x - s * 0.5, y + 2 * s); ctx.moveTo(x + s, y + s); ctx.lineTo(x + s * 1.5, y + 2 * s); ctx.stroke();
+            const kv = E.out(E.seg(p, 0.55, 0.8)); if (kv > 0) { ctx.beginPath(); ctx.arc(x, y + 2 * s + 8, 4.5, 0, 7); ctx.fillStyle = A.hexA(CC[t.v], kv); ctx.fill(); }
+            ctx.globalAlpha = 1;
+          });
+          const kv = E.out(E.seg(p, 0.75, 0.95));
+          if (kv > 0) { const votes = [0, 0, 0, 0, 0]; TREES.forEach((t) => votes[t.v]++); const win = votes.indexOf(Math.max(...votes)); panel(ctx, w * 0.78, gy, w * 0.18, 110, CC[win]); txt(ctx, "VOTO", w * 0.78 + 14, gy + 22, "#a9bcc0", 10, 700); txt(ctx, CL[win], w * 0.78 + 14, gy + 46, CC[win], 13, 700); txt(ctx, "árboles en el dibujo: 24", w * 0.78 + 14, gy + 70, "#7f989e", 9.5); txt(ctx, "en el modelo: 100", w * 0.78 + 14, gy + 86, "#f2eee4", 10.5, 600); }
+          panel(ctx, 40, T + 2, 250, 26); txt(ctx, "100 árboles · profundidad máx. 30", 52, T + 19, "#c9bfff", 10.5, 600);
+          hud.textContent = "Esquema: 24 árboles representan los 100 del modelo";
+        }
+        if (sc === 3) {
+          const mi = Math.min(2, Math.floor(E.seg(p, 0, 0.95) * 3));
+          const m = CM[mi], cs = Math.min(46, (B - T - 40) / 6), x0 = w * 0.18, y0 = T + 30;
+          CL.forEach((l, j) => txt(ctx, l.slice(0, 6), x0 + cs * j + cs / 2, y0 - 8, CC[j], 9.5, 600, "center"));
+          m.forEach((row, i) => { txt(ctx, CL[i].slice(0, 10), x0 - 8, y0 + cs * i + cs / 2 + 4, CC[i], 10, 600, "right"); row.forEach((v, j) => { const a = Math.min(1, v / 50); ctx.fillStyle = i === j ? `rgba(71,168,124,${0.15 + 0.7 * a})` : `rgba(224,83,58,${v ? 0.1 + 0.8 * Math.min(1, v / 18) : 0.04})`; ctx.fillRect(x0 + cs * j + 1, y0 + cs * i + 1, cs - 2, cs - 2); txt(ctx, v + "", x0 + cs * j + cs / 2, y0 + cs * i + cs / 2 + 4, "#f2eee4", 11, 600, "center"); }); });
+          const gx = x0 + cs * 5 + 60, gw = Math.max(160, w - gx - 50);
+          MES.forEach((mm, i) => { const y = y0 + 20 + i * 54, on = i <= mi; txt(ctx, mm, gx, y, on ? "#f2eee4" : "#4a5e63", 11.5, 700); ctx.fillStyle = "rgba(127,152,158,0.18)"; ctx.fillRect(gx, y + 8, gw, 14); if (on) { ctx.fillStyle = "#9d8ee0"; ctx.fillRect(gx, y + 8, gw * OA[i] / 100, 14); txt(ctx, fmt(OA[i], 2) + " %", gx + gw * OA[i] / 100 + 6, y + 19, "#f2eee4", 10.5, 600); } });
+          ctx.strokeStyle = "#ebb867"; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(gx + gw * 0.85, y0 + 20); ctx.lineTo(gx + gw * 0.85, y0 + 20 + 3 * 54 - 20); ctx.stroke(); ctx.setLineDash([]); txt(ctx, "85 %", gx + gw * 0.85, y0 + 10, "#ebb867", 10, 700, "center");
+          txt(ctx, `Matriz de ${MES[mi].toLowerCase()} · filas: clasificación · columnas: referencia`, x0 - 100, y0 + cs * 5 + 22, "#a9bcc0", 10);
+          hud.textContent = `Diagonal ${m.reduce((s, r, i) => s + r[i], 0)} de ${m.flat().reduce((a, b) => a + b, 0)} puntos`;
+        }
+        if (sc === 4) {
+          const bw = Math.min(120, w * 0.12), gap = bw * 0.9, x0 = w / 2 - (3 * bw + 2 * gap) / 2, Y = (v) => B - (B - T - 30) * v / 144.405;
+          AREA.forEach((ar, mi) => { const k = E.out(E.seg(p, mi * 0.2, mi * 0.2 + 0.35)); let acc = 0; const x = x0 + mi * (bw + gap);
+            ar.forEach((v, c) => { const y1 = Y(acc), y2 = Y(acc + v * k); ctx.fillStyle = A.hexA(CC[c], c === 1 ? 0.95 : 0.6); ctx.fillRect(x, y2, bw, y1 - y2); if (c === 1 && k > 0.9) { ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 1.5; ctx.strokeRect(x, y2, bw, y1 - y2); txt(ctx, fmt(v, 3) + " ha", x + bw + 8, (y1 + y2) / 2 + 4, "#9fd0ef", 10.5, 700); } acc += v * k; });
+            txt(ctx, MES[mi], x + bw / 2, B + 18, "#f2eee4", 11.5, 700, "center"); });
+          hud.textContent = "Superficie común 144,4059 ha · Tabla 25";
+        }
+        if (sc === 5) {
+          const X = (db) => L + 60 + (R - L - 60) * (db + 5) / 10, rows = S1.length, rh = (B - T - 30) / rows;
+          for (let db = -5; db <= 5; db++) { ctx.strokeStyle = db === 0 ? "rgba(242,238,228,0.5)" : "rgba(127,152,158,0.12)"; ctx.beginPath(); ctx.moveTo(X(db), T + 10); ctx.lineTo(X(db), B); ctx.stroke(); txt(ctx, (db > 0 ? "+" : "") + db + " dB", X(db), B + 16, "#7f989e", 10, 500, "center"); }
+          S1.forEach((s, i) => { const k = E.out(E.seg(p, i * 0.15, i * 0.15 + 0.35)); const y = T + 30 + i * rh, c = s.pol === "VV" ? "#46aecf" : "#e0533a";
+            txt(ctx, s.k, L + 50, y + 5, c, 11.5, 700, "right");
+            ctx.fillStyle = A.hexA(c, 0.18); ctx.fillRect(X(s.mean - s.sd * k), y - 9, X(s.mean + s.sd * k) - X(s.mean - s.sd * k), 18);
+            ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(s.mean * k), y, 6, 0, 7); ctx.fill();
+            ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(s.med * k), y - 10); ctx.lineTo(X(s.med * k), y + 10); ctx.stroke();
+            if (k > 0.9) txt(ctx, `media ${s.mean > 0 ? "+" : ""}${fmt(s.mean, 3)} · σ ${fmt(s.sd, 3)}`, X(s.mean + s.sd) + 8, y + 4, "#c9d6d8", 10); });
+          hud.textContent = "Punto: media · raya: mediana · franja: ± 1 σ";
+        }
+      }
+    });
+
+    /* ================= FLUJOS ================= */
+    const FPS = ["Descarga de reflectancia de superficie de 8 bandas con máscara <b>UDM2</b>.", "Aplicación de UDM2 y <b>Bandas compuestas</b>.", "Cálculo de <b>NDVI</b> y <b>NDWI</b>: ráster de 10 bandas.", "<b>Muestras de formación</b> en 5 clases.", "<b>Random Forest</b>: 100 árboles, profundidad 30 (.ecd).", "<b>Clasificar ráster</b> por mes.", "Evaluación: 250 puntos estratificados ecualizados, matrices de confusión.", "Comparación con <b>Combinar</b> (Spatial Analyst): matrices de transición."];
+    const FS1 = ["Búsqueda en <b>ASF Vertex</b>: pares del mismo satélite.", "S1C <b>7 → 19 jul</b> (12 días) y S1D <b>1 → 25 jul</b> (24 días).", "<b>ASF HyP3</b>: corrección radiométrica del terreno (RTC), píxel de 10 m, γ⁰ lineal.", "ArcGIS Pro: recorte al área y máscaras de <b>layover</b> y <b>shadow</b>.", "Cambio <b>10 · log₁₀(posterior / anterior)</b> en VV y VH: 4 rásteres en dB.", "<b>Estadísticas zonales</b> (Tabla 31) y cartografías de cambio.", "Contexto: DGA/BNA, precipitación Vicuña (INIA, 04320003-8) y caudal Algarrobal (04320001-1)."];
+    const li = (arr, c) => arr.map((s, i) => `<li class="flex gap-3"><span class="font-mono-tech text-[11px] mt-0.5" style="color:${c}">${String(i + 1).padStart(2, "0")}</span><span>${s}</span></li>`).join("");
+    $("flow-ps").innerHTML = li(FPS, "#c9bfff"); $("flow-s1").innerHTML = li(FS1, "#9fd0ef");
+
+    /* ================= MATRIZ ================= */
+    let mSel = 0, cellSel = null;
+    function drawCM() {
+      const m = CM[mSel], rt = m.map((r) => r.reduce((a, b) => a + b, 0)), ct = CL.map((_, j) => m.reduce((s, r) => s + r[j], 0)), N = rt.reduce((a, b) => a + b, 0);
+      let html = `<div class="h">clasif. ↓ / ref. →</div>` + CL.map((l, j) => `<div class="h" style="color:${CC[j]}">${l}</div>`).join("") + `<div class="h">Total</div>`;
+      m.forEach((r, i) => {
+        html += `<div class="rh" style="color:${CC[i]}">${CL[i]}</div>`;
+        r.forEach((v, j) => { const diag = i === j; const bg = diag ? `rgba(71,168,124,${0.15 + 0.75 * Math.min(1, v / 50)})` : v ? `rgba(224,83,58,${0.1 + 0.75 * Math.min(1, v / 18)})` : "rgba(127,152,158,0.06)";
+          const dim = cellSel && !(cellSel[0] === i || cellSel[1] === j) ? " dim" : ""; const sel = cellSel && cellSel[0] === i && cellSel[1] === j ? " sel" : "";
+          html += `<div class="c${dim}${sel}" style="background:${bg}" data-i="${i}" data-j="${j}" role="button" tabindex="0" aria-label="${CL[i]} clasificado, referencia ${CL[j]}: ${v} puntos">${v}</div>`; });
+        html += `<div class="t">${rt[i]}</div>`;
+      });
+      html += `<div class="h">Total</div>` + ct.map((v) => `<div class="t">${v}</div>`).join("") + `<div class="t" style="color:#f2eee4">${N}</div>`;
+      $("cm").innerHTML = html;
+      const diag = m.reduce((s, r, i) => s + r[i], 0);
+      $("cm-foot").textContent = `Diagonal ${diag} de ${N} puntos válidos → exactitud global ${fmt(OA[mSel], 2)} % · Kappa ${fmt(KAP[mSel], 4)}. Matriz de ${MES[mSel].toLowerCase()} (Tabla ${[15, 18, 21][mSel]}).`;
+      $("cm").querySelectorAll(".c").forEach((c) => { const go = () => { const i = +c.dataset.i, j = +c.dataset.j; cellSel = cellSel && cellSel[0] === i && cellSel[1] === j ? null : [i, j]; drawCM(); }; c.addEventListener("click", go); c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+      card();
+      A.charts.mini($("ch-cls"), { max: 100, ref: { value: 70, label: "70 %" }, rows: CL.flatMap((l, i) => [{ label: l + " · usuario", value: UAPA[mSel][i][0], display: fmt(UAPA[mSel][i][0], 2) + " %", color: "#9d8ee0" }, { label: l + " · productor", value: UAPA[mSel][i][1], display: fmt(UAPA[mSel][i][1], 2) + " %", color: "#46aecf" }]) });
+    }
+    function card() {
+      const m = CM[mSel];
+      if (!cellSel) { const worst = UAPA[mSel].map((v, i) => [v[0], i]).sort((a, b) => a[0] - b[0])[0];
+        $("cm-card").innerHTML = `<div class="font-mono-tech text-[11px] text-[#7f989e]">${MES[mSel]} · resumen</div><div class="font-display text-2xl font-bold text-[#f2eee4] mt-1">${fmt(OA[mSel], 2)} % de acierto</div><p class="text-[13px] text-[#c9d6d8] mt-2">La clase menos confiable como mapa es <b style="color:${CC[worst[1]]}">${CL[worst[1]]}</b>: solo el ${fmt(worst[0], 2)} % de lo clasificado así coincide con la referencia.</p><p class="text-[12px] text-[#7f989e] mt-3">Haga clic en una celda de la matriz.</p>`; return; }
+      const [i, j] = cellSel, v = m[i][j], rt = m[i].reduce((a, b) => a + b, 0), ct = m.reduce((s, r) => s + r[j], 0);
+      const body = i === j ? `<b>${v}</b> puntos clasificados como <b style="color:${CC[i]}">${CL[i]}</b> lo eran en la referencia. Exactitud del usuario ${v}/${rt} = <b>${fmt(100 * v / rt, 2)} %</b>; del productor ${v}/${ct} = <b>${fmt(100 * v / ct, 2)} %</b>.`
+        : `<b>${v}</b> puntos se clasificaron como <b style="color:${CC[i]}">${CL[i]}</b> pero eran <b style="color:${CC[j]}">${CL[j]}</b>. Es un error de <b>comisión</b> para ${CL[i].toLowerCase()} (${fmt(100 * v / rt, 1)} % de su fila) y de <b>omisión</b> para ${CL[j].toLowerCase()} (${fmt(100 * v / ct, 1)} % de su columna).`;
+      $("cm-card").innerHTML = `<div class="font-mono-tech text-[11px] text-[#7f989e]">${MES[mSel]} · celda seleccionada</div><div class="font-display text-xl font-bold text-[#f2eee4] mt-1">${CL[i]} → ${CL[j]}</div><p class="text-[13px] text-[#c9d6d8] mt-2 leading-relaxed">${body}</p><p class="text-[11px] text-[#7f989e] mt-2">Porcentajes calculados de la matriz publicada.</p>`;
+    }
+    document.querySelectorAll("#m-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#m-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); mSel = +b.dataset.m; cellSel = null; drawCM(); }));
+    drawCM();
+
+    A.liveCanvas($("cv-kappa"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = 14, R = w - 14, X = (k) => L + (R - L) * k, y = 56;
+      const bands = [[0, 0.2, "Leve"], [0.2, 0.4, "Regular"], [0.4, 0.6, "Moderada"], [0.6, 0.8, "Sustancial"], [0.8, 1, "Casi perfecta"]];
+      bands.forEach(([a, b, l], i) => { ctx.fillStyle = A.hexA("#9d8ee0", 0.08 + i * 0.07); ctx.fillRect(X(a), y, X(b) - X(a) - 2, 26); txt(ctx, l, (X(a) + X(b)) / 2, y + 44, "#a9bcc0", 10, 500, "center"); txt(ctx, fmt(a, 1), X(a), y + 60, "#7f989e", 9.5, 500, "center"); });
+      KAP.forEach((k, i) => { const x = X(k); ctx.fillStyle = ["#e0533a", "#ebb867", "#47a87c"][i]; ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x - 6, y - 12); ctx.lineTo(x + 6, y - 12); ctx.fill(); txt(ctx, `${MES[i].slice(0, 3)} ${fmt(k, 2)}`, x, y - 18 - (i === 1 ? 14 : 0), ["#ff9d8a", "#f6d9a6", "#bff2da"][i], 10.5, 700, "center"); });
+    });
+
+    /* ================= SUPERFICIES ================= */
+    $("cls-legend").innerHTML = CL.map((l, i) => `<span><i style="--c:${CC[i]}"></i>${l}</span>`).join("");
+    const cA = $("cv-area"); let aHover = null;
+    cA.addEventListener("pointermove", (e) => { const r = cA.getBoundingClientRect(); aHover = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    cA.addEventListener("pointerleave", () => { aHover = null; });
+    A.liveCanvas(cA, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const L = 46, B = h - 26, T = 12, Y = (v) => B - (B - T) * v / 150, bw = Math.min(110, (w - L) / 5), gap = ((w - L) - 3 * bw) / 4;
+      for (let v = 0; v <= 150; v += 25) { ctx.strokeStyle = "rgba(127,152,158,0.12)"; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(w, Y(v)); ctx.stroke(); txt(ctx, v + "", L - 6, Y(v) + 3, "#7f989e", 9.5, 500, "right"); }
+      let tip = null;
+      AREA.forEach((ar, mi) => { const x = L + gap + mi * (bw + gap); let acc = 0;
+        ar.forEach((v, c) => { const y1 = Y(acc), y2 = Y(acc + v); const hov = aHover && aHover.x >= x && aHover.x <= x + bw && aHover.y <= y1 && aHover.y >= y2; ctx.fillStyle = A.hexA(CC[c], hov ? 1 : 0.72); ctx.fillRect(x, y2, bw, y1 - y2 - 1); if (y1 - y2 > 16) txt(ctx, fmt(v, 1), x + bw / 2, (y1 + y2) / 2 + 4, "#071012", 10, 700, "center"); if (hov) tip = { x: x + bw + 6, y: (y1 + y2) / 2, s: `${CL[c]} · ${MES[mi]}: ${fmt(v, 3)} ha (${fmt(100 * v / 144.405, 1)} %)` }; acc += v; });
+        txt(ctx, MES[mi], x + bw / 2, B + 17, "#f2eee4", 11, 700, "center"); });
+      if (tip) { ctx.font = "600 11px 'JetBrains Mono', monospace"; const tw = ctx.measureText(tip.s).width + 16; const tx = Math.min(tip.x, w - tw - 4); panel(ctx, tx, tip.y - 14, tw, 26, "rgba(242,238,228,0.4)"); txt(ctx, tip.s, tx + 8, tip.y + 4, "#f2eee4", 11, 600); }
+    });
+    let pSel = 0;
+    document.querySelectorAll("#net-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#net-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pSel = +b.dataset.p; netAnim = 0; }));
+    let netAnim = 0;
+    A.liveCanvas($("cv-net"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h); netAnim = Math.min(1, netAnim + 0.04); const k = A.ease.out(netAnim);
+      const L = 118, R = w - 14, X0 = (L + R) / 2, sc = (R - L) / 2 / 32, rh = (h - 24) / 5;
+      ctx.strokeStyle = "rgba(242,238,228,0.4)"; ctx.beginPath(); ctx.moveTo(X0, 4); ctx.lineTo(X0, h - 20); ctx.stroke();
+      [-30, -15, 15, 30].forEach((v) => txt(ctx, (v > 0 ? "+" : "") + v, X0 + v * sc, h - 6, "#7f989e", 9.5, 500, "center"));
+      NET[pSel].forEach((v, i) => { const y = 6 + i * rh; txt(ctx, CL[i], L - 8, y + rh / 2 + 3, CC[i], 10.5, 600, "right"); ctx.fillStyle = A.hexA(CC[i], 0.85); const x1 = X0, x2 = X0 + v * sc * k; ctx.fillRect(Math.min(x1, x2), y + rh * 0.22, Math.abs(x2 - x1), rh * 0.56); txt(ctx, (v > 0 ? "+" : "−") + fmt(Math.abs(v), 3), v > 0 ? x2 + 5 : x2 - 5, y + rh / 2 + 4, "#f2eee4", 10.5, 600, v > 0 ? "left" : "right"); });
+    });
+
+    /* ================= TRANSICIONES ================= */
+    const cF = $("cv-flow"); let fHover = null, fGeo = null;
+    cF.addEventListener("pointermove", (e) => { if (!fGeo) return; const r = cF.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; fHover = null; fGeo.forEach((n) => { if (x >= n.x - 4 && x <= n.x + n.w + 4 && y >= n.y0 && y <= n.y1) fHover = n; }); flowCard(); });
+    cF.addEventListener("pointerleave", () => { fHover = null; flowCard(); });
+    A.liveCanvas(cF, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const tot = 144.405, gap = 10, H = h - 40 - gap * 4, sc = H / tot, nw = 16, xL = 150, xR = w - 150 - nw;
+      const left = [], right = []; let yl = 26, yr = 26;
+      T29.forEach((r, i) => { const v = r.reduce((a, b) => a + b, 0); left.push({ side: "L", i, x: xL, w: nw, y0: yl, y1: yl + v * sc, v }); yl += v * sc + gap; });
+      CL.forEach((_, j) => { const v = T29.reduce((s, r) => s + r[j], 0); right.push({ side: "R", i: j, x: xR, w: nw, y0: yr, y1: yr + v * sc, v }); yr += v * sc + gap; });
+      fGeo = left.concat(right);
+      txt(ctx, "JULIO", xL + nw / 2, 14, "#a9bcc0", 10.5, 700, "center"); txt(ctx, "SEPTIEMBRE", xR + nw / 2, 14, "#a9bcc0", 10.5, 700, "center");
+      const offL = left.map((n) => n.y0), offR = right.map((n) => n.y0);
+      T29.forEach((r, i) => r.forEach((v, j) => {
+        const t = v * sc, a0 = offL[i], b0 = offR[j]; offL[i] += t; offR[j] += t; if (v < 0.05) return;
+        const on = !fHover || (fHover.side === "L" && fHover.i === i) || (fHover.side === "R" && fHover.i === j);
+        ctx.fillStyle = A.hexA(CC[i], on ? (i === j ? 0.5 : 0.38) : 0.05);
+        const x1 = xL + nw, x2 = xR, cx = (x1 + x2) / 2;
+        ctx.beginPath(); ctx.moveTo(x1, a0); ctx.bezierCurveTo(cx, a0, cx, b0, x2, b0); ctx.lineTo(x2, b0 + t); ctx.bezierCurveTo(cx, b0 + t, cx, a0 + t, x1, a0 + t); ctx.closePath(); ctx.fill();
+      }));
+      left.concat(right).forEach((n) => { ctx.fillStyle = CC[n.i]; ctx.fillRect(n.x, n.y0, n.w, Math.max(2, n.y1 - n.y0)); const lab = `${CL[n.i]} ${fmt(n.v, 1)}`; if (n.side === "L") txt(ctx, lab, n.x - 8, (n.y0 + n.y1) / 2 + 4, CC[n.i], 10.5, 600, "right"); else txt(ctx, lab, n.x + n.w + 8, (n.y0 + n.y1) / 2 + 4, CC[n.i], 10.5, 600); });
+    });
+    function flowCard() {
+      if (!fHover) { $("flow-card").innerHTML = `<div class="font-mono-tech text-[11px] text-[#7f989e]">Julio → septiembre</div><div class="font-display text-xl font-bold text-[#f2eee4] mt-1">93,046 ha conservan su clase</div><p class="text-[13px] text-[#c9d6d8] mt-2">Mayor transición: suelo desnudo → vegetación, <b>15,930 ha</b>. Permanecen 47,872 ha de suelo desnudo y 24,651 ha de suelo pedregoso; 4,446 ha pasan de suelo desnudo a agua.</p>`; return; }
+      const i = fHover.i, isL = fHover.side === "L";
+      const flows = (isL ? T29[i].map((v, j) => [v, j]) : T29.map((r, k) => [r[i], k])).filter((f) => f[0] >= 0.1).sort((a, b) => b[0] - a[0]);
+      $("flow-card").innerHTML = `<div class="font-mono-tech text-[11px] text-[#7f989e]">${isL ? "Julio: a dónde fue" : "Septiembre: de dónde vino"}</div><div class="font-display text-xl font-bold mt-1" style="color:${CC[i]}">${CL[i]} · ${fmt(fHover.v, 3)} ha</div>
+        <dl class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12px]">${flows.map(([v, k]) => `<dt style="color:${CC[k]}">${k === i ? "permanece" : (isL ? "→ " : "← ") + CL[k]}</dt><dd class="text-right text-[#f2eee4]">${fmt(v, 3)} ha</dd>`).join("")}</dl><p class="text-[11px] text-[#7f989e] mt-2">Totales por fila o columna sumados de la Tabla 29.</p>`;
+    }
+    flowCard();
+    A.charts.mini($("ch-perm"), { max: 100, rows: [{ label: "Jul–ago · diferencia", value: 38.29, display: "38,29 % · 55,292 ha", color: "#e0533a" }, { label: "Ago–sep · diferencia", value: 34.17, display: "34,17 % · 49,340 ha", color: "#ebb867" }, { label: "Jul–sep · diferencia", value: 35.57, display: "35,57 % · 51,359 ha", color: "#9d8ee0" }] });
+
+    /* ================= SENTINEL-1 ================= */
+    let s1F = "all", s1A = 0;
+    document.querySelectorAll("#s1-seg button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#s1-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); s1F = b.dataset.v; s1A = 0; }));
+    A.liveCanvas($("cv-s1"), (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h); s1A = Math.min(1, s1A + 0.04); const k = A.ease.out(s1A);
+      const L = 140, R = w - 16, X = (db) => L + (R - L) * (db + 5) / 10, rows = S1.filter((s) => s1F === "all" || s.pol === s1F), rh = (h - 30) / Math.max(rows.length, 1);
+      for (let db = -5; db <= 5; db++) { ctx.strokeStyle = db === 0 ? "rgba(242,238,228,0.45)" : "rgba(127,152,158,0.12)"; ctx.beginPath(); ctx.moveTo(X(db), 4); ctx.lineTo(X(db), h - 22); ctx.stroke(); txt(ctx, (db > 0 ? "+" : "") + db, X(db), h - 6, "#7f989e", 9.5, 500, "center"); }
+      txt(ctx, "dB", R, h - 6, "#7f989e", 9.5, 600, "right");
+      rows.forEach((s, i) => { const y = 4 + i * rh + rh / 2, c = s.pol === "VV" ? "#46aecf" : "#e0533a";
+        txt(ctx, s.k, L - 10, y - 2, c, 11.5, 700, "right"); txt(ctx, s.par, L - 10, y + 13, "#7f989e", 9.5, 500, "right");
+        ctx.fillStyle = A.hexA(c, 0.16); ctx.fillRect(X(s.mean - s.sd * k), y - 11, X(s.mean + s.sd * k) - X(s.mean - s.sd * k), 22);
+        ctx.strokeStyle = A.hexA(c, 0.6); ctx.strokeRect(X(s.mean - s.sd * k), y - 11, X(s.mean + s.sd * k) - X(s.mean - s.sd * k), 22);
+        ctx.strokeStyle = "#f2eee4"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(s.med), y - 12); ctx.lineTo(X(s.med), y + 12); ctx.stroke(); ctx.lineWidth = 1;
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(s.mean), y, 6, 0, 7); ctx.fill(); });
+    });
+  })();
+  </script>
+</body>
+</html>

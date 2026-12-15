@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es" class="solo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Control geodésico GNSS · Río Elqui, Vicuña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="carto-grid-bg" data-stage="01" data-stage-label="Etapa 01 · Control geodésico · LE-12 → Base PPK → PC1–PC7">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside id="app-rail" class="rail"></aside>
+
+  <main class="app-shell" id="contenido">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">00 · Atlas</a><span>/</span><span class="here">01 · Control geodésico GNSS</span></nav>
+        <div class="meta-row">
+          <span class="meta-chip"><b>Método</b> §2.3.3 · §2.4.1</span>
+          <span class="meta-chip"><b>Resultados</b> §3.3.1</span>
+          <span class="meta-chip"><b>Norma</b> ETT-DOH 2021</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-6" data-slide>
+      <span class="folio"><span class="folio-num">01</span> Control geodésico · GNSS</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="stage-title">Un marco común para todo el proyecto: del monolito <em>LE-12</em> a siete puntos de apoyo</h1>
+          <p class="lead">
+            El levantamiento se vinculó al monolito <strong>LE-12 de la DOH</strong> (sector Calingasta). Desde él se determinó una <strong>Base PPK</strong> propia
+            y, desde la base, siete puntos de apoyo terrestre <strong>PC1–PC7</strong>. Todo se observó el <strong>26 de septiembre de 2026</strong> con receptores
+            Topcon HiPer SR de doble frecuencia (máscara 15°, registro a 1 s) y se procesó en MAGNET Tools 7.3.0.
+          </p>
+          <p class="text-[13.5px] text-[#a9bcc0] leading-relaxed">Sistema: <span class="font-mono-tech text-[#f2eee4]">WGS 84 / UTM 19S (EPSG:32719)</span> · alturas ortométricas con el geoide <span class="font-mono-tech text-[#f2eee4]">EGM2008</span> (H = h − N).</p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="callout info">
+            <div class="callout-title">Idea clave para la defensa</div>
+            Los ocho vectores quedaron <strong>ajustados</strong> con RMS de 1 a 3 mm: como máximo el <strong>15 % de la tolerancia de 2 cm</strong> de la ETT-DOH.
+            Pero la red es <strong>radial</strong> (un vector por punto), así que esas cifras son <strong>precisión interna</strong>, no exactitud externa comprobada. <span class="src">§3.3.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-7">
+        <div class="spec-card kpi" style="--k:#e0533a"><div class="kpi-label">Vectores ajustados</div><div class="kpi-value"><span data-count="8">8</span><small>/ 8</small></div><div class="kpi-note">LE-12 → Base PPK + 7 radiales</div></div>
+        <div class="spec-card kpi" style="--k:#47a87c"><div class="kpi-label">RMS de los vectores</div><div class="kpi-value">1–3<small>mm</small></div><div class="kpi-note">Máx. = 15 % de 2 cm (ETT-DOH)</div></div>
+        <div class="spec-card kpi" style="--k:#46aecf"><div class="kpi-label">PDOP</div><div class="kpi-value">1,38–1,73</div><div class="kpi-note">HDOP ≤ 0,82 · VDOP ≤ 1,53 · límite 3</div></div>
+        <div class="spec-card kpi" style="--k:#ebb867"><div class="kpi-label">Satélites por sesión</div><div class="kpi-value">14–17</div><div class="kpi-note">GPS + GLONASS · 604–838 épocas</div></div>
+        <div class="spec-card kpi" style="--k:#9d8ee0"><div class="kpi-label">Cobertura de los PC</div><div class="kpi-value">≈ 1,7<small>km</small></div><div class="kpi-note">de los 3,5 km del tramo · pendiente 1,30 %</div></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-6" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <div class="section-kicker">Video narrado · 6 capítulos</div>
+          <h2 class="section-title">Cómo se construyó la red de apoyo</h2>
+        </div>
+        <span class="font-mono-tech text-[11px] text-[#7f989e]"><kbd class="kbd">Espacio</kbd> pausa · clic en un capítulo para saltar · cursor sobre un punto para ver sus datos</span>
+      </div>
+      <div class="sim-frame" id="gnss-player">
+        <div class="sim-topbar">
+          <div class="flex items-center gap-3"><span class="live-badge">Coordenadas reales</span><span class="font-mono-tech text-xs text-[#f2eee4]">Tablas 32 y 33 · MAGNET Tools 7.3.0</span></div>
+          <span id="gnss-hover" class="font-mono-tech text-[11px] text-[#ff9d8a]">—</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="cv-gnss-video" aria-label="Video animado de la red GNSS: vinculación a LE-12, Base PPK y siete vectores radiales a PC1–PC7 sobre el tramo del río Elqui"></canvas></div>
+        <div class="sim-bottombar">
+          <div class="legend" id="gnss-legend"></div>
+          <span class="text-[#7f989e]">Cauce: capas digitalizadas sobre el ortomosaico UAV (Geoportal Elqui)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Flujo de trabajo</div>
+      <h2 class="section-title">Insumos → proceso → productos</h2>
+      <div class="flow-grid mt-5">
+        <article class="flow-node reveal" style="--fc:#46aecf">
+          <span class="flow-step-badge">01 · Insumos</span>
+          <h4>Observaciones de terreno</h4>
+          <ul>
+            <li>Monografía del monolito <strong>LE-12 (DOH)</strong>: cota 681,153 m.</li>
+            <li>Sesiones estáticas de doble frecuencia en Base PPK y PC1–PC7, a <strong>1 s</strong> con máscara de <strong>15°</strong>.</li>
+            <li>Ventanas planificadas con PDOP ≤ 3 (GNSS Planning).</li>
+            <li>Altura de antena y notas de terreno por punto.</li>
+          </ul>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#e0533a">
+          <span class="flow-step-badge">02 · Proceso</span>
+          <h4>MAGNET Tools 7.3.0</h4>
+          <ul>
+            <li>Vector de vinculación <strong>LE-12 → Base PPK</strong> (43 min 40 s · 2.620 épocas).</li>
+            <li>Siete vectores radiales <strong>Base PPK → PC1–PC7</strong> (10 a 14 min cada uno).</li>
+            <li>Solución fija de doble frecuencia y ajuste de la red.</li>
+            <li>Alturas ortométricas: <strong>H = h − N</strong> con EGM2008.</li>
+          </ul>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-node reveal" style="--fc:#47a87c">
+          <span class="flow-step-badge">03 · Productos</span>
+          <h4>Marco del proyecto</h4>
+          <ul>
+            <li>Coordenadas ajustadas de Base PPK y PC1–PC7 (Tabla 33).</li>
+            <li>Informe de calidad de vectores (Tabla 32).</li>
+            <li>Base PPK para corregir las fotos del dron en Emlid Studio → <a class="underline decoration-dotted" href="02-adquisicion-uav.html">etapa 02</a>.</li>
+            <li>PC1–PC7 como puntos de control en Metashape → <a class="underline decoration-dotted" href="03-fotogrametria.html">etapa 03</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPLORADOR -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="section-kicker">Explorador de la red</div>
+          <h2 class="section-title">Cada punto, con sus coordenadas y su vector</h2>
+          <p class="section-sub">Pase el cursor o haga clic sobre un punto (o use la lista). En la vista de alturas se ve cómo el geoide transforma la altura elipsoidal en cota.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="seg" id="ex-view" role="group" aria-label="Vista"><button type="button" data-v="plan" aria-pressed="true">Planta</button><button type="button" data-v="alt" aria-pressed="false">Alturas h / H</button></div>
+          <div class="seg" id="ex-ext" role="group" aria-label="Extensión"><button type="button" data-v="tramo" aria-pressed="true">Tramo</button><button type="button" data-v="red" aria-pressed="false">Red con LE-12</button></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mt-5">
+        <div class="xl:col-span-8 sim-frame">
+          <div class="sim-canvas-wrap" style="aspect-ratio:16/8"><canvas id="cv-explore" aria-label="Mapa interactivo de los puntos GNSS"></canvas></div>
+          <div class="sim-bottombar"><div class="legend"><span><i class="dot" style="--c:#ff6b4f"></i>LE-12 (DOH)</span><span><i class="dot" style="--c:#ebb867"></i>Base PPK</span><span><i class="dot" style="--c:#7be0b2"></i>PC1–PC7</span><span><i class="line" style="--c:#f2eee4"></i>Vector ajustado</span></div><span id="ex-hint" class="text-[#7f989e]">Clic para fijar un punto</span></div>
+        </div>
+        <div class="xl:col-span-4 space-y-3">
+          <div class="panel-card p-5" id="ex-card" aria-live="polite"></div>
+          <div class="panel-card p-3"><div class="grid grid-cols-3 gap-1.5" id="ex-list"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALIDAD -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Calidad de los vectores · Tabla 32</div>
+      <h2 class="section-title">Ocho vectores contra sus umbrales</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 panel-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h3 class="font-display text-lg font-bold" id="q-title">RMS por vector</h3>
+            <div class="seg" id="q-var" role="group" aria-label="Indicador">
+              <button type="button" data-v="rms" aria-pressed="true">RMS</button>
+              <button type="button" data-v="pdop" aria-pressed="false">PDOP</button>
+              <button type="button" data-v="sat" aria-pressed="false">Satélites</button>
+              <button type="button" data-v="dur" aria-pressed="false">Duración</button>
+              <button type="button" data-v="sig" aria-pressed="false">σ</button>
+            </div>
+          </div>
+          <div id="ch-q"></div>
+          <p class="text-[13px] text-[#a9bcc0] mt-3" id="q-note"></p>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="panel-card p-5">
+            <div class="section-kicker">Escala de la tolerancia</div>
+            <p class="text-[13px] text-[#a9bcc0] mt-1">Cada cuadro es 1 mm. La tolerancia ETT-DOH de 2 cm son 20 cuadros; el peor vector (PC1) ocupa 3.</p>
+            <div id="tol-grid" class="grid gap-1 mt-3" style="grid-template-columns:repeat(20,minmax(0,1fr))" aria-hidden="true"></div>
+            <div class="flex justify-between font-mono-tech text-[11px] text-[#7f989e] mt-2"><span>0</span><span>RMS máx. 3 mm = 15 %</span><span>20 mm</span></div>
+          </div>
+          <div class="panel-card p-5">
+            <div class="section-kicker">Duración vs. longitud del vector</div>
+            <p class="text-[13px] text-[#a9bcc0] mt-1">Todos los vectores miden menos de 900 m (86,8 a 889,4 m), longitud con la que sesiones de unos 10 minutos con doble frecuencia son técnicamente adecuadas. <span class="src">§2.4.1</span></p>
+            <div id="ch-len" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLAS -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Resultados y control de calidad</div>
+      <h2 class="section-title">Criterios ETT-DOH y coordenadas ajustadas</h2>
+      <div class="mt-5" data-tabs>
+        <div class="tabs-list"><button data-tab="crit">Criterios</button><button data-tab="coord">Coordenadas (Tabla 33)</button><button data-tab="vec">Vectores (Tabla 32)</button></div>
+        <div data-panel="crit" class="mt-5">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>Criterios definidos en §2.4.1 contrastados con los resultados de §3.3.1</caption>
+              <thead><tr><th>Indicador</th><th>Criterio</th><th>Obtenido</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Geometría satelital</td><td>PDOP ≤ 3, máscara 15°</td><td class="font-mono-tech">PDOP 1,384–1,725 · HDOP ≤ 0,82 · VDOP ≤ 1,53</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Satélites observados</td><td>Mínimo por sesión (ver nota)</td><td class="font-mono-tech">14–17 (GPS + GLONASS)</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Estado de los vectores</td><td>Solución fija o ajustada</td><td class="font-mono-tech">8 / 8 ajustados, doble frecuencia</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>RMS de los vectores</td><td>&lt; 2 cm (ETT-DOH 2021)</td><td class="font-mono-tech">0,001–0,003 m</td><td><span class="status ok">Cumple · precisión interna</span></td></tr>
+                <tr><td>Desviaciones estándar</td><td>σHz &lt; 1 cm · σU &lt; 2 cm</td><td class="font-mono-tech">σHz 1–2 mm · σU 2–3 mm</td><td><span class="status ok">Cumple · precisión interna</span></td></tr>
+                <tr><td>Duración de sesión</td><td>Compatible con la longitud del vector</td><td class="font-mono-tech">10:04–13:58 min · vectores &lt; 900 m</td><td><span class="status ok">Cumple</span></td></tr>
+                <tr><td>Cierres de figura</td><td>&lt; 2 ppm (ETT-DOH 2021)</td><td>Red radial, sin figuras cerradas</td><td><span class="status no">No verificable</span></td></tr>
+                <tr><td>Redundancia</td><td>Detectar errores de partida, antena o identificación</td><td>Un único vector por punto; se mitiga con control de altura de antena y notas de terreno</td><td><span class="status warn">Limitación declarada</span></td></tr>
+                <tr><td>Trazabilidad del marco</td><td>Época de referencia SIRGAS de LE-12</td><td>No documentada</td><td><span class="status warn">Limitación declarada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[12px] text-[#7f989e] mt-3 leading-relaxed">Nota: §2.4.1 fija un mínimo de cuatro satélites y, al contrastar resultados, menciona un mínimo de ocho; con 14 a 17 satélites se cumple cualquiera de los dos. La cita normativa: residuales de línea base &lt; 1 ppm en condición fija, cierres &lt; 2 ppm y RMS de coordenadas ajustadas ≤ 2 cm (DOH, 2021).</p>
+        </div>
+        <div data-panel="coord" class="mt-5">
+          <div class="tech-table-wrap">
+            <table class="tech-table" id="tb-coord">
+              <caption>Tabla 33 · Coordenadas ajustadas de la red de apoyo (WGS 84 / UTM 19S, alturas EGM2008)</caption>
+              <thead><tr><th>Punto</th><th class="num">Norte (m)</th><th class="num">Este (m)</th><th class="num">h elip. (m)</th><th class="num">N EGM2008 (m)</th><th class="num">H ort. (m)</th><th class="num">σHz (m)</th><th class="num">σU (m)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div data-panel="vec" class="mt-5">
+          <div class="tech-table-wrap">
+            <table class="tech-table" id="tb-vec">
+              <caption>Tablas 8 y 32 · Indicadores de calidad de los vectores GNSS (todos en estado «Ajustado»)</caption>
+              <thead><tr><th>Vector</th><th class="num">Longitud (m)</th><th class="num">Duración</th><th class="num">Épocas</th><th class="num">Sat. GPS + GLO</th><th class="num">PDOP</th><th class="num">RMS H / V (m)</th><th class="num">RMS (m)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="text-[12px] text-[#7f989e] mt-3">La longitud del vector LE-12 → Base PPK no figura en la tesis; el explorador la calcula desde las coordenadas solo como referencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-8" data-slide>
+      <div class="section-kicker">Interpretación y limitaciones</div>
+      <h2 class="section-title">Lo que estas cifras sí y no demuestran</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+        <div class="callout ok reveal"><div class="callout-title">Sí demuestran</div>Observaciones de buena geometría (PDOP bajo 1,73) y vectores ajustados con dispersión milimétrica: un marco coherente para el PPK y los puntos de control.</div>
+        <div class="callout warn reveal"><div class="callout-title">Red radial</div>Cada punto se determinó con un solo vector. Un error en las coordenadas de LE-12, en la altura de antena o en la identificación de un punto no sería detectable.</div>
+        <div class="callout warn reveal"><div class="callout-title">Época SIRGAS</div>No se documentó la época de referencia de las coordenadas de LE-12, lo que limita la trazabilidad del marco.</div>
+        <div class="callout info reveal"><div class="callout-title">Cobertura</div>Los siete PC cubren cerca de 1,7 km de los 3,5 km del tramo; los extremos dependen solo del PPK (ver <a class="underline decoration-dotted" href="03-fotogrametria.html">etapa 03</a>). Monografías de Base PPK y LE-12 en los Anexos.</div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-10"><div id="stage-nav"></div></section>
+  </main>
+
+  <footer id="app-coord-bar" class="coord-bar"></footer>
+
+  <script src="geo.js"></script>
+  <script src="common.js"></script>
+  <script src="solo.js"></script>
+  <script>
+  (function () {
+    const A = window.ElquiAtlas, G = window.ElquiGeo, fmt = A.fmt, $ = (id) => document.getElementById(id);
+    const PCS = A.GCP_POINTS, BASE = A.BASE_PPK, LE = A.LE12;
+    // RMS H / V de cada vector (Tablas 8 y 32); RMS total en GCP_POINTS
+    const RMSHV = { PC1: [0.001, 0.003], PC2: [0.001, 0.002], PC3: [0.001, 0.001], PC4: [0.000, 0.001], PC5: [0.001, 0.001], PC6: [0.001, 0.001], PC7: [0.001, 0.001] };
+    const BASE_V = { dur: "00:43:40", ep: 2620, gps: 10, glo: 6, pdop: 1.538, rmsH: 0.001, rmsV: 0.002, rms: 0.002, sHz: 0.002, sU: 0.003 };
+    const C = { le: "#ff6b4f", base: "#ebb867", pc: "#7be0b2", vec: "#f2eee4", h: "#9d8ee0", H: "#47a87c" };
+    const dLE = Math.hypot(LE.este - BASE.este, LE.norte - BASE.norte);
+
+    // proyección de cada PC sobre el eje (0 = extremo oriental)
+    const AX = A.axis();
+    function axisT(e, n) { let best = 0, bd = Infinity; for (let k = 0; k <= 600; k++) { const q = A.axisAt(k / 600); const d = Math.hypot(q[0] - e, q[1] - n); if (d < bd) { bd = d; best = k / 600; } } return best; }
+    const tPC1 = axisT(PCS[0].este, PCS[0].norte), tPC7 = axisT(PCS[6].este, PCS[6].norte);
+
+    const B_ALL = A.boundsOf(G.huella, [LE]);
+    const B_TRAMO = A.boundsOf(G.huella);
+
+    function tri(ctx, x, y, r, col) { ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.9, y + r * 0.7); ctx.lineTo(x - r * 0.9, y + r * 0.7); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#081012"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#081012"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    function vecLine(ctx, x1, y1, x2, y2, k, col, w) {
+      ctx.strokeStyle = col; ctx.lineWidth = w || 1.6; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k); ctx.stroke();
+    }
+    function nearest(mv, mx, my, list) { let best = null, bd = 16; list.forEach((p) => { const d = Math.hypot(mv.x(p.este) - mx, mv.y(p.norte) - my); if (d < bd) { bd = d; best = p; } }); return best; }
+
+    /* ================= VIDEO ================= */
+    const hov = $("gnss-hover"), leg = $("gnss-legend");
+    const LEGS = {
+      map: [[C.le, "LE-12 · DOH"], [C.base, "Base PPK"], [C.pc, "PC1–PC7"], ["#1f7fae", "Lámina de agua"]],
+      alt: [[C.h, "h elipsoidal"], [C.H, "H ortométrica (EGM2008)"], ["#a9bcc0", "N ≈ 33 m"]],
+      lim: [[C.pc, "Tramo con PC (≈ 1,7 km)"], ["#e0533a", "Extremos solo con PPK"], ["#ebb867", "Cierres no observados"]]
+    };
+    const scenes = [
+      { title: "Un marco de referencia común", short: "Marco", d: 6, k: "map", text: "WGS 84 / UTM 19S (EPSG:32719) con alturas ortométricas EGM2008. El punto de partida es el monolito LE-12 de la DOH, en el sector Calingasta (cota 681,153 m)." },
+      { title: "Vinculación LE-12 → Base PPK", short: "Vinculación", d: 7, k: "map", text: "43 min 40 s de observación simultánea: 2.620 épocas, 16 satélites (10 GPS + 6 GLONASS), PDOP 1,538 y RMS 0,002 m. Estado: ajustado." },
+      { title: "Siete vectores radiales", short: "Radiales", d: 8, k: "map", text: "Desde la Base PPK se observan PC1 a PC7, de 86,8 m (PC5) a 889,4 m (PC7). Sesiones de 10 min 04 s a 13 min 58 s, entre 14 y 17 satélites." },
+      { title: "Precisión de cada punto", short: "Precisión", d: 7, k: "map", text: "RMS de 1 a 3 mm, σHz de 1 a 2 mm y σU de 2 a 3 mm. Los círculos están exagerados × 40 000 para que se vean: todos caben holgados dentro de la tolerancia." },
+      { title: "De altura elipsoidal a cota: H = h − N", short: "H = h − N", d: 8, k: "alt", text: "La separación geoidal EGM2008 es de unos 33 m (33,131 a 33,386 m). Las cotas suben de oeste a este, de 596,472 m (PC1) a 618,894 m (PC7): pendiente de 1,30 %." },
+      { title: "Lo que la red no permite verificar", short: "Límites", d: 8, k: "lim", text: "Sin figuras cerradas, el cierre < 2 ppm no se puede comprobar y la precisión es solo interna. Los PC cubren ≈ 1,7 km de 3,5 km: los extremos dependen del PPK." }
+    ];
+    const sats = Array.from({ length: 16 }, (_, i) => ({ a: (i / 16) * Math.PI * 2 + (i % 3) * 0.3, r: 0.55 + (i % 4) * 0.12, glo: i >= 10, sp: 0.05 + (i % 5) * 0.012 }));
+
+    const P = A.Player({
+      root: "#gnss-player", scenes,
+      onScene: (i, s) => { leg.innerHTML = LEGS[s.k].map(([c, l]) => `<span><i class="dot" style="--c:${c}"></i>${l}</span>`).join(""); },
+      onLeave: () => { hov.textContent = "—"; },
+      draw: (ctx, w, h, st) => {
+        const E = A.ease, p = st.p, sc = st.scene;
+        ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+        const capOn = !$("gnss-player").classList.contains("captions-off");
+        const pad = { l: 34, r: 34, t: 50, b: capOn ? 150 : 44 };
+
+        if (sc === 4) { drawHeights(ctx, w, h, pad, E.out(E.seg(p, 0, 0.55)), E.out(E.seg(p, 0.45, 0.9)), st); return; }
+
+        // encuadre: escena 0–1 red completa; 2+ acercamiento al tramo
+        let b = B_ALL;
+        if (sc === 2) { const z = E.inOut(E.seg(p, 0, 0.3)); b = lerpB(B_ALL, B_TRAMO, z); }
+        if (sc >= 3) b = B_TRAMO;
+        const mv = A.mapView(w, h, b, pad);
+        A.drawGrid(ctx, mv, w, h, "rgba(224,83,58,0.05)", 500);
+        const kRiver = sc === 0 ? E.out(E.seg(p, 0, 0.5)) : 1;
+        A.drawRiver(ctx, mv, { alpha: 0.35 + 0.65 * kRiver, brazos: sc !== 5 });
+
+        const xL = mv.x(LE.este), yL = mv.y(LE.norte), xB = mv.x(BASE.este), yB = mv.y(BASE.norte);
+
+        // satélites (escenas 0–2)
+        if (sc <= 2) {
+          const cx = sc === 0 ? xL : xB, cy = sc === 0 ? yL : yB;
+          sats.forEach((s, i) => {
+            const ang = s.a + st.clock * s.sp; const R = Math.min(w, h) * 0.34 * s.r;
+            const sx = cx + Math.cos(ang) * R, sy = cy + Math.sin(ang) * R * 0.45 - R * 0.35;
+            if (sc === 1 && E.seg(p, 0.1, 1) > 0) { ctx.strokeStyle = s.glo ? "rgba(157,142,224,0.16)" : "rgba(70,174,207,0.16)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(i % 2 ? xL : xB, i % 2 ? yL : yB); ctx.stroke(); }
+            ctx.beginPath(); ctx.arc(sx, sy, 2.6, 0, 7); ctx.fillStyle = s.glo ? "#9d8ee0" : "#46aecf"; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+          });
+        }
+
+        // LE-12 y vector de vinculación
+        const kLE = sc === 0 ? E.out(E.seg(p, 0.35, 0.7)) : 1;
+        if (kLE > 0 && xL > -20 && xL < w + 20) {
+          const kV = sc === 1 ? E.inOut(E.seg(p, 0.05, 0.6)) : sc > 1 ? 1 : 0;
+          if (kV > 0) { ctx.setLineDash([7, 5]); vecLine(ctx, xL, yL, xB, yB, kV, "rgba(255,107,79,0.85)", 2); ctx.setLineDash([]); }
+          ctx.globalAlpha = kLE; tri(ctx, xL, yL, 10, C.le); ctx.globalAlpha = 1;
+          if (sc <= 1) A.tag(ctx, "LE-12 · DOH · H 681,153 m", xL + 14, yL + 4, { color: "#ffb3a3", border: C.le });
+          if (sc === 1 && kV > 0.2) {
+            const ep = Math.round(2620 * E.seg(p, 0.05, 0.7));
+            A.tag(ctx, `00:43:40 · ${fmt(ep, 0)} épocas · 16 sat · PDOP 1,538`, (xL + xB) / 2 + 10, (yL + yB) / 2, { color: "#f2eee4", border: "#e0533a" });
+          }
+        }
+        // Base PPK
+        const kB = sc === 0 ? 0 : sc === 1 ? E.out(E.seg(p, 0.5, 0.75)) : 1;
+        // vectores radiales
+        if (sc >= 2) {
+          PCS.forEach((q, i) => {
+            const k = sc === 2 ? E.out(E.seg(p, 0.3 + i * 0.08, 0.42 + i * 0.08)) : 1;
+            if (k <= 0) return;
+            vecLine(ctx, xB, yB, mv.x(q.este), mv.y(q.norte), k, sc === 5 ? "rgba(242,238,228,0.4)" : "rgba(242,238,228,0.75)", 1.4);
+            if (k >= 1) {
+              dot(ctx, mv.x(q.este), mv.y(q.norte), 5.5, C.pc);
+              if (sc === 2) {
+                A.tag(ctx, q.id, mv.x(q.este), mv.y(q.norte) + (i % 2 ? 24 : -12), { color: "#bff2da", size: 9.5, align: "center" });
+                A.tag(ctx, `${q.id}  ${fmt(q.dist, 1).padStart(5, " ")} m  ${q.dur.slice(3)}  ${q.gps + q.glo} sat`, 40, 78 + i * 22, { color: "#bff2da", border: "rgba(71,168,124,0.6)", size: 10 });
+              }
+            }
+          });
+        }
+        if (kB > 0) { ctx.globalAlpha = kB; tri(ctx, xB, yB, 9, C.base); ctx.globalAlpha = 1; if (sc <= 2) A.tag(ctx, "Base PPK · H 607,178 m", xB + 12, yB - 12, { color: "#f6d9a6", border: C.base }); }
+
+        // precisión: círculos σ exagerados
+        if (sc === 3) {
+          const k = E.out(E.seg(p, 0.05, 0.5)); const X = 40000 * mv.s;
+          PCS.forEach((q, i) => {
+            const x = mv.x(q.este), y = mv.y(q.norte);
+            ctx.strokeStyle = "rgba(123,224,178,0.9)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, y, q.sHz * X * k, 0, 7); ctx.stroke();
+            ctx.strokeStyle = "rgba(224,83,58,0.35)"; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(x, y, 0.02 * X * k * 0.25, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+            if (k > 0.8) A.tag(ctx, `${q.id}  RMS ${fmt(q.rms * 1000, 0)} mm  σHz ${fmt(q.sHz * 1000, 0)}  σU ${fmt(q.sU * 1000, 0)} mm`, 40, 78 + i * 22, { color: "#bff2da", border: "rgba(71,168,124,0.6)", size: 10 });
+            if (k > 0.8) A.tag(ctx, q.id, x, y + (i % 2 ? 26 : -14), { color: "#bff2da", size: 9.5, align: "center" });
+          });
+          A.tag(ctx, "Verde: σHz × 40 000 · rojo punteado: 2 cm × 10 000 (¼ de escala)", 34, h - 14, { color: "#a9bcc0", size: 9.5 });
+        }
+        // límites
+        if (sc === 5) {
+          const k = E.out(E.seg(p, 0.05, 0.5));
+          ctx.setLineDash([4, 5]); ctx.strokeStyle = "rgba(235,184,103,0.85)"; ctx.lineWidth = 1.4;
+          for (let i = 0; i < PCS.length - 1; i++) { const a = PCS[i], c = PCS[i + 1]; vecLine(ctx, mv.x(a.este), mv.y(a.norte), mv.x(c.este), mv.y(c.norte), k, "rgba(235,184,103,0.8)", 1.4); if (k > 0.9) A.tag(ctx, "?", (mv.x(a.este) + mv.x(c.este)) / 2, (mv.y(a.norte) + mv.y(c.norte)) / 2 - 6, { color: "#ebb867", size: 10, align: "center" }); }
+          ctx.setLineDash([]);
+          // cobertura del eje
+          const k2 = E.out(E.seg(p, 0.45, 0.85));
+          const seg = (t0, t1, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); for (let s = 0; s <= 60; s++) { const q = A.axisAt(t0 + (t1 - t0) * s / 60); const X = mv.x(q[0]), Y = mv.y(q[1]); if (s) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.stroke(); };
+          if (k2 > 0) {
+            const t0 = Math.min(tPC1, tPC7), t1 = Math.max(tPC1, tPC7);
+            ctx.globalAlpha = k2; seg(0, t0, "rgba(224,83,58,0.9)", 4); seg(t1, 1, "rgba(224,83,58,0.9)", 4); seg(t0, t1, "rgba(123,224,178,0.95)", 4); ctx.globalAlpha = 1;
+            A.tag(ctx, "PC1–PC7: ≈ 1,7 km de 3,5 km", mv.x(BASE.este), mv.y(BASE.norte) + 40, { color: "#bff2da", border: "#47a87c", align: "center" });
+          }
+          tri(ctx, xB, yB, 9, C.base);
+        }
+        mv.scaleBar(ctx, 34, h - 30, "#f2eee4"); mv.north(ctx, w - pad.r - 18, 34, "#f2eee4");
+        if (st.mouse.in) {
+          const q = nearest(mv, st.mouse.x, st.mouse.y, [LE, BASE].concat(PCS));
+          hov.textContent = q ? `${q.id} · H ${fmt(q.hOrt, 3)} m` : "—";
+          A.updateCoordBar(mv.e(st.mouse.x), mv.n(st.mouse.y), null, "Video GNSS");
+        }
+      }
+    });
+    function lerpB(a, b, z) { const L = (u, v) => u + (v - u) * z; return { eMin: L(a.eMin, b.eMin), eMax: L(a.eMax, b.eMax), nMin: L(a.nMin, b.nMin), nMax: L(a.nMax, b.nMax) }; }
+
+    // vista de alturas (video escena 5 y explorador)
+    const ALT_PTS = PCS.concat([BASE]).sort((a, b) => a.este - b.este);
+    function heightFrame(w, h, pad) {
+      const e0 = 3850, e1 = 5780, z0 = 590, z1 = 658;
+      const X = (e) => pad.l + 40 + (w - pad.l - pad.r - 50) * (e - e0) / (e1 - e0);
+      const Y = (z) => pad.t + (h - pad.t - pad.b) * (1 - (z - z0) / (z1 - z0));
+      return { X, Y, z0, z1, e0, e1 };
+    }
+    function drawHeights(ctx, w, h, pad, k1, k2, st, hl) {
+      const F = heightFrame(w, h, pad);
+      ctx.strokeStyle = "rgba(127,152,158,0.15)"; ctx.lineWidth = 1; ctx.font = "500 10px 'JetBrains Mono', monospace"; ctx.fillStyle = "#7f989e"; ctx.textAlign = "right";
+      for (let z = 590; z <= 655; z += 10) { const y = F.Y(z); ctx.beginPath(); ctx.moveTo(F.X(F.e0), y); ctx.lineTo(F.X(F.e1), y); ctx.stroke(); ctx.fillText(z + " m", F.X(F.e0) - 6, y + 3); }
+      ctx.textAlign = "left"; ctx.fillText("← Oeste · coordenada Este UTM · Este →", F.X(F.e0), h - pad.b + 24);
+      // línea H
+      const line = (key, col, k) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ALT_PTS.forEach((q, i) => { const x = F.X(q.este), y = F.Y(q[key]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.globalAlpha = k; ctx.stroke(); ctx.globalAlpha = 1; };
+      line("hElip", C.h, k1);
+      ALT_PTS.forEach((q, i) => {
+        const x = F.X(q.este), yh = F.Y(q.hElip), yH = F.Y(q.hOrt);
+        if (k1 > 0) { ctx.globalAlpha = k1; dot(ctx, x, yh, 4.5, C.h); ctx.globalAlpha = 1; }
+        if (k2 > 0) {
+          const yy = yh + (yH - yh) * k2;
+          ctx.strokeStyle = "rgba(169,188,192,0.6)"; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, yh); ctx.lineTo(x, yy); ctx.stroke(); ctx.setLineDash([]);
+          dot(ctx, x, yy, q === BASE ? 6 : 5, q === BASE ? C.base : C.H);
+          if (k2 >= 1) { ctx.fillStyle = q === hl ? "#f2eee4" : "#bff2da"; ctx.font = "600 10px 'JetBrains Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(q.id === "Base PPK" ? "Base" : q.id, x, yH + 18); ctx.textAlign = "left"; }
+        }
+      });
+      if (k2 >= 1) line("hOrt", C.H, 1);
+      if (k2 > 0.6) {
+        const a = PCS[0], c = PCS[6];
+        A.tag(ctx, `N ≈ 33 m  ·  PC1 → PC7: +${fmt(c.hOrt - a.hOrt, 3)} m en ≈ 1,7 km (1,30 %)`, F.X(F.e0) + 10, pad.t - 14, { color: "#bff2da", border: "#47a87c" });
+      }
+      if (st && st.mouse && st.mouse.in) {
+        let best = null, bd = 18; ALT_PTS.forEach((q) => { const d = Math.abs(F.X(q.este) - st.mouse.x); if (d < bd) { bd = d; best = q; } });
+        if (hov) hov.textContent = best ? `${best.id} · h ${fmt(best.hElip, 3)} − N ${fmt(best.nGeo, 3)} = H ${fmt(best.hOrt, 3)} m` : "—";
+      }
+      return F;
+    }
+
+    /* ================= EXPLORADOR ================= */
+    const cv = $("cv-explore");
+    const ex = { view: "plan", ext: "tramo", pin: PCS[0], hover: null };
+    const ALL = [LE, BASE].concat(PCS);
+    function isPC(q) { return /^PC/.test(q.id); }
+    function card(q) {
+      const row = (a, b) => `<dt class="text-[#7f989e]">${a}</dt><dd class="text-[#e2dccd] text-right">${b}</dd>`;
+      let head = "", vec = "", alt = "";
+      if (q === LE) {
+        head = `<div class="font-display text-[18px] text-[#f2eee4] font-bold">LE-12 · Monolito DOH</div><div class="text-[12px] text-[#a9bcc0] mt-1">Sector Calingasta · punto de partida del marco</div>`;
+        alt = row("H (monografía)", fmt(LE.hOrt, 3) + " m");
+        vec = `<p class="text-[12px] text-[#a9bcc0] mt-3">Distancia a la Base PPK ≈ ${fmt(dLE / 1000, 2)} km (calculada de las coordenadas; no figura en la tesis).</p>`;
+      } else {
+        const V = q === BASE ? BASE_V : Object.assign({ rmsH: RMSHV[q.id][0], rmsV: RMSHV[q.id][1] }, q);
+        head = `<div class="font-display text-[18px] text-[#f2eee4] font-bold">${q.id}</div><div class="text-[12px] text-[#a9bcc0] mt-1">${q === BASE ? "Vector LE-12 → Base PPK" : "Vector Base PPK → " + q.id + " · " + fmt(q.dist, 1) + " m"}</div><div class="mt-2"><span class="status ok">Ajustado</span></div>`;
+        alt = row("h elipsoidal", fmt(q.hElip, 3) + " m") + row("N EGM2008", fmt(q.nGeo, 3) + " m") + row("σHz / σU", `${fmt(V.sHz * 1000, 0)} / ${fmt(V.sU * 1000, 0)} mm`);
+        vec = `<div class="formula mt-3">H = <span class="v">${fmt(q.hElip, 3)}</span> − <span class="v">${fmt(q.nGeo, 3)}</span> = <b class="text-[#f2eee4]">${fmt(q.hOrt, 3)} m</b></div>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12px]">${row("Duración", V.dur)}${row("Épocas", fmt(V.ep, 0))}${row("Satélites", `${V.gps} GPS + ${V.glo} GLO = ${V.gps + V.glo}`)}${row("PDOP", fmt(V.pdop, 3))}${row("RMS H / V", `${fmt(V.rmsH, 3)} / ${fmt(V.rmsV, 3)} m`)}${row("RMS", fmt(V.rms, 3) + " m")}</dl>`;
+      }
+      return `${head}<dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3 font-mono-tech text-[12px]">${row("Este", "—")}${row("Norte", "—")}${q === LE ? "" : row("H ortométrica", fmt(q.hOrt, 3) + " m")}${alt}</dl>${vec}`;
+    }
+    function setPin(q) { ex.pin = q; $("ex-card").innerHTML = card(q); document.querySelectorAll("#ex-list button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === q.id))); }
+    $("ex-list").innerHTML = ALL.map((q) => `<button type="button" class="sim-btn !text-[11px] !px-2 !py-1.5" aria-pressed="false" data-id="${q.id}">${q.id}</button>`).join("");
+    $("ex-list").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { const q = ALL.find((x) => x.id === b.dataset.id); if (q === LE && ex.view === "plan") setSeg("ex-ext", "red"); setPin(q); }));
+    function setSeg(id, v) { document.querySelectorAll(`#${id} button`).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === v))); if (id === "ex-view") ex.view = v; else ex.ext = v; }
+    document.querySelectorAll("#ex-view button, #ex-ext button").forEach((b) => b.addEventListener("click", () => setSeg(b.parentElement.id, b.dataset.v)));
+    let exMv = null, exF = null;
+    cv.addEventListener("click", () => { if (ex.hover) setPin(ex.hover); });
+    A.liveCanvas(cv, (ctx, w, h, t, mouse) => {
+      ctx.fillStyle = "#071012"; ctx.fillRect(0, 0, w, h);
+      ex.hover = null;
+      if (ex.view === "alt") {
+        exF = drawHeights(ctx, w, h, { l: 30, r: 30, t: 44, b: 40 }, 1, 1, null, ex.pin);
+        if (mouse.in) { let bd = 18; ALT_PTS.forEach((q) => { const d = Math.abs(exF.X(q.este) - mouse.x); if (d < bd) { bd = d; ex.hover = q; } }); }
+        const q = ex.hover || ex.pin; if (q && q !== LE) { const x = exF.X(q.este); ctx.strokeStyle = "rgba(242,238,228,0.35)"; ctx.beginPath(); ctx.moveTo(x, 44); ctx.lineTo(x, h - 40); ctx.stroke(); }
+        cv.style.cursor = ex.hover ? "pointer" : "crosshair";
+        return;
+      }
+      exMv = A.mapView(w, h, ex.ext === "red" ? B_ALL : A.boundsOf(G.huella, [BASE].concat(PCS)), 30);
+      A.drawGrid(ctx, exMv, w, h, "rgba(224,83,58,0.05)", ex.ext === "red" ? 500 : 250);
+      A.drawRiver(ctx, exMv, { alpha: 0.8 });
+      const xB = exMv.x(BASE.este), yB = exMv.y(BASE.norte);
+      ctx.setLineDash([7, 5]); vecLine(ctx, exMv.x(LE.este), exMv.y(LE.norte), xB, yB, 1, "rgba(255,107,79,0.8)", 1.8); ctx.setLineDash([]);
+      PCS.forEach((q) => vecLine(ctx, xB, yB, exMv.x(q.este), exMv.y(q.norte), 1, "rgba(242,238,228,0.6)", 1.3));
+      if (mouse.in) { ex.hover = nearest(exMv, mouse.x, mouse.y, ALL); A.updateCoordBar(exMv.e(mouse.x), exMv.n(mouse.y), null, "Explorador GNSS"); }
+      const pulse = (t % 1.6) / 1.6;
+      ALL.forEach((q) => {
+        const x = exMv.x(q.este), y = exMv.y(q.norte);
+        if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return;
+        if (q === ex.pin) { ctx.strokeStyle = "#f2eee4"; ctx.globalAlpha = 1 - pulse; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 8 + 12 * pulse, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+        if (q === LE) tri(ctx, x, y, 10, C.le); else if (q === BASE) tri(ctx, x, y, 9, C.base); else dot(ctx, x, y, q === ex.hover ? 7 : 5.5, C.pc);
+        A.tag(ctx, q.id === "Base PPK" ? "Base" : q.id, x + 9, y - 9, { color: q === ex.pin ? "#f2eee4" : "#a9bcc0", size: 9.5 });
+      });
+      if (ex.ext === "tramo") { const ang = Math.atan2(-(LE.norte - BASE.norte), LE.este - BASE.este); A.tag(ctx, "LE-12 ↗ ≈ " + fmt(dLE / 1000, 2) + " km", w - 150, 26, { color: "#ffb3a3", border: C.le }); }
+      exMv.scaleBar(ctx, 30, h - 18, "#f2eee4"); exMv.north(ctx, w - 24, 36, "#f2eee4");
+      cv.style.cursor = ex.hover ? "pointer" : "crosshair";
+    });
+    setPin(PCS[0]);
+
+    /* ================= GRÁFICOS DE CALIDAD ================= */
+    const VEC = [Object.assign({ id: "LE-12 → Base" }, BASE_V, { sHz: 0.002, sU: 0.003 })].concat(PCS.map((q) => Object.assign({}, q, { id: "→ " + q.id })));
+    const secs = (s) => { const [hh, mm, ss] = s.split(":").map(Number); return hh * 3600 + mm * 60 + ss; };
+    const QV = {
+      rms: { t: "RMS por vector (mm)", items: VEC.map((v) => ({ label: v.id, value: v.rms * 1000, color: "#7be0b2", display: fmt(v.rms * 1000, 0) + " mm" })), max: 22, ref: { value: 20, label: "Tolerancia ETT-DOH · 20 mm" }, note: "El RMS máximo (3 mm, PC1) equivale al 15 % de la tolerancia de 2 cm de la ETT-DOH (2021)." },
+      pdop: { t: "PDOP por vector", items: VEC.map((v) => ({ label: v.id, value: v.pdop, color: "#46aecf", display: fmt(v.pdop, 3) })), max: 3.3, ref: { value: 3, label: "Límite PDOP 3" }, note: "PDOP entre 1,384 y 1,725; HDOP bajo 0,82 y VDOP bajo 1,53. Todo bajo el límite de 3." },
+      sat: { t: "Satélites por sesión (GPS + GLONASS)", items: VEC.map((v) => ({ label: v.id, value: v.gps + v.glo, color: "#ebb867", display: `${v.gps} + ${v.glo} = ${v.gps + v.glo}` })), max: 18, ref: { value: 4, label: "Mínimo 4" }, note: "Entre 14 y 17 satélites por sesión, combinando GPS y GLONASS." },
+      dur: { t: "Duración de la sesión (min)", items: VEC.map((v) => ({ label: v.id, value: secs(v.dur) / 60, color: "#9d8ee0", display: `${v.dur.slice(v.dur.startsWith("00") ? 3 : 0)} · ${fmt(v.ep, 0)} ép.` })), max: 45, note: "El vector de vinculación se observó 43 min 40 s; los radiales, entre 10 min 04 s y 13 min 58 s a 1 s de registro." },
+      sig: { t: "Desviación estándar vertical σU (mm)", items: VEC.slice(1).map((v) => ({ label: v.id, value: v.sU * 1000, color: "#e0533a", display: `σHz ${fmt(v.sHz * 1000, 0)} · σU ${fmt(v.sU * 1000, 0)} mm` })), max: 22, ref: { value: 20, label: "Umbral σU 2 cm" }, note: "σHz de 1 a 2 mm (umbral 1 cm) y σU de 2 a 3 mm (umbral 2 cm). Base PPK: 2 / 3 mm." }
+    };
+    function drawQ(v) {
+      const o = QV[v]; $("q-title").textContent = o.t; $("q-note").textContent = o.note;
+      A.charts.hbars($("ch-q"), { title: o.t, items: o.items, labelW: 120, valW: 140, rowH: 34, max: o.max, ref: o.ref });
+    }
+    document.querySelectorAll("#q-var button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#q-var button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawQ(b.dataset.v); }));
+    drawQ("rms");
+    $("tol-grid").innerHTML = Array.from({ length: 20 }, (_, i) => `<span style="height:22px;border-radius:3px;background:${i < 3 ? "#7be0b2" : "rgba(127,152,158,0.18)"}"></span>`).join("");
+    A.charts.mini($("ch-len"), { max: 1000, ref: { value: 900, label: "900 m" }, rows: PCS.slice().sort((a, b) => a.dist - b.dist).map((q) => ({ label: q.id, value: q.dist, color: "#46aecf", display: `${fmt(q.dist, 1)} m · ${q.dur.slice(3)} min` })) });
+
+    /* ================= TABLAS ================= */
+    $("tb-coord").querySelector("tbody").innerHTML =
+      `<tr><td>LE-12 (DOH)</td><td class="num">${"—"}</td><td class="num">${"—"}</td><td class="num">—</td><td class="num">—</td><td class="num">${fmt(LE.hOrt, 3)}</td><td class="num">—</td><td class="num">—</td></tr>` +
+      [BASE].concat(PCS).map((q) => { const s = q === BASE ? BASE_V : q; return `<tr><td>${q.id}</td><td class="num">${"—"}</td><td class="num">${"—"}</td><td class="num">${fmt(q.hElip, 3)}</td><td class="num">${fmt(q.nGeo, 3)}</td><td class="num">${fmt(q.hOrt, 3)}</td><td class="num">${fmt(s.sHz, 3)}</td><td class="num">${fmt(s.sU, 3)}</td></tr>`; }).join("");
+    $("tb-vec").querySelector("tbody").innerHTML =
+      `<tr><td>LE-12 → Base PPK</td><td class="num">—</td><td class="num">00:43:40</td><td class="num">2.620</td><td class="num">10 + 6 = 16</td><td class="num">1,538</td><td class="num">0,001 / 0,002</td><td class="num">0,002</td></tr>` +
+      PCS.map((q) => `<tr><td>Base PPK → ${q.id}</td><td class="num">${fmt(q.dist, 1)}</td><td class="num">${q.dur}</td><td class="num">${fmt(q.ep, 0)}</td><td class="num">${q.gps} + ${q.glo} = ${q.gps + q.glo}</td><td class="num">${fmt(q.pdop, 3)}</td><td class="num">${fmt(RMSHV[q.id][0], 3)} / ${fmt(RMSHV[q.id][1], 3)}</td><td class="num">${fmt(q.rms, 3)}</td></tr>`).join("");
+  })();
+  </script>
+</body>
+</html>
